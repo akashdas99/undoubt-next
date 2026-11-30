@@ -40,7 +40,6 @@ export class AnswersController {
   }
 
   @Patch('answers/:id')
-  @HttpCode(204)
   @ApiOperation({ summary: 'Update an answer' })
   update(
     @CurrentUser() user: RequestUser,

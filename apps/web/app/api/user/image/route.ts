@@ -42,6 +42,12 @@ export async function POST(request: Request): Promise<NextResponse> {
         const secret = process.env.INTERNAL_API_SECRET;
         if (!secret) throw new Error("Could not upload file");
 
+        const { error: userError } = await apiRequest(
+          userEndpoints.byId(userId),
+          { method: httpMethod.get }
+        );
+        if (userError) throw new Error("Could not save profile picture");
+
         const userPathName =
           "user/" + userId + "/" + uuidv4() + path.extname(blob?.pathname);
 

@@ -3,10 +3,15 @@ import { FieldError, FieldGroup } from "@workspace/ui/components/field";
 import { patchForm, postForm } from "@/lib/api/form";
 import { answerEndpoints } from "@/lib/domain/endpoints";
 
-import type { Answer } from "@/lib/queries/answers";
+import {
+  useUpsertCachedAnswer,
+  type Answer,
+  type AnswerListItem,
+} from "@/lib/queries/answers";
+import { useProfile } from "@/lib/queries/user";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnswerSchema, AnswerType } from "@workspace/validations/answer";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@workspace/ui/components/button";
@@ -17,10 +22,11 @@ export default function AnswerForm({
   answer,
 }: {
   closeAnswerForm: () => void;
-  answer?: Answer;
+  answer?: AnswerListItem;
 }) {
   const params = useParams<{ slug: string }>();
-  const router = useRouter();
+  const { data: user } = useProfile();
+  const upsertCachedAnswer = useUpsertCachedAnswer(params?.slug ?? "");
   const [isAddingAnswer, setIsAddingAnswer] = useState(false);
 
   const form = useForm<AnswerType>({
@@ -36,9 +42,18 @@ export default function AnswerForm({
 
     setIsAddingAnswer(true);
     try {
-      const onSuccess = () => {
+      const onSuccess = async (response: unknown) => {
+        const author = answer?.author ?? user;
+        if (author) {
+          await upsertCachedAnswer({
+            ...(response as Answer),
+            author: {
+              name: author.name,
+              profilePicture: author.profilePicture,
+            },
+          });
+        }
         closeAnswerForm();
-        router.refresh();
       };
 
       if (answer) {

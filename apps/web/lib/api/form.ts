@@ -7,9 +7,9 @@ async function mutateForm<T extends FieldValues>(
   path: string,
   body: unknown | undefined,
   setError: UseFormSetError<T>,
-  onSuccess?: () => void | Promise<void>
+  onSuccess?: (response: unknown) => void | Promise<void>
 ) {
-  const { error } = await apiRequest(path, {
+  const { response, error } = await apiRequest(path, {
     method,
     ...(body !== undefined ? { body } : {}),
   });
@@ -19,14 +19,14 @@ async function mutateForm<T extends FieldValues>(
     }
     return;
   }
-  await onSuccess?.();
+  await onSuccess?.(response);
 }
 
 export async function postForm<T extends FieldValues>(
   path: string,
   body: unknown,
   setError: UseFormSetError<T>,
-  onSuccess?: () => void | Promise<void>
+  onSuccess?: (response: unknown) => void | Promise<void>
 ) {
   await mutateForm(httpMethod.post, path, body, setError, onSuccess);
 }
@@ -35,7 +35,7 @@ export async function patchForm<T extends FieldValues>(
   path: string,
   body: unknown,
   setError: UseFormSetError<T>,
-  onSuccess?: () => void | Promise<void>
+  onSuccess?: (response: unknown) => void | Promise<void>
 ) {
   await mutateForm(httpMethod.patch, path, body, setError, onSuccess);
 }

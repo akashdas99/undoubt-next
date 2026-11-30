@@ -52,7 +52,7 @@ export default function AnswerListPages({ slug }: { slug: string }) {
     return () => observer.disconnect();
   }, [hasNextPage, isFetching, isFetchNextPageError, fetchNextPage]);
 
-  if (answers.length === 0 && !isLoading) {
+  if (answers.length === 0 && !isLoading && !hasNextPage) {
     if (isError) {
       return (
         <div className="flex flex-col items-start gap-sm">

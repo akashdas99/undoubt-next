@@ -6,10 +6,10 @@ import { answerEndpoints } from "@/lib/domain/endpoints";
 import { formatShortDate } from "@/lib/date";
 import { useProfile } from "@/lib/queries/user";
 
-import type { Answer } from "@/lib/queries/answers";
+import { useRemoveCachedAnswer, type Answer } from "@/lib/queries/answers";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { CalendarDays } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useState } from "react";
 import TextEditorContent from "../ui/textEditorContent";
 import UserImage from "../ui/userImage";
@@ -27,7 +27,8 @@ export default function AnswerCard({
   };
 }) {
   const { data: user, isLoading } = useProfile();
-  const router = useRouter();
+  const { slug } = useParams<{ slug: string }>();
+  const removeCachedAnswer = useRemoveCachedAnswer(slug);
   const isAuthor = !isLoading && answer?.authorId === user?.id;
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
@@ -42,7 +43,7 @@ export default function AnswerCard({
       setDeleteError(errors.root?.message ?? "Something went wrong");
       return;
     }
-    router.refresh();
+    await removeCachedAnswer(answer.id);
   };
 
   return (
