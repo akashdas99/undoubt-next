@@ -3,3 +3,5 @@ export type MenuItem = {
   href: string;
   allowedFor: "all" | "loggedInUsers" | "loggedOutUsers";
 };
+
+export type AnswersCountData = { answersCount: number };

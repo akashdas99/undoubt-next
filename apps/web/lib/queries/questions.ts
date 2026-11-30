@@ -43,8 +43,6 @@ export type QuestionStats = Pick<
   "id" | "answersCount" | "likes" | "dislikes" | "userVote"
 >;
 
-export type AnswersCountData = Pick<QuestionStats, "answersCount">;
-
 export type PaginatedResponse = {
   data: Question[];
   pagination: {

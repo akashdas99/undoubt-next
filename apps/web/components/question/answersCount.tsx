@@ -3,7 +3,8 @@
 import { apiRequest, httpMethod } from "@/lib/api/request";
 import { questionEndpoints } from "@/lib/domain/endpoints";
 import { queryKeys } from "@/lib/queries/keys";
-import type { AnswersCountData, QuestionStats } from "@/lib/queries/questions";
+import type { QuestionStats } from "@/lib/queries/questions";
+import type { AnswersCountData } from "@/types/misc";
 import { useQuery } from "@tanstack/react-query";
 import { AnswersLabel } from "./questionCardFooter";
 

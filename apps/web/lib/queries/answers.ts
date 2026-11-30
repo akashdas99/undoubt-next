@@ -1,7 +1,7 @@
 import { apiRequest, httpMethod, type ApiRequest } from "@/lib/api/request";
 import { answerEndpoints } from "@/lib/domain/endpoints";
 import { queryKeys } from "@/lib/queries/keys";
-import type { AnswersCountData } from "@/lib/queries/questions";
+import type { AnswersCountData } from "@/types/misc";
 import {
   useInfiniteQuery,
   useQueryClient,
