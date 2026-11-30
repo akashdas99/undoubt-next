@@ -13,6 +13,8 @@ export type AnswerListItem = {
   author: { name: string; profilePicture: string | null };
 };
 
+export type Answer = Omit<AnswerListItem, "author">;
+
 export type AnswerListPage = {
   data: AnswerListItem[];
   pagination: {

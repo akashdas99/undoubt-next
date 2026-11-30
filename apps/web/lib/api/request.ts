@@ -33,6 +33,7 @@ export type ApiRequestInit = {
   method: ApiMethod;
   body?: unknown;
   cookie?: string;
+  headers?: Record<string, string>;
   searchParams?: Record<string, string | number | undefined>;
 };
 
@@ -65,7 +66,7 @@ export async function apiRequest<T>(
 ): Promise<ApiResult<T>> {
   const url = requestUrl(path, init.searchParams);
   try {
-    const headers: Record<string, string> = {};
+    const headers: Record<string, string> = { ...init.headers };
     if (init.body !== undefined) {
       headers["Content-Type"] = "application/json";
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Answer } from "@workspace/db";
+import type { Answer } from "@/lib/queries/answers";
 import { Button } from "@workspace/ui/components/button";
 import {
   Dialog,

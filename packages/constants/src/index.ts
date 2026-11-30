@@ -19,5 +19,6 @@ export const THROTTLE_DEFAULT_LIMIT = 30;
 export const CLIENT_IP_HEADER = "x-client-ip";
 export const PROXY_SECRET_HEADER = "x-proxy-secret";
 export const REVALIDATE_SECRET_HEADER = "x-revalidate-secret";
+export const INTERNAL_SECRET_HEADER = "x-internal-secret";
 export const LOGIN_THROTTLE_LIMIT = 10;
 export const SENSITIVE_THROTTLE_LIMIT = 5;

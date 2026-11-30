@@ -159,9 +159,6 @@ catalogs:
     eslint-config-prettier:
       specifier: ^10.1.8
       version: 10.1.8
-    eslint-plugin-drizzle:
-      specifier: ^0.2.3
-      version: 0.2.3
     eslint-plugin-only-warn:
       specifier: ^1.2.1
       version: 1.2.1
@@ -527,9 +524,6 @@ importers:
       '@workspace/constants':
         specifier: workspace:*
         version: link:../../packages/constants
-      '@workspace/db':
-        specifier: workspace:*
-        version: link:../../packages/db
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -551,12 +545,6 @@ importers:
       dotenv:
         specifier: 'catalog:'
         version: 17.4.2
-      drizzle-orm:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.5(@neondatabase/serverless@1.1.0)(@types/pg@8.23.1)(pg@8.23.1)(zod@4.4.3)
-      eslint-plugin-drizzle:
-        specifier: 'catalog:'
-        version: 0.2.3(eslint@9.39.4(jiti@2.7.0))
       html-react-parser:
         specifier: 'catalog:'
         version: 5.2.17(@types/react@19.2.2)(react@19.2.4)
@@ -572,9 +560,6 @@ importers:
       next-themes:
         specifier: 'catalog:'
         version: 0.4.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      pg:
-        specifier: 'catalog:'
-        version: 8.23.1
       postcss:
         specifier: 'catalog:'
         version: 8.5.23
@@ -621,9 +606,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.1
-      '@types/pg':
-        specifier: 'catalog:'
-        version: 8.23.1
       '@types/react':
         specifier: 'catalog:'
         version: 19.2.2
@@ -3983,11 +3965,6 @@ packages:
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
-
-  eslint-plugin-drizzle@0.2.3:
-    resolution: {integrity: sha512-BO+ymHo33IUNoJlC0rbd7HP9EwwpW4VIp49R/tWQF/d2E1K2kgTf0tCXT0v9MSiBr6gGR1LtPwMLapTKEWSg9A==}
-    peerDependencies:
-      eslint: '>=8.0.0'
 
   eslint-plugin-only-warn@1.2.1:
     resolution: {integrity: sha512-j37hwfaQDEOfkZ1Dpvu/HnWLavlzQxQxfbrU/9Jb4R9qzrE1eTYuRJyrxq7LzLRI8miG5FOV6veoUVhx7AI84w==}
@@ -9459,10 +9436,6 @@ snapshots:
   escape-string-regexp@4.0.0: {}
 
   eslint-config-prettier@10.1.8(eslint@9.39.4(jiti@2.7.0)):
-    dependencies:
-      eslint: 9.39.4(jiti@2.7.0)
-
-  eslint-plugin-drizzle@0.2.3(eslint@9.39.4(jiti@2.7.0)):
     dependencies:
       eslint: 9.39.4(jiti@2.7.0)
 

@@ -6,7 +6,7 @@ import { answerEndpoints } from "@/lib/domain/endpoints";
 import { formatShortDate } from "@/lib/date";
 import { useProfile } from "@/lib/queries/user";
 
-import type { Answer } from "@workspace/db";
+import type { Answer } from "@/lib/queries/answers";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { CalendarDays } from "lucide-react";
 import { useRouter } from "next/navigation";

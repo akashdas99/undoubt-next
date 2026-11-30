@@ -3,7 +3,7 @@ import { FieldError, FieldGroup } from "@workspace/ui/components/field";
 import { patchForm, postForm } from "@/lib/api/form";
 import { answerEndpoints } from "@/lib/domain/endpoints";
 
-import type { Answer } from "@workspace/db";
+import type { Answer } from "@/lib/queries/answers";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnswerSchema, AnswerType } from "@workspace/validations/answer";
 import { useParams, useRouter } from "next/navigation";
