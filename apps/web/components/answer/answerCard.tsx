@@ -6,7 +6,11 @@ import { answerEndpoints } from "@/lib/domain/endpoints";
 import { formatShortDate } from "@/lib/date";
 import { useProfile } from "@/lib/queries/user";
 
-import { useRemoveCachedAnswer, type Answer } from "@/lib/queries/answers";
+import {
+  useAdjustAnswersCount,
+  useRemoveCachedAnswer,
+  type Answer,
+} from "@/lib/queries/answers";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { CalendarDays } from "lucide-react";
 import { useParams } from "next/navigation";
@@ -29,6 +33,7 @@ export default function AnswerCard({
   const { data: user, isLoading } = useProfile();
   const { slug } = useParams<{ slug: string }>();
   const removeCachedAnswer = useRemoveCachedAnswer(slug);
+  const adjustAnswersCount = useAdjustAnswersCount(slug);
   const isAuthor = !isLoading && answer?.authorId === user?.id;
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
@@ -44,6 +49,7 @@ export default function AnswerCard({
       return;
     }
     await removeCachedAnswer(answer.id);
+    adjustAnswersCount(-1);
   };
 
   return (

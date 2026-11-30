@@ -19,11 +19,14 @@ export default async function QuestionDetailCard({
   cacheTag(cacheTags.questions.content(slug));
   cacheLife("days");
 
-  const { response: question } = await apiRequest<QuestionContent>(
+  const { response: question, status } = await apiRequest<QuestionContent>(
     questionEndpoints.content(slug),
     { method: httpMethod.get }
   );
-  if (!question) notFound();
+  if (!question) {
+    if (status === 404) notFound();
+    throw new Error("Could not load question");
+  }
 
   return (
     <Card size="sm" className="relative">

@@ -20,11 +20,14 @@ export default async function EditQuestionPage({
   const session = await getSession();
   if (!session) redirect("/login");
 
-  const { response: question } = await serverReq<Question>(
+  const { response: question, status } = await serverReq<Question>(
     questionEndpoints.bySlug(slug),
     { method: httpMethod.get }
   );
-  if (!question) notFound();
+  if (!question) {
+    if (status === 404) notFound();
+    throw new Error("Could not load question");
+  }
   if (question.authorId !== session.id) redirect(`/question/${slug}`);
 
   return (

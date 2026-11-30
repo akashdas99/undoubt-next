@@ -1,6 +1,7 @@
-export type ApiResult<T> =
+export type ApiResult<T> = (
   | { response: T; error: null }
-  | { response: null; error: unknown };
+  | { response: null; error: unknown }
+) & { status?: number };
 
 export function apiResult<T>(ok: boolean, body: unknown): ApiResult<T> {
   if (!ok) {
@@ -81,7 +82,7 @@ export async function apiRequest<T>(
       cache: "no-store",
     });
     const body = await readJson(response);
-    return apiResult<T>(response.ok, body);
+    return { ...apiResult<T>(response.ok, body), status: response.status };
   } catch {
     return apiResult<T>(false, { message: "Something went wrong" });
   }

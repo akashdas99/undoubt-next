@@ -10,7 +10,7 @@ import {
   useQuestion,
   useUpdateQuestionCache,
 } from "@/lib/queries/questions";
-import { useProfile } from "@/lib/queries/user";
+import { useProfile, type ProfileUser } from "@/lib/queries/user";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowBigDown, ArrowBigUp } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -61,7 +61,12 @@ export default function QuestionVoteButton({
     }
 
     const fallbackVote = currentVote;
+    const viewerId = user?.id;
     enqueueQuestionVote(questionId, async () => {
+      const current = queryClient.getQueryData<ProfileUser | null>(
+        queryKeys.users.profile()
+      );
+      if (current?.id !== viewerId) return;
       const detailKey = slug
         ? queryKeys.questions.detail(slug)
         : queryKeys.questions.details();
@@ -76,7 +81,12 @@ export default function QuestionVoteButton({
           },
         }),
       ]);
-      const cachedVote = readCachedUserVote(queryClient, questionId, slug);
+      const cachedVote = readCachedUserVote(
+        queryClient,
+        questionId,
+        viewerId,
+        slug
+      );
       const previous = cachedVote === undefined ? fallbackVote : cachedVote;
       const changes = calculateVoteChanges(newVote, previous);
       updateQuestion(questionId, (cached) => ({

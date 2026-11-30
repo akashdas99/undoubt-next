@@ -13,6 +13,8 @@ export const queryKeys = {
       [...queryKeys.questions.all(), "search", keyword] as const,
     details: () => [...queryKeys.questions.all(), "detail"] as const,
     detail: (slug: string) => [...queryKeys.questions.details(), slug] as const,
+    stats: (slug: string) =>
+      [...queryKeys.questions.all(), "stats", slug] as const,
   },
 
   answers: {

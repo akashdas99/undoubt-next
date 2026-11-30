@@ -7,33 +7,43 @@ import QuestionShareButton from "./questionShareButton";
 type QuestionCardFooterQuestion = Pick<Question, "answersCount" | "slug"> &
   Partial<Pick<Question, "title">>;
 
+export function AnswersLabel({ count }: { count: number }) {
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-xs font-semibold",
+        count > 0 ? "text-primary" : "text-muted-foreground"
+      )}
+    >
+      <MessageSquare size={16} />
+      <span>
+        {count > 0
+          ? `${count} ${count === 1 ? "Answer" : "Answers"}`
+          : "No answers yet"}
+      </span>
+    </div>
+  );
+}
+
 export function QuestionCardFooter({
   question,
   showShare = false,
   renderVote,
+  renderAnswers,
 }: {
   question: QuestionCardFooterQuestion;
   showShare?: boolean;
   renderVote: () => React.ReactNode;
+  renderAnswers?: () => React.ReactNode;
 }) {
-  const answersCount = question.answersCount ?? 0;
-
   return (
     <CardFooter className="justify-between text-xs">
       <div className="flex items-center gap-md">
-        <div
-          className={cn(
-            "flex items-center gap-xs font-semibold",
-            answersCount > 0 ? "text-primary" : "text-muted-foreground"
-          )}
-        >
-          <MessageSquare size={16} />
-          <span>
-            {answersCount > 0
-              ? `${answersCount} ${answersCount === 1 ? "Answer" : "Answers"}`
-              : "No answers yet"}
-          </span>
-        </div>
+        {renderAnswers ? (
+          renderAnswers()
+        ) : (
+          <AnswersLabel count={question.answersCount ?? 0} />
+        )}
         {showShare && question.title && (
           <QuestionShareButton slug={question.slug} title={question.title} />
         )}

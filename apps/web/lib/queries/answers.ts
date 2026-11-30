@@ -1,6 +1,7 @@
 import { apiRequest, httpMethod, type ApiRequest } from "@/lib/api/request";
 import { answerEndpoints } from "@/lib/domain/endpoints";
 import { queryKeys } from "@/lib/queries/keys";
+import type { AnswersCountData } from "@/lib/queries/questions";
 import {
   useInfiniteQuery,
   useQueryClient,
@@ -110,4 +111,17 @@ export function useRemoveCachedAnswer(slug: string) {
           : cached
     );
   };
+}
+
+export function useAdjustAnswersCount(slug: string) {
+  const queryClient = useQueryClient();
+
+  return (delta: number) =>
+    queryClient.setQueryData<AnswersCountData>(
+      queryKeys.questions.stats(slug),
+      (cached) =>
+        cached && {
+          answersCount: Math.max(0, cached.answersCount + delta),
+        }
+    );
 }

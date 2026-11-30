@@ -4,6 +4,7 @@ import { patchForm, postForm } from "@/lib/api/form";
 import { answerEndpoints } from "@/lib/domain/endpoints";
 
 import {
+  useAdjustAnswersCount,
   useUpsertCachedAnswer,
   type Answer,
   type AnswerListItem,
@@ -27,6 +28,7 @@ export default function AnswerForm({
   const params = useParams<{ slug: string }>();
   const { data: user } = useProfile();
   const upsertCachedAnswer = useUpsertCachedAnswer(params?.slug ?? "");
+  const adjustAnswersCount = useAdjustAnswersCount(params?.slug ?? "");
   const [isAddingAnswer, setIsAddingAnswer] = useState(false);
 
   const form = useForm<AnswerType>({
@@ -53,6 +55,7 @@ export default function AnswerForm({
             },
           });
         }
+        if (!answer) adjustAnswersCount(1);
         closeAnswerForm();
       };
 
