@@ -4,6 +4,7 @@ import { apiRequest, httpMethod } from "@/lib/api/request";
 import { questionEndpoints } from "@/lib/domain/endpoints";
 import { isEmpty } from "@/lib/functions";
 import { enqueueQuestionVote } from "@/lib/questionVoteQueue";
+import { queryKeys } from "@/lib/queries/keys";
 import {
   readCachedUserVote,
   useQuestion,
@@ -61,8 +62,22 @@ export default function QuestionVoteButton({
 
     const fallbackVote = currentVote;
     enqueueQuestionVote(questionId, async () => {
-      const previous =
-        readCachedUserVote(queryClient, questionId, slug) ?? fallbackVote;
+      const detailKey = slug
+        ? queryKeys.questions.detail(slug)
+        : queryKeys.questions.details();
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: queryKeys.questions.lists() }),
+        queryClient.cancelQueries({
+          queryKey: detailKey,
+          predicate: (query) => {
+            if (slug) return true;
+            const data = query.state.data as { id?: string } | undefined;
+            return data?.id === questionId;
+          },
+        }),
+      ]);
+      const cachedVote = readCachedUserVote(queryClient, questionId, slug);
+      const previous = cachedVote === undefined ? fallbackVote : cachedVote;
       const changes = calculateVoteChanges(newVote, previous);
       updateQuestion(questionId, (cached) => ({
         likes: Math.max(0, cached.likes + changes.likesDelta),
