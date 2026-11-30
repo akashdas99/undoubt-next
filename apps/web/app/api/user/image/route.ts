@@ -1,9 +1,9 @@
-import { db } from "@/db/drizzle";
-import { users } from "@workspace/db";
+import { apiRequest, httpMethod } from "@/lib/api/request";
 import { getSession } from "@/lib/auth/session";
+import { userEndpoints } from "@/lib/domain/endpoints";
 import { copy } from "@vercel/blob";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
-import { eq } from "drizzle-orm";
+import { INTERNAL_SECRET_HEADER } from "@workspace/constants";
 import { NextResponse } from "next/server";
 import path from "path";
 import { v4 as uuidv4 } from "uuid";
@@ -39,27 +39,30 @@ export async function POST(request: Request): Promise<NextResponse> {
         if (typeof userId !== "string")
           throw new Error("Could not upload file");
 
-        const [user] = await db
-          .select({
-            id: users.id,
-          })
-          .from(users)
-          .where(eq(users.id, userId))
-          .limit(1);
+        const secret = process.env.INTERNAL_API_SECRET;
+        if (!secret) throw new Error("Could not upload file");
 
-        if (!user) throw new Error("User not found");
+        const { error: userError } = await apiRequest(
+          userEndpoints.byId(userId),
+          { method: httpMethod.get }
+        );
+        if (userError) throw new Error("Could not save profile picture");
+
         const userPathName =
-          "user/" + user?.id + "/" + uuidv4() + path.extname(blob?.pathname);
+          "user/" + userId + "/" + uuidv4() + path.extname(blob?.pathname);
 
         const copiedBlog = await copy(blob?.url, userPathName, {
           access: "public",
         });
-        await db
-          .update(users)
-          .set({
-            profilePicture: copiedBlog?.pathname,
-          })
-          .where(eq(users.id, userId));
+        const { error } = await apiRequest(
+          userEndpoints.profilePicture(userId),
+          {
+            method: httpMethod.patch,
+            headers: { [INTERNAL_SECRET_HEADER]: secret },
+            body: { pathname: copiedBlog.pathname },
+          }
+        );
+        if (error) throw new Error("Could not save profile picture");
       },
     });
 

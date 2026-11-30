@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import {
   answers,
@@ -22,6 +23,7 @@ import {
   encodeCursor,
   selectCursorTimestamp,
 } from '../lib/cursor.js';
+import { revalidateQuestion } from '../lib/revalidate-question.js';
 import { sanitizeRichText } from '../lib/sanitize-rich-text.js';
 import { adjustUserStats } from '../users/adjust-user-stats.js';
 
@@ -54,7 +56,10 @@ const questionColumns = {
 };
 @Injectable()
 export class QuestionsService {
-  constructor(@InjectDrizzle() private readonly db: Database) {}
+  constructor(
+    @InjectDrizzle() private readonly db: Database,
+    private readonly config: ConfigService,
+  ) {}
 
   async list(
     keyword: string,
@@ -209,13 +214,14 @@ export class QuestionsService {
       });
     }
 
+    await revalidateQuestion(this.webOrigin(), updated.slug);
     return { slug: updated.slug };
   }
 
   async remove(user: RequestUser, questionData: DeleteQuestionType) {
     const questionId = questionData.id;
 
-    return this.db.transaction(async (tx) => {
+    const deleted = await this.db.transaction(async (tx) => {
       const forbidden = {
         statusCode: 404,
         error: 'QUESTION_NOT_FOUND_OR_FORBIDDEN',
@@ -261,8 +267,15 @@ export class QuestionsService {
         })),
       ]);
 
-      return { slug: removed.slug };
+      return removed;
     });
+
+    revalidateQuestion(this.webOrigin(), deleted.slug);
+    return { slug: deleted.slug };
+  }
+
+  private webOrigin() {
+    return this.config.getOrThrow<string>('WEB_ORIGIN');
   }
 
   async vote(user: RequestUser, questionId: string, voteType: VoteType) {

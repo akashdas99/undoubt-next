@@ -1,6 +1,6 @@
 "use client";
 
-import type { Answer } from "@workspace/db";
+import type { AnswerListItem } from "@/lib/queries/answers";
 import { Button } from "@workspace/ui/components/button";
 import {
   Dialog,
@@ -15,7 +15,11 @@ import { Pencil } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
 import AnswerForm from "./answerForm";
 
-export default function EditAnswerModal({ answer }: { answer: Answer }) {
+export default function EditAnswerModal({
+  answer,
+}: {
+  answer: AnswerListItem;
+}) {
   const actionsRef = useRef<DialogPrimitive.Root.Actions | null>(null);
 
   useLayoutEffect(() => () => actionsRef.current?.close(), []);

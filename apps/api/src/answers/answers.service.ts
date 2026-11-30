@@ -107,7 +107,7 @@ export class AnswersService {
           authorId: user.id,
           questionId: stats.questionId,
         })
-        .returning({ id: answers.id });
+        .returning();
 
       await adjustUserStats(tx, [{ userId: user.id, answerDelta: 1 }]);
       return answer;
@@ -123,7 +123,7 @@ export class AnswersService {
       .update(answers)
       .set({ description })
       .where(and(eq(answers.id, id), eq(answers.authorId, user.id)))
-      .returning({ id: answers.id });
+      .returning();
 
     if (!updated) {
       throw new NotFoundException({
@@ -132,6 +132,7 @@ export class AnswersService {
         message: 'Answer not found or you do not have permission to edit it',
       });
     }
+    return updated;
   }
 
   async remove(user: RequestUser, id: string) {

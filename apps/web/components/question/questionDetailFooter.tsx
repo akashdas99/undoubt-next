@@ -1,7 +1,11 @@
-import { getQuestionStatsBySlug } from "@/data/question";
+import { httpMethod } from "@/lib/api/request";
+import { serverReq } from "@/lib/api/with-session";
+import { questionEndpoints } from "@/lib/domain/endpoints";
+import type { QuestionStats } from "@/lib/queries/questions";
 import { CardFooter } from "@workspace/ui/components/card";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { notFound } from "next/navigation";
+import AnswersCount from "./answersCount";
 import { QuestionCardFooter } from "./questionCardFooter";
 import HydratedQuestionVote from "./hydratedQuestionVote";
 
@@ -14,15 +18,15 @@ export function QuestionDetailFooterSkeleton() {
   );
 }
 
-export default async function QuestionDetailFooter({
-  slug,
-  userId,
-}: {
-  slug: string;
-  userId: string | null;
-}) {
-  const stats = await getQuestionStatsBySlug(slug, userId);
-  if (!stats) notFound();
+export default async function QuestionDetailFooter({ slug }: { slug: string }) {
+  const { response: stats, status } = await serverReq<QuestionStats>(
+    questionEndpoints.stats(slug),
+    { method: httpMethod.get }
+  );
+  if (!stats) {
+    if (status === 404) notFound();
+    throw new Error("Could not load question stats");
+  }
 
   const vote = {
     id: stats.id,
@@ -36,6 +40,9 @@ export default async function QuestionDetailFooter({
     <QuestionCardFooter
       question={{ answersCount: stats.answersCount ?? 0, slug }}
       renderVote={() => <HydratedQuestionVote question={vote} />}
+      renderAnswers={() => (
+        <AnswersCount slug={slug} initialCount={stats.answersCount ?? 0} />
+      )}
     />
   );
 }

@@ -72,10 +72,8 @@ const createResponse = (request: NextRequest, nonce: string) => {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
 
-  /* eslint-disable drizzle/enforce-delete-with-where -- Web Headers API */
   requestHeaders.delete(CLIENT_IP_HEADER);
   requestHeaders.delete(PROXY_SECRET_HEADER);
-  /* eslint-enable drizzle/enforce-delete-with-where */
   if (
     pathname.startsWith("/auth/") &&
     process.env.PROXY_SECRET &&

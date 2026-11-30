@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { userStats, users, type Database } from '@workspace/db';
 import { desc, eq, sql } from 'drizzle-orm';
@@ -35,6 +39,20 @@ export class UsersService {
       .from(users)
       .where(eq(users.id, userId))
       .limit(1);
+
+    if (!user) throw new NotFoundException('User not found');
+    return user;
+  }
+
+  async setProfilePicture(userId: string, pathname: string) {
+    if (!pathname.startsWith(`user/${userId}/`)) {
+      throw new BadRequestException('Invalid pathname');
+    }
+    const [user] = await this.db
+      .update(users)
+      .set({ profilePicture: pathname })
+      .where(eq(users.id, userId))
+      .returning({ id: users.id });
 
     if (!user) throw new NotFoundException('User not found');
     return user;
