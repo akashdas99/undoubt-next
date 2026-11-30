@@ -1,4 +1,4 @@
-import RegisterForm from "@/components/auth/registerForm";
+import RegisterForm from "@/features/auth/components/registerForm";
 
 const Register = () => {
   return <RegisterForm />;

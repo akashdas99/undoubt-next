@@ -1,13 +1,13 @@
-import AddAnswer from "@/components/answer/addAnswer";
-import AnswerList from "@/components/answer/answerList";
-import { AnswerListSkeleton } from "@/components/answer/answerListSkeleton";
-import { QuestionCardSkeleton } from "@/components/question/questionCardSkeleton";
-import QuestionDeleteModal from "@/components/question/questionDeleteModal";
-import QuestionSection from "@/components/question/questionSection";
+import AddAnswer from "@/features/answer/components/addAnswer";
+import AnswerList from "@/features/answer/components/answerList";
+import { AnswerListSkeleton } from "@/features/answer/components/answerListSkeleton";
+import { QuestionCardSkeleton } from "@/features/question/components/questionCardSkeleton";
+import QuestionDeleteModal from "@/features/question/components/questionDeleteModal";
+import QuestionSection from "@/features/question/components/questionSection";
 import { apiRequest, httpMethod } from "@/lib/api/request";
 import { serverReq } from "@/lib/api/with-session";
 import { questionEndpoints } from "@/lib/domain/endpoints";
-import type { Question } from "@/lib/queries/questions";
+import type { Question } from "@/features/question/questions";
 import { Metadata } from "next";
 import { Suspense } from "react";
 

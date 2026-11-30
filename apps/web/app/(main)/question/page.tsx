@@ -1,4 +1,4 @@
-import QuestionForm from "@/components/question/questionForm";
+import QuestionForm from "@/features/question/components/questionForm";
 
 export default async function AddQuestionPage() {
   return <QuestionForm />;

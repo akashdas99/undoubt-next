@@ -1,6 +1,6 @@
-import AuthBrandPanel from "@/components/auth/authBrandPanel";
-import { Logo } from "@/components/common/logo";
-import { ThemeToggle } from "@/components/common/themeToggle";
+import AuthBrandPanel from "@/features/auth/components/authBrandPanel";
+import { Logo } from "@/components/layout/logo";
+import { ThemeToggle } from "@/components/layout/themeToggle";
 
 export default function AuthLayout({
   children,

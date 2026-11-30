@@ -1,5 +1,5 @@
-import { AuthHeading } from "@/components/auth/authHeading";
-import ResetPasswordForm from "@/components/auth/resetPasswordForm";
+import { AuthHeading } from "@/features/auth/components/authHeading";
+import ResetPasswordForm from "@/features/auth/components/resetPasswordForm";
 import Link from "next/link";
 
 interface ResetPasswordPageProps {
