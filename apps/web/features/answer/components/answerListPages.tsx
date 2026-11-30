@@ -1,7 +1,8 @@
 "use client";
 
 import { INTERSECTION_THRESHOLD } from "@/lib/constants";
-import { useAnswersInfinite, type AnswerListItem } from "@/features/answer/answers";
+import { useAnswersInfinite } from "@/features/answer/hooks/useAnswers";
+import { type AnswerListItem } from "@/features/answer/types";
 import { Button } from "@workspace/ui/components/button";
 import { Loader2 } from "lucide-react";
 import { useEffect, useRef } from "react";

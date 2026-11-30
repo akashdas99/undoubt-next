@@ -1,6 +1,6 @@
 import { httpMethod } from "@/lib/api/request";
 import { serverReq } from "@/lib/api/with-session";
-import { authEndpoints } from "@/lib/auth/endpoints";
+import { authEndpoints } from "@/features/auth/api/endpoints";
 import { cache } from "react";
 
 export type Viewer = {

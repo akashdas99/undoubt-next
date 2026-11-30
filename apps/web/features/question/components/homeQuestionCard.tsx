@@ -1,7 +1,7 @@
 "use client";
 
 import { useIsClamped } from "@/features/question/hooks/useIsClamped";
-import { Question } from "@/features/question/questions";
+import { Question } from "@/features/question/types";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";

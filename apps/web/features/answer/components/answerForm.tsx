@@ -1,15 +1,14 @@
 "use client";
 import { FieldError, FieldGroup } from "@workspace/ui/components/field";
 import { patchForm, postForm } from "@/lib/api/form";
-import { answerEndpoints } from "@/lib/domain/endpoints";
+import { answerEndpoints } from "@/features/answer/api/endpoints";
 
 import {
   useAdjustAnswersCount,
   useUpsertCachedAnswer,
-  type Answer,
-  type AnswerListItem,
-} from "@/features/answer/answers";
-import { useProfile } from "@/lib/queries/user";
+} from "@/features/answer/hooks/useAnswers";
+import { type Answer, type AnswerListItem } from "@/features/answer/types";
+import { useProfile } from "@/features/user/hooks/useProfile";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnswerSchema, AnswerType } from "@workspace/validations/answer";
 import { useParams } from "next/navigation";

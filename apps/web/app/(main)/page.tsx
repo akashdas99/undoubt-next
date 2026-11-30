@@ -1,5 +1,5 @@
 import { SessionWrapper } from "@/components/layout/sessionWrapper";
-import TopContributorsList from "@/features/contributors/components/topContributorsList";
+import TopContributorsList from "@/features/user/components/topContributorsList";
 import { QuestionCardSkeleton } from "@/features/question/components/questionCardSkeleton";
 import QuestionList from "@/features/question/components/questionList";
 import { Skeleton } from "@workspace/ui/components/skeleton";

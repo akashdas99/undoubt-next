@@ -2,8 +2,8 @@
 
 import { FormEditor, FormInput } from "@/components/ui/form";
 import { patchForm, postForm } from "@/lib/api/form";
-import { questionEndpoints } from "@/lib/domain/endpoints";
-import { useUpdateQuestionCache } from "@/features/question/questions";
+import { questionEndpoints } from "@/features/question/api/endpoints";
+import { useUpdateQuestionCache } from "@/features/question/hooks/useUpdateQuestionCache";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@workspace/ui/components/button";
 import { ConfirmationModal } from "@workspace/ui/components/confirmationModal";

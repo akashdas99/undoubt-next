@@ -1,19 +1,10 @@
 "use client";
 
 import { apiRequest, httpMethod } from "@/lib/api/request";
-import { userEndpoints } from "@/lib/domain/endpoints";
+import { userEndpoints } from "@/features/user/api/endpoints";
+import { type ProfileUser } from "@/features/user/types";
 import { queryKeys } from "@/lib/queries/keys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-
-export type ProfileUser = {
-  id: string;
-  name: string;
-  userName: string;
-  email: string;
-  createdAt: string | Date;
-  updatedAt: string | Date;
-  profilePicture: string | null;
-};
 
 export function useProfile(enabled = false) {
   return useQuery({

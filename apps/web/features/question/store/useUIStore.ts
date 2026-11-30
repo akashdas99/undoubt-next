@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { useMulti } from "./useMulti";
+import { useMulti } from "@/store/useMulti";
 
 interface DeleteModalState {
   isOpen: boolean;

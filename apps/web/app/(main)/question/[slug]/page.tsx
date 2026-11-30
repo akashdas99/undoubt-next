@@ -6,8 +6,8 @@ import QuestionDeleteModal from "@/features/question/components/questionDeleteMo
 import QuestionSection from "@/features/question/components/questionSection";
 import { apiRequest, httpMethod } from "@/lib/api/request";
 import { serverReq } from "@/lib/api/with-session";
-import { questionEndpoints } from "@/lib/domain/endpoints";
-import type { Question } from "@/features/question/questions";
+import { questionEndpoints } from "@/features/question/api/endpoints";
+import type { Question } from "@/features/question/types";
 import { Metadata } from "next";
 import { Suspense } from "react";
 

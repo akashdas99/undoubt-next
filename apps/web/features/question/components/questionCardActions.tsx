@@ -1,8 +1,8 @@
 "use client";
 
-import { Question } from "@/features/question/questions";
-import { useProfile } from "@/lib/queries/user";
-import { useUIStoreSelector } from "@/store/useUIStore";
+import { Question } from "@/features/question/types";
+import { useProfile } from "@/features/user/hooks/useProfile";
+import { useUIStoreSelector } from "@/features/question/store/useUIStore";
 import { Button } from "@workspace/ui/components/button";
 import { CardAction } from "@workspace/ui/components/card";
 import {

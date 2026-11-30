@@ -1,6 +1,6 @@
 "use client";
 import { isEmpty } from "@/lib/functions";
-import { useProfile } from "@/lib/queries/user";
+import { useProfile } from "@/features/user/hooks/useProfile";
 import { Button } from "@workspace/ui/components/button";
 import {
   Dialog,

@@ -1,9 +1,9 @@
 "use client";
 
 import { apiRequest, httpMethod } from "@/lib/api/request";
-import { questionEndpoints } from "@/lib/domain/endpoints";
+import { questionEndpoints } from "@/features/question/api/endpoints";
 import { queryKeys } from "@/lib/queries/keys";
-import type { QuestionStats } from "@/features/question/questions";
+import type { QuestionStats } from "@/features/question/types";
 import type { AnswersCountData } from "@/types/misc";
 import { useQuery } from "@tanstack/react-query";
 import { AnswersLabel } from "./questionCardFooter";

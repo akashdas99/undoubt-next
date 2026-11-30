@@ -1,4 +1,4 @@
-import { getSession } from "@/lib/auth/session";
+import { getSession } from "@/features/auth/api/session";
 
 type Session = Awaited<ReturnType<typeof getSession>>;
 

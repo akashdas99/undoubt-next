@@ -1,6 +1,6 @@
 import { apiRequest, httpMethod } from "@/lib/api/request";
-import { getSession } from "@/lib/auth/session";
-import { userEndpoints } from "@/lib/domain/endpoints";
+import { getSession } from "@/features/auth/api/session";
+import { userEndpoints } from "@/features/user/api/endpoints";
 import { copy } from "@vercel/blob";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { INTERNAL_SECRET_HEADER } from "@workspace/constants";

@@ -2,7 +2,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { authEndpoints } from "@/lib/auth/endpoints";
+import { authEndpoints } from "@/features/auth/api/endpoints";
 import { postForm } from "@/lib/api/form";
 import { AuthHeading } from "@/features/auth/components/authHeading";
 import { AuthSwitchLink } from "@/features/auth/components/authSwitchLink";

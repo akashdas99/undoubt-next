@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/api/request";
 import getQueryClient from "@/lib/getQueryClient";
-import { fetchAnswerPage } from "@/features/answer/answers";
+import { fetchAnswerPage } from "@/features/answer/api/fetchAnswerPage";
 import { queryKeys } from "@/lib/queries/keys";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import AnswerListPages from "./answerListPages";

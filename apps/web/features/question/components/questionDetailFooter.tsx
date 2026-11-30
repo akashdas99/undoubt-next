@@ -1,7 +1,7 @@
 import { httpMethod } from "@/lib/api/request";
 import { serverReq } from "@/lib/api/with-session";
-import { questionEndpoints } from "@/lib/domain/endpoints";
-import type { QuestionStats } from "@/features/question/questions";
+import { questionEndpoints } from "@/features/question/api/endpoints";
+import type { QuestionStats } from "@/features/question/types";
 import { CardFooter } from "@workspace/ui/components/card";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { notFound } from "next/navigation";

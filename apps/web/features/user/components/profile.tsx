@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { httpMethod } from "@/lib/api/request";
 import { serverReq } from "@/lib/api/with-session";
-import { userEndpoints } from "@/lib/domain/endpoints";
-import type { ProfileUser } from "@/lib/queries/user";
+import { userEndpoints } from "@/features/user/api/endpoints";
+import type { ProfileUser } from "@/features/user/types";
 import UserImage from "@/components/ui/userImage";
 import ImageUpload from "./imageUpload";
 

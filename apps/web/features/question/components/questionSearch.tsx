@@ -1,7 +1,7 @@
 "use client";
 
 import useDebounce from "@/features/question/hooks/useDebounce";
-import { useQuestionsByKeyword } from "@/features/question/questions";
+import { useQuestionsByKeyword } from "@/features/question/hooks/useQuestions";
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";

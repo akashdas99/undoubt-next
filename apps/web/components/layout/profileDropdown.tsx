@@ -15,7 +15,7 @@ import LogoutMenuItem from "./logoutMenuItem";
 import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import UserImage from "@/components/ui/userImage";
-import type { ProfileUser } from "@/lib/queries/user";
+import type { ProfileUser } from "@/features/user/types";
 
 export async function ProfileDropdown({ user }: { user?: ProfileUser | null }) {
   "use cache";

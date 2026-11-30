@@ -1,4 +1,4 @@
-import Profile from "@/features/profile/components/profile";
+import Profile from "@/features/user/components/profile";
 
 const ProfilePage = () => {
   return <Profile />;

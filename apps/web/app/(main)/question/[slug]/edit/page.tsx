@@ -1,9 +1,9 @@
 import QuestionForm from "@/features/question/components/questionForm";
 import { httpMethod } from "@/lib/api/request";
 import { serverReq } from "@/lib/api/with-session";
-import { questionEndpoints } from "@/lib/domain/endpoints";
-import type { Question } from "@/features/question/questions";
-import { getSession } from "@/lib/auth/session";
+import { questionEndpoints } from "@/features/question/api/endpoints";
+import type { Question } from "@/features/question/types";
+import { getSession } from "@/features/auth/api/session";
 import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 

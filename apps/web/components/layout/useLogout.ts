@@ -1,7 +1,7 @@
 "use client";
 
 import { apiRequest, httpMethod } from "@/lib/api/request";
-import { authEndpoints } from "@/lib/auth/endpoints";
+import { authEndpoints } from "@/features/auth/api/endpoints";
 import { useRouter } from "next/navigation";
 
 export function useLogout() {

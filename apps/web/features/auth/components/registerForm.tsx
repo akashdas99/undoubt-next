@@ -2,12 +2,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { authEndpoints } from "@/lib/auth/endpoints";
+import { authEndpoints } from "@/features/auth/api/endpoints";
 import { postForm } from "@/lib/api/form";
 import { AuthHeading } from "@/features/auth/components/authHeading";
 import { AuthSwitchLink } from "@/features/auth/components/authSwitchLink";
 import { FormInput, FormPassword } from "@/components/ui/form";
-import { useInvalidateProfile } from "@/lib/queries/user";
+import { useInvalidateProfile } from "@/features/user/hooks/useProfile";
 import { RegisterType } from "@/features/auth/types";
 import { Button } from "@workspace/ui/components/button";
 import { FieldError, FieldGroup } from "@workspace/ui/components/field";

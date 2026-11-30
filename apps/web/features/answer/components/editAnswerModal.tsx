@@ -1,6 +1,6 @@
 "use client";
 
-import type { AnswerListItem } from "@/features/answer/answers";
+import type { AnswerListItem } from "@/features/answer/types";
 import { Button } from "@workspace/ui/components/button";
 import {
   Dialog,

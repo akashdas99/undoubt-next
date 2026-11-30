@@ -2,9 +2,9 @@
 
 import { deleteRequest } from "@/lib/api/form";
 import { parseFormErrors } from "@/lib/api/formErrors";
-import { questionEndpoints } from "@/lib/domain/endpoints";
-import { useUpdateQuestionCache } from "@/features/question/questions";
-import { useUIStoreSelector } from "@/store/useUIStore";
+import { questionEndpoints } from "@/features/question/api/endpoints";
+import { useUpdateQuestionCache } from "@/features/question/hooks/useUpdateQuestionCache";
+import { useUIStoreSelector } from "@/features/question/store/useUIStore";
 import { ConfirmationModal } from "@workspace/ui/components/confirmationModal";
 import { useRouter } from "next/navigation";
 

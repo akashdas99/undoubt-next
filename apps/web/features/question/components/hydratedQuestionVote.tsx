@@ -1,6 +1,6 @@
 import getQueryClient from "@/lib/getQueryClient";
 import { queryKeys } from "@/lib/queries/keys";
-import { Question } from "@/features/question/questions";
+import { Question } from "@/features/question/types";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import QuestionVoteButton from "./questionVoteButton";
 

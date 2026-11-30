@@ -26,8 +26,8 @@ export default [
   ...features.map((feature) =>
     restrictImports(
       [`features/${feature}/**`],
-      `^@/features/(?!${feature}/)`,
-      "A feature cannot import another feature. Compose them in app/ or components/layout."
+      `^@/features/(?!(${feature}|user)/)`,
+      "A feature can import only itself and features/user. Compose them in app/ or components/layout."
     )
   ),
   restrictImports(

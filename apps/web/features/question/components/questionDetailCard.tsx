@@ -1,7 +1,7 @@
 import { apiRequest, httpMethod } from "@/lib/api/request";
 import { cacheTags } from "@/lib/cache/tags";
-import { questionEndpoints } from "@/lib/domain/endpoints";
-import type { QuestionContent } from "@/features/question/questions";
+import { questionEndpoints } from "@/features/question/api/endpoints";
+import type { QuestionContent } from "@/features/question/types";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";

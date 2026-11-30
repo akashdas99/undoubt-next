@@ -2,15 +2,15 @@
 
 import { deleteRequest } from "@/lib/api/form";
 import { parseFormErrors } from "@/lib/api/formErrors";
-import { answerEndpoints } from "@/lib/domain/endpoints";
+import { answerEndpoints } from "@/features/answer/api/endpoints";
 import { formatShortDate } from "@/lib/date";
-import { useProfile } from "@/lib/queries/user";
+import { useProfile } from "@/features/user/hooks/useProfile";
 
 import {
   useAdjustAnswersCount,
   useRemoveCachedAnswer,
-  type Answer,
-} from "@/features/answer/answers";
+} from "@/features/answer/hooks/useAnswers";
+import { type Answer } from "@/features/answer/types";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { CalendarDays } from "lucide-react";
 import { useParams } from "next/navigation";

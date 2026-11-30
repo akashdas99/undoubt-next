@@ -1,5 +1,5 @@
 import { apiRequest, httpMethod } from "@/lib/api/request";
-import { userEndpoints } from "@/lib/domain/endpoints";
+import { userEndpoints } from "@/features/user/api/endpoints";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import ContributorCard from "./contributorCard";
 

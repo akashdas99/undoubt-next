@@ -1,6 +1,6 @@
 "use client";
 
-import { useInvalidateProfile } from "@/lib/queries/user";
+import { useInvalidateProfile } from "@/features/user/hooks/useProfile";
 import { upload } from "@vercel/blob/client";
 import { Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";

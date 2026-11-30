@@ -1,16 +1,15 @@
 "use client";
 
 import { apiRequest, httpMethod } from "@/lib/api/request";
-import { questionEndpoints } from "@/lib/domain/endpoints";
+import { questionEndpoints } from "@/features/question/api/endpoints";
 import { isEmpty } from "@/lib/functions";
-import { enqueueQuestionVote } from "@/features/question/questionVoteQueue";
+import { enqueueQuestionVote } from "@/features/question/api/voteQueue";
 import { queryKeys } from "@/lib/queries/keys";
-import {
-  readCachedUserVote,
-  useQuestion,
-  useUpdateQuestionCache,
-} from "@/features/question/questions";
-import { useProfile, type ProfileUser } from "@/lib/queries/user";
+import { readCachedUserVote } from "@/features/question/api/readCachedUserVote";
+import { useQuestion } from "@/features/question/hooks/useQuestions";
+import { useUpdateQuestionCache } from "@/features/question/hooks/useUpdateQuestionCache";
+import { useProfile } from "@/features/user/hooks/useProfile";
+import { type ProfileUser } from "@/features/user/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowBigDown, ArrowBigUp } from "lucide-react";
 import { useRouter } from "next/navigation";

@@ -1,10 +1,10 @@
 import getQueryClient from "@/lib/getQueryClient";
 import { queryKeys } from "@/lib/queries/keys";
-import type { ProfileUser } from "@/lib/queries/user";
-import { getSession } from "@/lib/auth/session";
+import type { ProfileUser } from "@/features/user/types";
+import { getSession } from "@/features/auth/api/session";
 import { httpMethod } from "@/lib/api/request";
 import { serverReq } from "@/lib/api/with-session";
-import { userEndpoints } from "@/lib/domain/endpoints";
+import { userEndpoints } from "@/features/user/api/endpoints";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
 export async function ProfileWrapper({

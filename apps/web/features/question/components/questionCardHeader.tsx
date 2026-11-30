@@ -3,7 +3,7 @@ import {
   formatExactDateTime,
   toDateTimeAttribute,
 } from "@/lib/date";
-import { Question } from "@/features/question/questions";
+import { Question } from "@/features/question/types";
 import { CardHeader, CardTitle } from "@workspace/ui/components/card";
 import UserImage from "@/components/ui/userImage";
 import QuestionCardActions from "./questionCardActions";

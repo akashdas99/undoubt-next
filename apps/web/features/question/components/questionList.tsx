@@ -1,7 +1,7 @@
 import getQueryClient from "@/lib/getQueryClient";
 import { QUESTIONS_PER_PAGE } from "@/lib/constants";
 import { serverReq } from "@/lib/api/with-session";
-import { fetchQuestionPage } from "@/features/question/questions";
+import { fetchQuestionPage } from "@/features/question/api/fetchQuestionPage";
 import { queryKeys } from "@/lib/queries/keys";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import InfiniteQuestionList from "./infiniteQuestionList";
