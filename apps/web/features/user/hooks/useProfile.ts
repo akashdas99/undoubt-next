@@ -1,7 +1,7 @@
 "use client";
 
+import { userKeys } from "@/features/user/api/userKeys";
 import { profileOptions } from "@/features/user/api/userQueries";
-import { queryKeys } from "@/shared/api/queryKeys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useProfile(enabled = false) {
@@ -12,6 +12,6 @@ export function useInvalidateProfile() {
   const queryClient = useQueryClient();
 
   return () => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.users.profile() });
+    queryClient.invalidateQueries({ queryKey: userKeys.profile() });
   };
 }

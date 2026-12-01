@@ -25,49 +25,58 @@ export default function EditorToolBar({ editor }: EditorToolBarProps) {
 
   const Options = [
     {
+      label: "Bold",
       icon: <Bold className="size-md" />,
       onClick: () => editor.chain().focus().toggleBold().run(),
-      preesed: editor.isActive("bold"),
+      pressed: editor.isActive("bold"),
     },
     {
+      label: "Italic",
       icon: <Italic className="size-md" />,
       onClick: () => editor.chain().focus().toggleItalic().run(),
-      preesed: editor.isActive("italic"),
+      pressed: editor.isActive("italic"),
     },
     {
+      label: "Strikethrough",
       icon: <Strikethrough className="size-md" />,
       onClick: () => editor.chain().focus().toggleStrike().run(),
-      preesed: editor.isActive("strike"),
+      pressed: editor.isActive("strike"),
     },
     {
+      label: "Align left",
       icon: <AlignLeft className="size-md" />,
       onClick: () => editor.chain().focus().setTextAlign("left").run(),
-      preesed: editor.isActive({ textAlign: "left" }),
+      pressed: editor.isActive({ textAlign: "left" }),
     },
     {
+      label: "Align center",
       icon: <AlignCenter className="size-md" />,
       onClick: () => editor.chain().focus().setTextAlign("center").run(),
-      preesed: editor.isActive({ textAlign: "center" }),
+      pressed: editor.isActive({ textAlign: "center" }),
     },
     {
+      label: "Align right",
       icon: <AlignRight className="size-md" />,
       onClick: () => editor.chain().focus().setTextAlign("right").run(),
-      preesed: editor.isActive({ textAlign: "right" }),
+      pressed: editor.isActive({ textAlign: "right" }),
     },
     {
+      label: "Bulleted list",
       icon: <List className="size-md" />,
       onClick: () => editor.chain().focus().toggleBulletList().run(),
-      preesed: editor.isActive("bulletList"),
+      pressed: editor.isActive("bulletList"),
     },
     {
+      label: "Numbered list",
       icon: <ListOrdered className="size-md" />,
       onClick: () => editor.chain().focus().toggleOrderedList().run(),
-      preesed: editor.isActive("orderedList"),
+      pressed: editor.isActive("orderedList"),
     },
     {
+      label: "Code block",
       icon: <Code className="size-md" />,
       onClick: () => editor.chain().focus().toggleCodeBlock().run(),
-      preesed: editor.isActive("code"),
+      pressed: editor.isActive("codeBlock"),
     },
   ];
 
@@ -75,11 +84,12 @@ export default function EditorToolBar({ editor }: EditorToolBarProps) {
     <div className="mb-xxs">
       <div className="sticky top-2xl z-50 w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-full border border-field-border bg-input/50 text-foreground">
         <div className="flex w-max flex-nowrap items-center gap-xxs p-xs">
-          {Options.map((option, i) => (
+          {Options.map((option) => (
             <Toggle
-              key={i}
+              key={option.label}
+              aria-label={option.label}
               size="sm"
-              pressed={option.preesed}
+              pressed={option.pressed}
               onPressedChange={option.onClick}
               className="size-xl min-w-xl shrink-0 p-0"
             >

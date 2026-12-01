@@ -1,3 +1,4 @@
+import { QUERY_STALE_TIME_MS } from "@/shared/config/constants";
 import {
   defaultShouldDehydrateQuery,
   environmentManager,
@@ -8,7 +9,7 @@ function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 60 * 1000,
+        staleTime: QUERY_STALE_TIME_MS,
         refetchOnWindowFocus: false,
       },
       dehydrate: {

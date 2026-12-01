@@ -1,6 +1,7 @@
 "use client";
 
-import { submitForm } from "@/shared/api/form";
+import { setFormErrors } from "@/shared/lib/setFormErrors";
+import { useMutation } from "@tanstack/react-query";
 import {
   createQuestion,
   updateQuestionById,
@@ -38,7 +39,6 @@ export default function QuestionForm({
   const router = useRouter();
   const { updateQuestion } = useUpdateQuestionCache();
   const [isDiscardOpen, setIsDiscardOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const shouldResetRef = useRef(false);
   const questionHref = question ? `/question/${question.slug}` : "/";
 
@@ -53,6 +53,27 @@ export default function QuestionForm({
       : { title: "", description: "" },
   });
   const { isDirty } = form.formState;
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: (data: QuestionType | EditQuestionType) =>
+      question ? updateQuestionById(question.id, data) : createQuestion(data),
+    onSuccess: (_, data) => {
+      if (!question) {
+        form.reset({ title: "", description: "" });
+        router.replace("/");
+        router.refresh();
+        return;
+      }
+      updateQuestion(question.id, {
+        title: data.title,
+        description: data.description ?? "",
+      });
+      shouldResetRef.current = true;
+      router.replace(questionHref);
+      router.refresh();
+    },
+    onError: (error) => setFormErrors(error, form.setError),
+  });
 
   useLayoutEffect(
     () => () => {
@@ -73,40 +94,6 @@ export default function QuestionForm({
     return () => window.removeEventListener("beforeunload", warnBeforeUnload);
   }, [isDirty]);
 
-  const onSubmit = async (data: QuestionType | EditQuestionType) => {
-    setIsSubmitting(true);
-    try {
-      if (!question) {
-        await submitForm(
-          () => createQuestion(data),
-          form.setError,
-          () => {
-            form.reset({ title: "", description: "" });
-            router.replace("/");
-            router.refresh();
-          }
-        );
-        return;
-      }
-
-      await submitForm(
-        () => updateQuestionById(question.id, data),
-        form.setError,
-        () => {
-          updateQuestion(question.id, {
-            title: data.title,
-            description: data.description ?? "",
-          });
-          shouldResetRef.current = true;
-          router.replace(questionHref);
-          router.refresh();
-        }
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   const leave = () => {
     setIsDiscardOpen(false);
     form.reset();
@@ -124,7 +111,10 @@ export default function QuestionForm({
         <h1 className="mb-xs font-display text-display">
           {question ? "Edit Question" : "Add Question"}
         </h1>
-        <form id="question-form" onSubmit={form.handleSubmit(onSubmit)}>
+        <form
+          id="question-form"
+          onSubmit={form.handleSubmit((data) => mutate(data))}
+        >
           <FieldGroup>
             <FormInput
               control={form.control}
@@ -140,7 +130,7 @@ export default function QuestionForm({
           </FieldGroup>
           <FieldError errors={[form.formState.errors.root]} />
           <div className="mt-xs flex flex-col flex-wrap gap-x-xs sm:flex-row">
-            <Button type="submit" className="mt-sm" loading={isSubmitting}>
+            <Button type="submit" className="mt-sm" loading={isPending}>
               {question ? "Save Changes" : "Add Question"}
             </Button>
             {question && (
@@ -149,7 +139,7 @@ export default function QuestionForm({
                 variant="outline"
                 className="mt-sm"
                 onClick={onCancel}
-                disabled={isSubmitting}
+                disabled={isPending}
               >
                 Cancel
               </Button>

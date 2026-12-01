@@ -1,9 +1,9 @@
 import {
   apiRequest,
   httpMethod,
-  type ApiRequest,
   type ApiRequestInit,
 } from "@/shared/api/request";
+import { privateReq } from "#transport";
 import { questionEndpoints } from "@/features/question/api/endpoints";
 import type {
   PaginatedResponse,
@@ -12,44 +12,31 @@ import type {
   QuestionStats,
 } from "@/features/question/types";
 
-export async function fetchQuestionPage(
-  searchParams: ApiRequestInit["searchParams"],
-  request: ApiRequest = apiRequest
-): Promise<PaginatedResponse> {
-  const { response, error } = await request<PaginatedResponse>(
-    questionEndpoints.list,
-    { method: httpMethod.get, searchParams }
-  );
-  if (error) {
-    throw error;
-  }
-  if (!response) {
-    throw new Error("Could not load questions");
-  }
-  return response;
-}
+export const fetchQuestionPage = (
+  searchParams: ApiRequestInit["searchParams"]
+) =>
+  privateReq<PaginatedResponse>(questionEndpoints.list, {
+    method: httpMethod.get,
+    searchParams,
+  });
 
-export const getQuestionSlugs = (request: ApiRequest = apiRequest) =>
-  request<{ slug: string }[]>(questionEndpoints.slugs, {
+export const getQuestionSlugs = () =>
+  apiRequest<{ slug: string }[]>(questionEndpoints.slugs, {
     method: httpMethod.get,
   });
 
-export const getQuestion = (slug: string, request: ApiRequest = apiRequest) =>
-  request<Question>(questionEndpoints.bySlug(slug), { method: httpMethod.get });
-
-export const getQuestionContent = (
-  slug: string,
-  request: ApiRequest = apiRequest
-) =>
-  request<QuestionContent>(questionEndpoints.content(slug), {
+export const getQuestion = (slug: string) =>
+  privateReq<Question>(questionEndpoints.bySlug(slug), {
     method: httpMethod.get,
   });
 
-export const getQuestionStats = (
-  slug: string,
-  request: ApiRequest = apiRequest
-) =>
-  request<QuestionStats>(questionEndpoints.stats(slug), {
+export const getQuestionContent = (slug: string) =>
+  apiRequest<QuestionContent>(questionEndpoints.content(slug), {
+    method: httpMethod.get,
+  });
+
+export const getQuestionStats = (slug: string) =>
+  privateReq<QuestionStats>(questionEndpoints.stats(slug), {
     method: httpMethod.get,
   });
 

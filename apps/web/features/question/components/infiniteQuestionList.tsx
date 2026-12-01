@@ -7,13 +7,7 @@ import { useEffect, useRef } from "react";
 import HomeQuestionCard from "./homeQuestionCard";
 import QuestionDeleteModal from "./questionDeleteModal";
 
-interface InfiniteQuestionListProps {
-  userId?: string | null;
-}
-
-export default function InfiniteQuestionList({
-  userId,
-}: InfiniteQuestionListProps) {
+export default function InfiniteQuestionList() {
   const observerRef = useRef<HTMLDivElement>(null);
 
   const {
@@ -25,7 +19,7 @@ export default function InfiniteQuestionList({
     fetchNextPage,
     hasNextPage,
     refetch,
-  } = useQuestionsInfinite("", userId);
+  } = useQuestionsInfinite();
 
   const questions = data?.pages?.flatMap((page) => page.data) ?? [];
 

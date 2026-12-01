@@ -1,7 +1,7 @@
 "use client";
 
 import { deleteAnswer } from "@/features/answer/api/answerApi";
-import { parseFormErrors } from "@/shared/api/formErrors";
+import { parseFormErrors } from "@/shared/lib/parseFormErrors";
 import { formatShortDate } from "@/shared/lib/date";
 import { useProfile } from "@/features/user/hooks/useProfile";
 
@@ -13,7 +13,7 @@ import { type Answer } from "@/features/answer/types";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { CalendarDays } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import TextEditorContent from "@workspace/ui/components/textEditorContent";
 import UserImage from "@/shared/components/userImage";
 import DeleteAnswerModal from "./deleteAnswerModal";
@@ -34,22 +34,13 @@ export default function AnswerCard({
   const removeCachedAnswer = useRemoveCachedAnswer(slug);
   const adjustAnswersCount = useAdjustAnswersCount(slug);
   const isAuthor = !isLoading && answer?.authorId === user?.id;
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [deleteError, setDeleteError] = useState("");
-
-  const onDelete = async () => {
-    setIsDeleting(true);
-    setDeleteError("");
-    const { error } = await deleteAnswer(answer.id);
-    setIsDeleting(false);
-    if (error) {
-      const errors = parseFormErrors(error);
-      setDeleteError(errors.root?.message ?? "Something went wrong");
-      return;
-    }
-    await removeCachedAnswer(answer.id);
-    adjustAnswersCount(-1);
-  };
+  const { mutate, isPending, error } = useMutation({
+    mutationFn: () => deleteAnswer(answer.id),
+    onSuccess: async () => {
+      await removeCachedAnswer(answer.id);
+      adjustAnswersCount(-1);
+    },
+  });
 
   return (
     <div className="flex flex-col gap-xs border-t-2 border-solid border-foreground/20 pt-md">
@@ -67,9 +58,14 @@ export default function AnswerCard({
             <EditAnswerModal answer={answer} />
 
             <DeleteAnswerModal
-              error={deleteError}
-              isDeleting={isDeleting}
-              onDelete={onDelete}
+              error={
+                error
+                  ? (parseFormErrors(error).root?.message ??
+                    "Something went wrong")
+                  : ""
+              }
+              isDeleting={isPending}
+              onDelete={() => mutate()}
             />
           </div>
         )}

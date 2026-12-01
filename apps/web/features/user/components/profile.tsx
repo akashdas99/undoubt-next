@@ -1,6 +1,5 @@
 import { getMe } from "@/features/user/api/userApi";
 import type { ReactNode } from "react";
-import { serverReq } from "@/shared/api/with-session";
 import UserImage from "@/shared/components/userImage";
 import ImageUpload from "./imageUpload";
 
@@ -20,10 +19,7 @@ function ProfileRow({
 }
 
 export default async function Profile() {
-  const { response: data } = await getMe(serverReq);
-  if (!data) {
-    throw new Error("Session not found");
-  }
+  const data = await getMe();
 
   return (
     <div className="mx-auto my-xl w-full max-w-content px-xl">

@@ -1,9 +1,9 @@
+import { userKeys } from "@/features/user/api/userKeys";
 import { getMe } from "@/features/user/api/userApi";
 import getQueryClient from "@/shared/lib/getQueryClient";
-import { queryKeys } from "@/shared/api/queryKeys";
 import type { ProfileUser } from "@/features/user/types";
 import { getSession } from "@/features/auth/api/session";
-import { serverReq } from "@/shared/api/with-session";
+import { orNull } from "@/shared/api/request";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 
 export async function ProfileWrapper({
@@ -16,11 +16,10 @@ export async function ProfileWrapper({
 
   let user: ProfileUser | null = null;
   if (session?.id) {
-    const { response } = await getMe(serverReq);
-    user = response ?? null;
+    user = await getMe().catch(orNull);
   }
 
-  queryClient.setQueryData(queryKeys.users.profile(), user);
+  queryClient.setQueryData(userKeys.profile(), user);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

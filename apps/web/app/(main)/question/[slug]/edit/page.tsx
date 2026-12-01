@@ -1,6 +1,6 @@
 import { getQuestion } from "@/features/question/api/questionApi";
 import QuestionForm from "@/features/question/components/questionForm";
-import { serverReq } from "@/shared/api/with-session";
+import { ApiError, httpStatus } from "@/shared/api/request";
 import { getSession } from "@/features/auth/api/session";
 import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
@@ -18,11 +18,11 @@ export default async function EditQuestionPage({
   const session = await getSession();
   if (!session) redirect("/login");
 
-  const { response: question, status } = await getQuestion(slug, serverReq);
-  if (!question) {
-    if (status === 404) notFound();
-    throw new Error("Could not load question");
-  }
+  const question = await getQuestion(slug).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === httpStatus.notFound)
+      notFound();
+    throw error;
+  });
   if (question.authorId !== session.id) redirect(`/question/${slug}`);
 
   return (

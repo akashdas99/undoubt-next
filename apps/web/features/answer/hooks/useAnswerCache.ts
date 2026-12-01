@@ -1,16 +1,17 @@
+import { questionKeys } from "@/shared/cache/questionKeys";
+import { answerKeys } from "@/features/answer/api/answerKeys";
 import {
   type AnswerListItem,
   type AnswerListPage,
 } from "@/features/answer/types";
-import { queryKeys } from "@/shared/api/queryKeys";
-import { type AnswersCountData } from "@/shared/api/types";
+import { type AnswersCountData } from "@/shared/types/answersCount";
 import { useQueryClient, type InfiniteData } from "@tanstack/react-query";
 
 export function useUpsertCachedAnswer(slug: string) {
   const queryClient = useQueryClient();
 
   return async (answer: AnswerListItem) => {
-    const queryKey = queryKeys.answers.list(slug);
+    const queryKey = answerKeys.list(slug);
     await queryClient.cancelQueries({ queryKey });
 
     if (!queryClient.getQueryData(queryKey)) {
@@ -43,7 +44,7 @@ export function useRemoveCachedAnswer(slug: string) {
   const queryClient = useQueryClient();
 
   return async (id: string) => {
-    const queryKey = queryKeys.answers.list(slug);
+    const queryKey = answerKeys.list(slug);
     await queryClient.cancelQueries({ queryKey });
 
     queryClient.setQueryData<InfiniteData<AnswerListPage>>(
@@ -67,7 +68,7 @@ export function useAdjustAnswersCount(slug: string) {
 
   return (delta: number) =>
     queryClient.setQueryData<AnswersCountData>(
-      queryKeys.questions.stats(slug),
+      questionKeys.stats(slug),
       (cached) =>
         cached && {
           answersCount: Math.max(0, cached.answersCount + delta),

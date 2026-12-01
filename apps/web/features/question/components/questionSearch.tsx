@@ -1,5 +1,6 @@
 "use client";
 
+import { SEARCH_DEBOUNCE_MS } from "@/shared/config/constants";
 import useDebounce from "@/features/question/hooks/useDebounce";
 import { useQuestionsByKeyword } from "@/features/question/hooks/useQuestions";
 import { Loader2 } from "lucide-react";
@@ -9,7 +10,7 @@ import { Input } from "@workspace/ui/components/input";
 
 export default function QuestionSearch({ onClick }: { onClick?: () => void }) {
   const [searchValue, setSearchValue] = useState<string>("");
-  const searchQuestion: string = useDebounce(searchValue, 300);
+  const searchQuestion: string = useDebounce(searchValue, SEARCH_DEBOUNCE_MS);
   const { data, isLoading, isError } = useQuestionsByKeyword(searchQuestion);
 
   const handleChange = async (search: string) => {

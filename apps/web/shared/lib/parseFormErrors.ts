@@ -1,6 +1,10 @@
 export type FormFieldErrors = Record<string, { message: string }>;
 
-export function parseFormErrors(error: unknown): FormFieldErrors {
+export function parseFormErrors(thrown: unknown): FormFieldErrors {
+  const error =
+    thrown !== null && typeof thrown === "object" && "body" in thrown
+      ? thrown.body
+      : thrown;
   if (error === null || typeof error !== "object" || !("detail" in error)) {
     return { root: { message: "Something went wrong" } };
   }

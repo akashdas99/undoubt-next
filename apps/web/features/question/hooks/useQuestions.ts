@@ -13,9 +13,6 @@ export function useQuestionsByKeyword(keyword: string) {
   return useQuery(questionSearchOptions(keyword));
 }
 
-export function useQuestionsInfinite(
-  keyword: string = "",
-  userId?: string | null
-) {
-  return useInfiniteQuery(questionListOptions(keyword, userId));
+export function useQuestionsInfinite() {
+  return useInfiniteQuery(questionListOptions());
 }

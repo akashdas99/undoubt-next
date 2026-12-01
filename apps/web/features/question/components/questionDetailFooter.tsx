@@ -1,5 +1,5 @@
 import { getQuestionStats } from "@/features/question/api/questionApi";
-import { serverReq } from "@/shared/api/with-session";
+import { ApiError, httpStatus } from "@/shared/api/request";
 import { CardFooter } from "@workspace/ui/components/card";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { notFound } from "next/navigation";
@@ -17,11 +17,11 @@ export function QuestionDetailFooterSkeleton() {
 }
 
 export default async function QuestionDetailFooter({ slug }: { slug: string }) {
-  const { response: stats, status } = await getQuestionStats(slug, serverReq);
-  if (!stats) {
-    if (status === 404) notFound();
-    throw new Error("Could not load question stats");
-  }
+  const stats = await getQuestionStats(slug).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === httpStatus.notFound)
+      notFound();
+    throw error;
+  });
 
   const vote = {
     id: stats.id,

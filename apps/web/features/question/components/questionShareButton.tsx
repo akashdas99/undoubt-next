@@ -1,5 +1,6 @@
 "use client";
 
+import { COPIED_FEEDBACK_MS } from "@/shared/config/constants";
 import { Check, Share2 } from "lucide-react";
 import { useState } from "react";
 
@@ -25,7 +26,7 @@ export default function QuestionShareButton({
     }
     await navigator.clipboard.writeText(url);
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    window.setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS);
   };
 
   return (

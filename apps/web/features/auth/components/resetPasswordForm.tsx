@@ -1,5 +1,6 @@
 "use client";
-import { submitForm } from "@/shared/api/form";
+import { setFormErrors } from "@/shared/lib/setFormErrors";
+import { useMutation } from "@tanstack/react-query";
 import * as authApi from "@/features/auth/api/authApi";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -12,7 +13,6 @@ import { Button } from "@workspace/ui/components/button";
 import { FieldError, FieldGroup } from "@workspace/ui/components/field";
 import { ResetPasswordSchema } from "@workspace/validations/auth";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 
 interface ResetPasswordFormProps {
   token: string;
@@ -20,13 +20,12 @@ interface ResetPasswordFormProps {
 
 export default function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   const router = useRouter();
-  const [showSuccess, setShowSuccess] = useState(false);
 
   const {
     control,
     handleSubmit,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ResetPasswordType>({
     resolver: zodResolver(ResetPasswordSchema),
     defaultValues: {
@@ -36,16 +35,12 @@ export default function ResetPasswordForm({ token }: ResetPasswordFormProps) {
     },
   });
 
-  const onSubmit = (values: ResetPasswordType) =>
-    submitForm(
-      () => authApi.resetPassword(values),
-      setError,
-      () => {
-        setShowSuccess(true);
-      }
-    );
+  const { mutate, isPending, isSuccess } = useMutation({
+    mutationFn: authApi.resetPassword,
+    onError: (error) => setFormErrors(error, setError),
+  });
 
-  if (showSuccess) {
+  if (isSuccess) {
     return (
       <>
         <AuthHeading
@@ -70,7 +65,10 @@ export default function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         title="Reset Password"
         description="Enter your new password below."
       />
-      <form id="reset-password-form" onSubmit={handleSubmit(onSubmit)}>
+      <form
+        id="reset-password-form"
+        onSubmit={handleSubmit((values) => mutate(values))}
+      >
         <FieldGroup>
           <FormPassword
             control={control}
@@ -92,7 +90,7 @@ export default function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           type="submit"
           size="lg"
           className="mt-sm w-full"
-          loading={isSubmitting}
+          loading={isPending}
         >
           Reset Password
         </Button>

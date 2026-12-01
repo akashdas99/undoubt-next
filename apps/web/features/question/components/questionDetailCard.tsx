@@ -1,5 +1,6 @@
+import { questionTags } from "@/features/question/api/questionTags";
 import { getQuestionContent } from "@/features/question/api/questionApi";
-import { cacheTags } from "@/shared/api/cacheTags";
+import { ApiError, httpStatus } from "@/shared/api/request";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
@@ -14,14 +15,14 @@ export default async function QuestionDetailCard({
   children: React.ReactNode;
 }) {
   "use cache";
-  cacheTag(cacheTags.questions.content(slug));
+  cacheTag(questionTags.content(slug));
   cacheLife("days");
 
-  const { response: question, status } = await getQuestionContent(slug);
-  if (!question) {
-    if (status === 404) notFound();
-    throw new Error("Could not load question");
-  }
+  const question = await getQuestionContent(slug).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === httpStatus.notFound)
+      notFound();
+    throw error;
+  });
 
   return (
     <Card size="sm" className="relative">

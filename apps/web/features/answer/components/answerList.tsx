@@ -1,5 +1,5 @@
 import getQueryClient from "@/shared/lib/getQueryClient";
-import { answerListOptions } from "@/features/answer/api/answerQueries";
+import { answersInfiniteOptions } from "@/features/answer/api/answerQueries";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import AnswerListPages from "./answerListPages";
 
@@ -11,7 +11,7 @@ export default async function AnswerList({
   const { slug = "" } = await params;
   const queryClient = getQueryClient();
 
-  await queryClient.infiniteQuery(answerListOptions(slug));
+  await queryClient.infiniteQuery(answersInfiniteOptions(slug));
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

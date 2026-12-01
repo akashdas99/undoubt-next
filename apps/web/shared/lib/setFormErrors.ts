@@ -1,18 +1,11 @@
-import { parseFormErrors } from "@/shared/api/formErrors";
-import type { ApiResult } from "@/shared/api/request";
+import { parseFormErrors } from "@/shared/lib/parseFormErrors";
 import type { FieldPath, FieldValues, UseFormSetError } from "react-hook-form";
 
-export async function submitForm<T extends FieldValues>(
-  send: () => Promise<ApiResult<unknown>>,
-  setError: UseFormSetError<T>,
-  onSuccess?: (response: unknown) => void | Promise<void>
+export function setFormErrors<T extends FieldValues>(
+  error: unknown,
+  setError: UseFormSetError<T>
 ) {
-  const { response, error } = await send();
-  if (error) {
-    for (const [field, { message }] of Object.entries(parseFormErrors(error))) {
-      setError(field as FieldPath<T> | "root", { message });
-    }
-    return;
+  for (const [field, { message }] of Object.entries(parseFormErrors(error))) {
+    setError(field as FieldPath<T> | "root", { message });
   }
-  await onSuccess?.(response);
 }

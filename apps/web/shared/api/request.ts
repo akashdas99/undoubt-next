@@ -1,16 +1,25 @@
-export type ApiResult<T> = (
-  | { response: T; error: null }
-  | { response: null; error: unknown }
-) & { status?: number };
+export class ApiError extends Error {
+  body: unknown;
+  status?: number;
 
-export function apiResult<T>(ok: boolean, body: unknown): ApiResult<T> {
-  if (!ok) {
-    return {
-      response: null,
-      error: body || { message: "Request failed" },
-    };
+  constructor(body: unknown, status?: number) {
+    super("Request failed");
+    this.name = "ApiError";
+    this.body = body || { message: "Request failed" };
+    this.status = status;
   }
-  return { response: body as T, error: null };
+}
+
+export function orNull(error: unknown) {
+  if (error instanceof ApiError) return null;
+  throw error;
+}
+
+export function nullOn(status: number) {
+  return (error: unknown) => {
+    if (error instanceof ApiError && error.status === status) return null;
+    throw error;
+  };
 }
 
 export function apiOrigin() {
@@ -28,6 +37,13 @@ export const httpMethod = {
   delete: "DELETE",
 } as const;
 
+export const httpStatus = {
+  noContent: 204,
+  badRequest: 400,
+  unauthorized: 401,
+  notFound: 404,
+} as const;
+
 export type ApiMethod = (typeof httpMethod)[keyof typeof httpMethod];
 
 export type ApiRequestInit = {
@@ -37,11 +53,6 @@ export type ApiRequestInit = {
   headers?: Record<string, string>;
   searchParams?: Record<string, string | number | undefined>;
 };
-
-export type ApiRequest = <T>(
-  path: string,
-  init: ApiRequestInit
-) => Promise<ApiResult<T>>;
 
 function requestUrl(
   path: string,
@@ -64,8 +75,9 @@ function requestUrl(
 export async function apiRequest<T>(
   path: string,
   init: ApiRequestInit
-): Promise<ApiResult<T>> {
+): Promise<T> {
   const url = requestUrl(path, init.searchParams);
+  let response: Response;
   try {
     const headers: Record<string, string> = { ...init.headers };
     if (init.body !== undefined) {
@@ -74,22 +86,25 @@ export async function apiRequest<T>(
     if (init.cookie) {
       headers.cookie = init.cookie;
     }
-    const response = await fetch(url, {
+    response = await fetch(url, {
       method: init.method,
       credentials: init.cookie ? "omit" : "include",
       headers,
       body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
       cache: "no-store",
     });
-    const body = await readJson(response);
-    return { ...apiResult<T>(response.ok, body), status: response.status };
   } catch {
-    return apiResult<T>(false, { message: "Something went wrong" });
+    throw new ApiError({ message: "Something went wrong" });
   }
+  const body = await readJson(response);
+  if (!response.ok) {
+    throw new ApiError(body, response.status);
+  }
+  return body as T;
 }
 
 async function readJson(response: Response): Promise<unknown> {
-  if (response.status === 204) {
+  if (response.status === httpStatus.noContent) {
     return null;
   }
   try {

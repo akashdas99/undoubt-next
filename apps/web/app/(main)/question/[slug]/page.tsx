@@ -1,3 +1,4 @@
+import { META_DESCRIPTION_MAX_LENGTH } from "@/shared/config/constants";
 import {
   getQuestion,
   getQuestionSlugs,
@@ -8,12 +9,12 @@ import { AnswerListSkeleton } from "@/features/answer/components/answerListSkele
 import { QuestionCardSkeleton } from "@/features/question/components/questionCardSkeleton";
 import QuestionDeleteModal from "@/features/question/components/questionDeleteModal";
 import QuestionSection from "@/features/question/components/questionSection";
-import { serverReq } from "@/shared/api/with-session";
+import { nullOn, orNull, httpStatus } from "@/shared/api/request";
 import { Metadata } from "next";
 import { Suspense } from "react";
 
 export async function generateStaticParams() {
-  const { response } = await getQuestionSlugs();
+  const response = await getQuestionSlugs().catch(orNull);
   return (response ?? []).map((question) => ({ slug: question.slug }));
 }
 export async function generateMetadata({
@@ -22,7 +23,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { response: question } = await getQuestion(slug, serverReq);
+  const question = await getQuestion(slug).catch(nullOn(httpStatus.notFound));
 
   if (!question) {
     return {
@@ -34,7 +35,7 @@ export async function generateMetadata({
   // Strip HTML tags from description for meta description
   const plainDescription = question.description
     .replace(/<[^>]*>/g, "")
-    .substring(0, 160);
+    .substring(0, META_DESCRIPTION_MAX_LENGTH);
 
   return {
     title: `${question.title} | Undoubt`,

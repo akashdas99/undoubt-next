@@ -1,27 +1,12 @@
-import { apiRequest, httpMethod, type ApiRequest } from "@/shared/api/request";
+import { apiRequest, httpMethod } from "@/shared/api/request";
 import { answerEndpoints } from "@/features/answer/api/endpoints";
 import type { Answer, AnswerListPage } from "@/features/answer/types";
 
-export async function fetchAnswerPage(
-  slug: string,
-  cursor: string | null,
-  request: ApiRequest = apiRequest
-): Promise<AnswerListPage> {
-  const { response, error } = await request<AnswerListPage>(
-    answerEndpoints.list(slug),
-    {
-      method: httpMethod.get,
-      searchParams: { cursor: cursor ?? undefined },
-    }
-  );
-  if (error) {
-    throw error;
-  }
-  if (!response?.data) {
-    throw new Error("Could not load answers");
-  }
-  return response;
-}
+export const fetchAnswerPage = (slug: string, cursor: string | null) =>
+  apiRequest<AnswerListPage>(answerEndpoints.list(slug), {
+    method: httpMethod.get,
+    searchParams: { cursor: cursor ?? undefined },
+  });
 
 export const createAnswer = (slug: string, body: unknown) =>
   apiRequest<Answer>(answerEndpoints.create(slug), {

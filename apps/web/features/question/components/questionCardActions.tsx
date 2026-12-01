@@ -1,5 +1,6 @@
 "use client";
 
+import { DROPDOWN_SIDE_OFFSET_PX } from "@/shared/config/constants";
 import { Question } from "@/features/question/types";
 import { useProfile } from "@/features/user/hooks/useProfile";
 import { useUIStoreSelector } from "@/features/question/store/useUIStore";
@@ -41,7 +42,7 @@ export default function QuestionCardActions({
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          sideOffset={4}
+          sideOffset={DROPDOWN_SIDE_OFFSET_PX}
           className="w-auto min-w-32"
         >
           <DropdownMenuItem

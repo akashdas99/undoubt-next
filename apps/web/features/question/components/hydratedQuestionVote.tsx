@@ -1,5 +1,5 @@
+import { questionKeys } from "@/shared/cache/questionKeys";
 import getQueryClient from "@/shared/lib/getQueryClient";
-import { queryKeys } from "@/shared/api/queryKeys";
 import { Question } from "@/features/question/types";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import QuestionVoteButton from "./questionVoteButton";
@@ -16,7 +16,7 @@ export default function HydratedQuestionVote({
 }) {
   const queryClient = getQueryClient();
   queryClient.setQueryData<QuestionVoteState>(
-    queryKeys.questions.detail(question.slug),
+    questionKeys.detail(question.slug),
     question
   );
 

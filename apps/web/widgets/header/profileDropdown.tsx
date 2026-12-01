@@ -1,4 +1,4 @@
-import { cacheTags } from "@/shared/api/cacheTags";
+import { userTags } from "@/features/user/api/userTags";
 import { isEmpty } from "@/shared/lib/utils";
 import { Button } from "@workspace/ui/components/button";
 import {
@@ -19,7 +19,7 @@ import type { ProfileUser } from "@/features/user/types";
 
 export async function ProfileDropdown({ user }: { user?: ProfileUser | null }) {
   "use cache";
-  cacheTag(cacheTags.users.profile());
+  cacheTag(userTags.profile());
   cacheLife("hours");
 
   if (isEmpty(user)) {

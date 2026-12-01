@@ -1,7 +1,7 @@
 "use client";
 
 import { useResetOnChange } from "@/shared/hooks/useResetOnChange";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@workspace/ui/lib/utils";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { Button } from "@workspace/ui/components/button";
 import {

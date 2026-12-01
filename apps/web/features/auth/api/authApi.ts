@@ -1,11 +1,5 @@
-import { apiRequest, httpMethod, type ApiRequest } from "@/shared/api/request";
+import { apiRequest, httpMethod } from "@/shared/api/request";
 import { authEndpoints } from "@/features/auth/api/endpoints";
-import type { Viewer } from "@/features/auth/types";
-
-export const fetchSession = (request: ApiRequest = apiRequest) =>
-  request<{ data: Viewer | null }>(authEndpoints.session, {
-    method: httpMethod.get,
-  });
 
 const post = (path: string, body?: unknown) =>
   apiRequest(path, {

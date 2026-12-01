@@ -1,4 +1,4 @@
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@workspace/ui/lib/utils";
 import Link from "next/link";
 
 export function Logo({ className }: { className?: string }) {

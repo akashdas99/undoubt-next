@@ -1,23 +1,19 @@
 import getQueryClient from "@/shared/lib/getQueryClient";
-import { serverReq } from "@/shared/api/with-session";
 import { questionListOptions } from "@/features/question/api/questionQueries";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
+import { connection } from "next/server";
 import InfiniteQuestionList from "./infiniteQuestionList";
 
-interface QuestionListProps {
-  userId?: string | null;
-}
-
-const QuestionList: React.FC<QuestionListProps> = async ({ userId }) => {
+const QuestionList: React.FC = async () => {
+  // The catch below swallows errors, so the prerender bailout must happen outside it.
+  await connection();
   const queryClient = getQueryClient();
 
-  await queryClient.prefetchInfiniteQuery(
-    questionListOptions("", userId, serverReq)
-  );
+  await queryClient.infiniteQuery(questionListOptions()).catch(noop);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <InfiniteQuestionList userId={userId} />
+      <InfiniteQuestionList />
     </HydrationBoundary>
   );
 };

@@ -1,23 +1,26 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { apiRequest, apiResult, httpMethod } from "./request.ts";
+import { ApiError, apiRequest, httpMethod, nullOn, orNull } from "./request.ts";
 
-describe("apiResult", () => {
-  it("returns the body and no error when the status is ok", () => {
-    assert.deepEqual(apiResult(true, null), {
-      response: null,
-      error: null,
-    });
+describe("orNull", () => {
+  it("returns null for an API error", () => {
+    assert.equal(orNull(new ApiError(null, 500)), null);
   });
 
-  it("returns the raw body as error when the status is not ok", () => {
-    assert.deepEqual(
-      apiResult(false, { detail: "Invalid email or password" }),
-      {
-        response: null,
-        error: { detail: "Invalid email or password" },
-      }
-    );
+  it("rethrows any other error", () => {
+    assert.throws(() => orNull(new Error("boom")), /boom/);
+  });
+});
+
+describe("nullOn", () => {
+  it("returns null for the named status", () => {
+    assert.equal(nullOn(404)(new ApiError(null, 404)), null);
+  });
+
+  it("rethrows other statuses and network failures", () => {
+    for (const error of [new ApiError(null, 500), new ApiError(null)]) {
+      assert.throws(() => nullOn(404)(error), error);
+    }
   });
 });
 
@@ -50,7 +53,7 @@ describe("apiRequest", () => {
       searchParams: { keyword: "why", cursor: undefined, limit: 10 },
     });
 
-    assert.deepEqual(result, { response: { id: "q1" }, error: null });
+    assert.deepEqual(result, { id: "q1" });
     assert.equal(url, "http://api.test/questions?keyword=why&limit=10");
     assert.equal(init?.method, "POST");
     assert.equal(init?.credentials, "include");
@@ -72,42 +75,36 @@ describe("apiRequest", () => {
       cookie: "access=abc",
     });
 
-    assert.deepEqual(result, { response: null, error: null });
+    assert.deepEqual(result, null);
     assert.equal(init?.credentials, "omit");
     assert.deepEqual(init?.headers, { cookie: "access=abc" });
     assert.equal(init?.body, undefined);
   });
 
-  it("returns the error body when the status is not ok", async () => {
+  it("throws the body and status when the status is not ok", async () => {
     process.env.NEXT_PUBLIC_API_URL = "http://api.test";
     globalThis.fetch = (async () =>
       Response.json(
         { detail: "Invalid email or password" },
-        {
-          status: 401,
-        }
+        { status: 401 }
       )) as typeof fetch;
 
-    const result = await apiRequest("/auth/login", { method: httpMethod.post });
-
-    assert.deepEqual(result, {
-      response: null,
-      error: { detail: "Invalid email or password" },
-    });
+    await assert.rejects(
+      () => apiRequest("/auth/login", { method: httpMethod.post }),
+      { body: { detail: "Invalid email or password" }, status: 401 }
+    );
   });
 
-  it("returns a generic error when the network fails", async () => {
+  it("throws a generic error when the network fails", async () => {
     process.env.NEXT_PUBLIC_API_URL = "http://api.test";
     globalThis.fetch = (async () => {
       throw new Error("offline");
     }) as typeof fetch;
 
-    const result = await apiRequest("/questions", { method: httpMethod.get });
-
-    assert.deepEqual(result, {
-      response: null,
-      error: { message: "Something went wrong" },
-    });
+    await assert.rejects(
+      () => apiRequest("/questions", { method: httpMethod.get }),
+      { body: { message: "Something went wrong" } }
+    );
   });
 
   it("throws when the API origin is blank", async () => {

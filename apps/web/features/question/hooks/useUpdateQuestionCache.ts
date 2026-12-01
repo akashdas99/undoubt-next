@@ -1,4 +1,4 @@
-import { queryKeys } from "@/shared/api/queryKeys";
+import { questionKeys } from "@/shared/cache/questionKeys";
 import {
   type PaginatedResponse,
   type Question,
@@ -17,8 +17,8 @@ function applyQuestionPatch(question: Question, patch: QuestionPatch) {
 
 export function useUpdateQuestionCache() {
   const queryClient = useQueryClient();
-  const listsKey = queryKeys.questions.lists();
-  const detailsKey = queryKeys.questions.details();
+  const listsKey = questionKeys.lists();
+  const detailsKey = questionKeys.details();
 
   const updateQuestion = (questionId: string, patch: QuestionPatch) => {
     queryClient.setQueriesData<InfiniteQuestions>(

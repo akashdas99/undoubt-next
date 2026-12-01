@@ -4,7 +4,9 @@ import {
   EDITOR_IMAGE_MAX_BYTES,
   EDITOR_IMAGE_MAX_PX,
   EDITOR_IMAGE_TYPES,
+  BYTES_PER_MB,
 } from "@/shared/config/constants";
+import { cdnUrl } from "@/shared/lib/cdnUrl";
 import { Editor } from "@tiptap/react";
 import { upload } from "@vercel/blob/client";
 import { ImageIcon } from "lucide-react";
@@ -29,14 +31,6 @@ async function imageSize(file: File) {
   }
 }
 
-function imageSrc(pathname: string, fallbackUrl: string) {
-  const cdnUrl = process.env.NEXT_PUBLIC_CDNURL;
-  if (!cdnUrl) return fallbackUrl;
-  const base = cdnUrl.endsWith("/") ? cdnUrl : `${cdnUrl}/`;
-  const path = pathname.startsWith("/") ? pathname.slice(1) : pathname;
-  return `${base}${path}`;
-}
-
 export default function EditorImageButton({
   editor,
   onError,
@@ -58,7 +52,7 @@ export default function EditorImageButton({
     }
     if (file.size > EDITOR_IMAGE_MAX_BYTES) {
       onError(
-        `Image must be ${EDITOR_IMAGE_MAX_BYTES / (1024 * 1024)} MB or smaller.`
+        `Image must be ${EDITOR_IMAGE_MAX_BYTES / BYTES_PER_MB} MB or smaller.`
       );
       return;
     }
@@ -82,7 +76,7 @@ export default function EditorImageButton({
       editor
         .chain()
         .setImage({
-          src: imageSrc(blob.pathname, blob.url),
+          src: cdnUrl(blob.pathname) ?? blob.url,
           alt: file.name,
           ...size,
         })

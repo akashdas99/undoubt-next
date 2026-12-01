@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { parseFormErrors } from "./formErrors.ts";
+import { parseFormErrors } from "./parseFormErrors.ts";
 
 describe("parseFormErrors", () => {
   it("maps invalid-params onto form fields", () => {

@@ -1,21 +1,16 @@
-import { apiRequest, httpMethod, type ApiRequest } from "@/shared/api/request";
+import { apiRequest, httpMethod } from "@/shared/api/request";
+import { privateReq } from "#transport";
 import { userEndpoints } from "@/features/user/api/endpoints";
 import type { Contributor, ProfileUser } from "@/features/user/types";
 
-export const getMe = (request: ApiRequest = apiRequest) =>
-  request<ProfileUser>(userEndpoints.me, { method: httpMethod.get });
+export const getMe = () =>
+  privateReq<ProfileUser>(userEndpoints.me, { method: httpMethod.get });
 
-export const getUser = (id: string, request: ApiRequest = apiRequest) =>
-  request(userEndpoints.byId(id), { method: httpMethod.get });
+export const getUser = (id: string) =>
+  apiRequest(userEndpoints.byId(id), { method: httpMethod.get });
 
-export const getTopContributors = (
-  limit: number,
-  request: ApiRequest = apiRequest
-) =>
-  request<Contributor[]>(userEndpoints.top, {
-    method: httpMethod.get,
-    searchParams: { limit },
-  });
+export const getTopContributors = () =>
+  apiRequest<Contributor[]>(userEndpoints.top, { method: httpMethod.get });
 
 export const updateProfilePicture = (
   id: string,

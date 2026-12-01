@@ -1,9 +1,10 @@
 import { getTopContributors } from "@/features/user/api/userApi";
+import { orNull } from "@/shared/api/request";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import ContributorCard from "./contributorCard";
 
 const TopContributorsList: React.FC = async () => {
-  const { response } = await getTopContributors(10);
+  const response = await getTopContributors().catch(orNull);
   const contributors = response ?? [];
 
   const activeContributors = contributors.filter(

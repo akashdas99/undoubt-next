@@ -1,48 +1,32 @@
-import { apiRequest, type ApiRequest } from "@/shared/api/request";
+import { questionKeys } from "@/shared/cache/questionKeys";
+import { nullOn, httpStatus } from "@/shared/api/request";
 import {
   fetchQuestionPage,
   getQuestion,
   getQuestionStats,
 } from "@/features/question/api/questionApi";
-import { queryKeys } from "@/shared/api/queryKeys";
-import { QUESTIONS_PER_PAGE } from "@/shared/config/constants";
-import type { AnswersCountData } from "@/shared/api/types";
+import type { AnswersCountData } from "@/shared/types/answersCount";
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 
-export const questionListOptions = (
-  keyword: string = "",
-  userId?: string | null,
-  request: ApiRequest = apiRequest
-) =>
-  // `request` only picks server or browser transport, so both share one key.
-  // eslint-disable-next-line @tanstack/query/exhaustive-deps
+export const questionListOptions = () =>
   infiniteQueryOptions({
-    queryKey: queryKeys.questions.list(keyword, userId),
+    queryKey: questionKeys.lists(),
     queryFn: ({ pageParam }) =>
-      fetchQuestionPage(
-        { cursor: pageParam ?? undefined, limit: QUESTIONS_PER_PAGE, keyword },
-        request
-      ),
+      fetchQuestionPage({ cursor: pageParam ?? undefined }),
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
   });
 
 export const questionDetailOptions = (slug: string) =>
   queryOptions({
-    queryKey: queryKeys.questions.detail(slug),
-    queryFn: async () => {
-      const { response, error } = await getQuestion(slug);
-      if (error || !response) {
-        return null;
-      }
-      return response;
-    },
+    queryKey: questionKeys.detail(slug),
+    queryFn: () => getQuestion(slug).catch(nullOn(httpStatus.notFound)),
     enabled: !!slug,
   });
 
 export const questionSearchOptions = (keyword: string) =>
   queryOptions({
-    queryKey: queryKeys.questions.search(keyword),
+    queryKey: questionKeys.search(keyword),
     queryFn: async () => {
       const page = await fetchQuestionPage({ keyword });
       return page.data.map((q) => ({ label: q.title, value: q.slug }));
@@ -52,10 +36,9 @@ export const questionSearchOptions = (keyword: string) =>
 
 export const answersCountOptions = (slug: string) =>
   queryOptions({
-    queryKey: queryKeys.questions.stats(slug),
+    queryKey: questionKeys.stats(slug),
     queryFn: async (): Promise<AnswersCountData> => {
-      const { response, error } = await getQuestionStats(slug);
-      if (error || !response) throw new Error("Could not load answers count");
-      return { answersCount: response.answersCount };
+      const { answersCount } = await getQuestionStats(slug);
+      return { answersCount };
     },
   });

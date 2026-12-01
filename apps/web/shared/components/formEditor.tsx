@@ -1,6 +1,7 @@
 "use client";
 
 import { Field, FieldError, FieldLabel } from "@workspace/ui/components/field";
+import { useId } from "react";
 import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
 import Editor from "./editor/editor";
 
@@ -17,14 +18,31 @@ export function FormEditor<T extends FieldValues>({
   label,
   className,
 }: FormEditorProps<T>) {
+  const id = useId();
+  const labelId = `${id}-label`;
+
   return (
     <Controller
       name={name}
       control={control}
       render={({ field, fieldState }) => (
         <Field data-invalid={fieldState.invalid} className={className}>
-          {label && <FieldLabel htmlFor={field.name}>{label}</FieldLabel>}
-          <Editor content={field.value || ""} onChange={field.onChange} />
+          {label && (
+            <FieldLabel
+              id={labelId}
+              onClick={() => document.getElementById(id)?.focus()}
+            >
+              {label}
+            </FieldLabel>
+          )}
+          <Editor
+            id={id}
+            labelledBy={label ? labelId : undefined}
+            content={field.value || ""}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            inputRef={field.ref}
+          />
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
         </Field>
       )}

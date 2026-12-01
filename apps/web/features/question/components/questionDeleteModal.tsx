@@ -1,10 +1,11 @@
 "use client";
 
 import { deleteQuestion } from "@/features/question/api/questionApi";
-import { parseFormErrors } from "@/shared/api/formErrors";
+import { parseFormErrors } from "@/shared/lib/parseFormErrors";
 import { useUpdateQuestionCache } from "@/features/question/hooks/useUpdateQuestionCache";
 import { useUIStoreSelector } from "@/features/question/store/useUIStore";
 import { ConfirmationModal } from "@workspace/ui/components/confirmationModal";
+import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
 type QuestionDeleteModalProps = {
@@ -15,53 +16,43 @@ export default function QuestionDeleteModal({
   redirectOnDelete = false,
 }: QuestionDeleteModalProps) {
   const { removeQuestion } = useUpdateQuestionCache();
-  const { deleteModal, setDeleteLoading, closeDeleteModal, setDeleteError } =
-    useUIStoreSelector(
-      "deleteModal",
-      "setDeleteLoading",
-      "setDeleteError",
-      "closeDeleteModal"
-    );
+  const { deleteModal, closeDeleteModal } = useUIStoreSelector(
+    "deleteModal",
+    "closeDeleteModal"
+  );
   const router = useRouter();
 
-  const handleDeleteConfirm = async () => {
-    const questionId = deleteModal?.questionId;
-    if (!questionId) return;
+  const { mutate, isPending, error, reset } = useMutation({
+    mutationFn: deleteQuestion,
+    onSuccess: (_, questionId) => {
+      removeQuestion(questionId);
+      closeDeleteModal();
 
-    setDeleteLoading(true);
-
-    const { error } = await deleteQuestion(questionId);
-
-    setDeleteLoading(false);
-
-    if (error) {
-      const errors = parseFormErrors(error);
-      setDeleteError(errors.id?.message ?? errors.root?.message ?? "");
-      return;
-    }
-
-    removeQuestion(questionId);
-    closeDeleteModal();
-
-    if (redirectOnDelete) {
-      router.push("/");
-    }
-    router.refresh();
-  };
+      if (redirectOnDelete) {
+        router.push("/");
+      }
+      router.refresh();
+    },
+  });
+  const errors = error ? parseFormErrors(error) : undefined;
 
   return (
     <ConfirmationModal
       open={deleteModal.isOpen}
       onOpenChange={(open) => {
-        if (!open) closeDeleteModal();
+        if (open) return;
+        reset();
+        closeDeleteModal();
       }}
-      onConfirm={handleDeleteConfirm}
+      onConfirm={() => {
+        if (deleteModal.questionId) mutate(deleteModal.questionId);
+      }}
       title="Delete Question?"
       description="This action cannot be undone. This will permanently delete your question and all its answers."
       confirmText="Delete"
       cancelText="Cancel"
-      isLoading={deleteModal.isDeleting}
-      error={deleteModal.error}
+      isLoading={isPending}
+      error={errors?.id?.message ?? errors?.root?.message}
     />
   );
 }

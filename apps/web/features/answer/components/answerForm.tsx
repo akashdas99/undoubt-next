@@ -1,5 +1,6 @@
 "use client";
-import { submitForm } from "@/shared/api/form";
+import { setFormErrors } from "@/shared/lib/setFormErrors";
+import { useMutation } from "@tanstack/react-query";
 import { createAnswer, updateAnswer } from "@/features/answer/api/answerApi";
 import { FieldError, FieldGroup } from "@workspace/ui/components/field";
 
@@ -12,7 +13,6 @@ import { useProfile } from "@/features/user/hooks/useProfile";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnswerSchema, AnswerType } from "@workspace/validations/answer";
 import { useParams } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@workspace/ui/components/button";
 import { FormEditor } from "@/shared/components/formEditor";
@@ -28,8 +28,6 @@ export default function AnswerForm({
   const { data: user } = useProfile();
   const upsertCachedAnswer = useUpsertCachedAnswer(params?.slug ?? "");
   const adjustAnswersCount = useAdjustAnswersCount(params?.slug ?? "");
-  const [isAddingAnswer, setIsAddingAnswer] = useState(false);
-
   const form = useForm<AnswerType>({
     resolver: zodResolver(AnswerSchema),
     defaultValues: {
@@ -37,43 +35,31 @@ export default function AnswerForm({
     },
   });
 
-  const onSubmit = async (userData: AnswerType) => {
-    const slug = params?.slug;
-    if (!slug) return;
-
-    setIsAddingAnswer(true);
-    try {
-      const onSuccess = async (response: unknown) => {
-        const author = answer?.author ?? user;
-        if (author) {
-          await upsertCachedAnswer({
-            ...(response as Answer),
-            author: {
-              name: author.name,
-              profilePicture: author.profilePicture,
-            },
-          });
-        }
-        if (!answer) adjustAnswersCount(1);
-        closeAnswerForm();
-      };
-
-      if (answer) {
-        await submitForm(
-          () => updateAnswer(answer.id, userData),
-          form.setError,
-          onSuccess
-        );
-      } else {
-        await submitForm(
-          () => createAnswer(slug, userData),
-          form.setError,
-          onSuccess
-        );
+  const { mutate, isPending } = useMutation({
+    mutationFn: (userData: AnswerType) =>
+      answer
+        ? updateAnswer(answer.id, userData)
+        : createAnswer(params?.slug ?? "", userData),
+    onSuccess: async (response) => {
+      const author = answer?.author ?? user;
+      if (author) {
+        await upsertCachedAnswer({
+          ...(response as Answer),
+          author: {
+            name: author.name,
+            profilePicture: author.profilePicture,
+          },
+        });
       }
-    } finally {
-      setIsAddingAnswer(false);
-    }
+      if (!answer) adjustAnswersCount(1);
+      closeAnswerForm();
+    },
+    onError: (error) => setFormErrors(error, form.setError),
+  });
+
+  const onSubmit = (userData: AnswerType) => {
+    if (!params?.slug) return;
+    mutate(userData);
   };
 
   const onClose = () => {
@@ -95,7 +81,7 @@ export default function AnswerForm({
       </FieldGroup>
       <FieldError errors={[form.formState.errors.root]} />
       <div className="mt-xs flex flex-col flex-wrap gap-x-xs sm:flex-row">
-        <Button type="submit" className="mt-sm" loading={isAddingAnswer}>
+        <Button type="submit" className="mt-sm" loading={isPending}>
           {answer ? "Save" : "Submit"}
         </Button>
         <Button

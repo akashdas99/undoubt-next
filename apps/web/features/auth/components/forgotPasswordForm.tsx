@@ -1,5 +1,6 @@
 "use client";
-import { submitForm } from "@/shared/api/form";
+import { setFormErrors } from "@/shared/lib/setFormErrors";
+import { useMutation } from "@tanstack/react-query";
 import * as authApi from "@/features/auth/api/authApi";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -11,16 +12,13 @@ import { ForgotPasswordType } from "@/features/auth/types";
 import { Button } from "@workspace/ui/components/button";
 import { FieldError, FieldGroup } from "@workspace/ui/components/field";
 import { ForgotPasswordSchema } from "@workspace/validations/auth";
-import { useState } from "react";
 
 export default function ForgotPasswordForm() {
-  const [showSuccess, setShowSuccess] = useState(false);
-
   const {
     control,
     handleSubmit,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ForgotPasswordType>({
     resolver: zodResolver(ForgotPasswordSchema),
     defaultValues: {
@@ -28,16 +26,12 @@ export default function ForgotPasswordForm() {
     },
   });
 
-  const onSubmit = (values: ForgotPasswordType) =>
-    submitForm(
-      () => authApi.forgotPassword(values),
-      setError,
-      () => {
-        setShowSuccess(true);
-      }
-    );
+  const { mutate, isPending, isSuccess } = useMutation({
+    mutationFn: authApi.forgotPassword,
+    onError: (error) => setFormErrors(error, setError),
+  });
 
-  if (showSuccess) {
+  if (isSuccess) {
     return (
       <>
         <AuthHeading
@@ -55,7 +49,10 @@ export default function ForgotPasswordForm() {
         title="Forgot Password"
         description="Enter your email address and we'll send you a link to reset your password."
       />
-      <form id="forgot-password-form" onSubmit={handleSubmit(onSubmit)}>
+      <form
+        id="forgot-password-form"
+        onSubmit={handleSubmit((values) => mutate(values))}
+      >
         <FieldGroup>
           <FormInput
             control={control}
@@ -70,7 +67,7 @@ export default function ForgotPasswordForm() {
           type="submit"
           size="lg"
           className="mt-sm w-full"
-          loading={isSubmitting}
+          loading={isPending}
         >
           Send Reset Link
         </Button>

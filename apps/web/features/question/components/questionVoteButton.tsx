@@ -1,9 +1,10 @@
 "use client";
 
+import { questionKeys } from "@/shared/cache/questionKeys";
+import { userKeys } from "@/features/user/api/userKeys";
 import { voteQuestion } from "@/features/question/api/questionApi";
 import { isEmpty } from "@/shared/lib/utils";
 import { enqueueQuestionVote } from "@/features/question/api/voteQueue";
-import { queryKeys } from "@/shared/api/queryKeys";
 import { readCachedUserVote } from "@/features/question/api/readCachedUserVote";
 import { useQuestion } from "@/features/question/hooks/useQuestions";
 import { useUpdateQuestionCache } from "@/features/question/hooks/useUpdateQuestionCache";
@@ -62,14 +63,14 @@ export default function QuestionVoteButton({
     const viewerId = user?.id;
     enqueueQuestionVote(questionId, async () => {
       const current = queryClient.getQueryData<ProfileUser | null>(
-        queryKeys.users.profile()
+        userKeys.profile()
       );
       if (current?.id !== viewerId) return;
       const detailKey = slug
-        ? queryKeys.questions.detail(slug)
-        : queryKeys.questions.details();
+        ? questionKeys.detail(slug)
+        : questionKeys.details();
       await Promise.all([
-        queryClient.cancelQueries({ queryKey: queryKeys.questions.lists() }),
+        queryClient.cancelQueries({ queryKey: questionKeys.lists() }),
         queryClient.cancelQueries({
           queryKey: detailKey,
           predicate: (query) => {
@@ -79,12 +80,7 @@ export default function QuestionVoteButton({
           },
         }),
       ]);
-      const cachedVote = readCachedUserVote(
-        queryClient,
-        questionId,
-        viewerId,
-        slug
-      );
+      const cachedVote = readCachedUserVote(queryClient, questionId, slug);
       const previous = cachedVote === undefined ? fallbackVote : cachedVote;
       const changes = calculateVoteChanges(newVote, previous);
       updateQuestion(questionId, (cached) => ({
@@ -93,22 +89,22 @@ export default function QuestionVoteButton({
         userVote: changes.userVote,
       }));
 
-      const { error } = await voteQuestion(
-        questionId,
-        changes.userVote === null
-          ? "remove"
-          : newVote === 1
-            ? "like"
-            : "dislike"
-      );
-
-      if (!error) return;
-
-      updateQuestion(questionId, (cached) => ({
-        likes: Math.max(0, cached.likes - changes.likesDelta),
-        dislikes: Math.max(0, cached.dislikes - changes.dislikesDelta),
-        userVote: previous,
-      }));
+      try {
+        await voteQuestion(
+          questionId,
+          changes.userVote === null
+            ? "remove"
+            : newVote === 1
+              ? "like"
+              : "dislike"
+        );
+      } catch {
+        updateQuestion(questionId, (cached) => ({
+          likes: Math.max(0, cached.likes - changes.likesDelta),
+          dislikes: Math.max(0, cached.dislikes - changes.dislikesDelta),
+          userVote: previous,
+        }));
+      }
     });
   };
 

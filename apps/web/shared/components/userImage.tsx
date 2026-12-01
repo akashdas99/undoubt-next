@@ -1,4 +1,6 @@
-import { isEmpty, cn } from "@/shared/lib/utils";
+import { cdnUrl } from "@/shared/lib/cdnUrl";
+import { isEmpty } from "@/shared/lib/utils";
+import { cn } from "@workspace/ui/lib/utils";
 import { CircleUserRound } from "lucide-react";
 import Image from "next/image";
 
@@ -13,6 +15,7 @@ export default function UserImage({
   className?: string;
 }) {
   if (isEmpty(user)) return <CircleUserRound />;
+  const src = user?.profilePicture ? cdnUrl(user.profilePicture) : null;
   return (
     <div
       className={cn(
@@ -20,14 +23,8 @@ export default function UserImage({
         className
       )}
     >
-      {user?.profilePicture ? (
-        <Image
-          src={`${process.env.NEXT_PUBLIC_CDNURL!}${user?.profilePicture}`}
-          alt=""
-          fill
-          sizes="3rem"
-          className="object-cover"
-        />
+      {src ? (
+        <Image src={src} alt="" fill sizes="3rem" className="object-cover" />
       ) : (
         <span className="uppercase">{user?.name?.slice(0, 1)}</span>
       )}

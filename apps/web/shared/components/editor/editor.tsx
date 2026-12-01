@@ -9,13 +9,29 @@ import EditorToolBar from "./editorToolbar";
 type EditorProps = {
   content: string;
   onChange: (e: string) => void;
-} & React.InputHTMLAttributes<HTMLInputElement>;
+  className?: string;
+  id?: string;
+  labelledBy?: string;
+  onBlur?: () => void;
+  inputRef?: (element: { focus: () => void }) => void;
+};
 
-const Editor = ({ className, content, onChange }: EditorProps) => {
+const Editor = ({
+  className,
+  content,
+  onChange,
+  id,
+  labelledBy,
+  onBlur,
+  inputRef,
+}: EditorProps) => {
   const editor = useTiptapEditor({
     content,
     className,
     onChange,
+    id,
+    labelledBy,
+    onBlur,
   });
   const seenContentRef = useRef(content);
 
@@ -32,6 +48,11 @@ const Editor = ({ className, content, onChange }: EditorProps) => {
     seenContentRef.current = content;
     editor.commands.setContent(content, { emitUpdate: false });
   }, [editor, content]);
+
+  useEffect(() => {
+    if (!editor) return;
+    inputRef?.({ focus: () => editor.commands.focus() });
+  }, [editor, inputRef]);
 
   return (
     <>

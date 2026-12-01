@@ -1,17 +1,11 @@
-import { apiRequest, type ApiRequest } from "@/shared/api/request";
-import { queryKeys } from "@/shared/api/queryKeys";
+import { answerKeys } from "@/features/answer/api/answerKeys";
 import { fetchAnswerPage } from "@/features/answer/api/answerApi";
 import { infiniteQueryOptions } from "@tanstack/react-query";
 
-export const answerListOptions = (
-  slug: string,
-  request: ApiRequest = apiRequest
-) =>
-  // `request` only picks server or browser transport, so both share one key.
-  // eslint-disable-next-line @tanstack/query/exhaustive-deps
+export const answersInfiniteOptions = (slug: string) =>
   infiniteQueryOptions({
-    queryKey: queryKeys.answers.list(slug),
-    queryFn: ({ pageParam }) => fetchAnswerPage(slug, pageParam, request),
+    queryKey: answerKeys.list(slug),
+    queryFn: ({ pageParam }) => fetchAnswerPage(slug, pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
   });

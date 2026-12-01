@@ -1,8 +1,6 @@
 import { EDITOR_IMAGE_MIN_PX } from "@/shared/config/constants";
-import { cn } from "@/shared/lib/utils";
+import { cn } from "@workspace/ui/lib/utils";
 import Image from "@tiptap/extension-image";
-import { BulletList } from "@tiptap/extension-list";
-import Heading from "@tiptap/extension-heading";
 import TextAlign from "@tiptap/extension-text-align";
 import { useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -19,16 +17,30 @@ type EditorProps = {
   onChange?: (text: string) => void;
   content: string;
   editable?: boolean;
+  id?: string;
+  labelledBy?: string;
+  onBlur?: () => void;
 };
 const useTiptapEditor = ({
   className,
   onChange,
   content,
   editable,
+  id,
+  labelledBy,
+  onBlur,
 }: EditorProps) =>
   useEditor({
     extensions: [
       StarterKit.configure({
+        heading: {
+          levels: [1, 2, 3],
+        },
+        bulletList: {
+          HTMLAttributes: {
+            class: "ml-sm list-disc",
+          },
+        },
         codeBlock: {
           HTMLAttributes: {
             class: "bg-foreground p-xs text-white",
@@ -42,15 +54,6 @@ const useTiptapEditor = ({
       }),
       TextAlign.configure({
         types: ["heading", "paragraph"],
-      }),
-      Heading.configure({
-        levels: [1, 2, 3],
-      }),
-
-      BulletList.configure({
-        HTMLAttributes: {
-          class: "ml-sm list-disc",
-        },
       }),
       Image.configure({
         HTMLAttributes: {
@@ -68,6 +71,12 @@ const useTiptapEditor = ({
     content: content,
     editorProps: {
       attributes: {
+        ...(id && { id }),
+        ...(labelledBy && {
+          role: "textbox",
+          "aria-multiline": "true",
+          "aria-labelledby": labelledBy,
+        }),
         class: cn(
           "min-h-[calc(var(--spacing-3xl)*4)] w-full rounded-4xl border border-field-border bg-input/50 p-xl text-sm leading-normal transition-[color,box-shadow,background-color] outline-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/30",
           className
@@ -79,6 +88,7 @@ const useTiptapEditor = ({
     onUpdate: ({ editor }) => {
       if (onChange) onChange(editorHtml(editor));
     },
+    onBlur: () => onBlur?.(),
   });
 
 export default useTiptapEditor;

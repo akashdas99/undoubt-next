@@ -1,4 +1,5 @@
-import { isEmpty, cn } from "@/shared/lib/utils";
+import { isEmpty } from "@/shared/lib/utils";
+import { cn } from "@workspace/ui/lib/utils";
 import { Button, buttonVariants } from "@workspace/ui/components/button";
 import { Menu } from "lucide-react";
 import Link from "next/link";
