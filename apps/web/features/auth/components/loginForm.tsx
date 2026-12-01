@@ -1,12 +1,12 @@
 "use client";
+import { submitForm } from "@/shared/api/form";
+import * as authApi from "@/features/auth/api/authApi";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
 import { AuthHeading } from "@/features/auth/components/authHeading";
 import { AuthSwitchLink } from "@/features/auth/components/authSwitchLink";
-import { FormInput, FormPassword } from "@/components/ui/form";
-import { postForm } from "@/lib/api/form";
-import { authEndpoints } from "@/features/auth/api/endpoints";
+import { FormInput, FormPassword } from "@workspace/ui/components/formFields";
 import { useInvalidateProfile } from "@/features/user/hooks/useProfile";
 import { LoginType } from "@/features/auth/types";
 import { Button } from "@workspace/ui/components/button";
@@ -35,11 +35,15 @@ export default function LoginForm() {
   });
 
   const onSubmit = (values: LoginType) =>
-    postForm(authEndpoints.login, values, setError, () => {
-      router.replace("/");
-      router.refresh();
-      invalidateProfile();
-    });
+    submitForm(
+      () => authApi.login(values),
+      setError,
+      () => {
+        router.replace("/");
+        router.refresh();
+        invalidateProfile();
+      }
+    );
 
   const onGuestLogin = async () => {
     const email = process.env.NEXT_PUBLIC_GUEST_EMAIL;

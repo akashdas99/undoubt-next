@@ -1,8 +1,7 @@
 "use client";
 
-import { deleteRequest } from "@/lib/api/form";
-import { parseFormErrors } from "@/lib/api/formErrors";
-import { questionEndpoints } from "@/features/question/api/endpoints";
+import { deleteQuestion } from "@/features/question/api/questionApi";
+import { parseFormErrors } from "@/shared/api/formErrors";
 import { useUpdateQuestionCache } from "@/features/question/hooks/useUpdateQuestionCache";
 import { useUIStoreSelector } from "@/features/question/store/useUIStore";
 import { ConfirmationModal } from "@workspace/ui/components/confirmationModal";
@@ -31,7 +30,7 @@ export default function QuestionDeleteModal({
 
     setDeleteLoading(true);
 
-    const { error } = await deleteRequest(questionEndpoints.delete(questionId));
+    const { error } = await deleteQuestion(questionId);
 
     setDeleteLoading(false);
 

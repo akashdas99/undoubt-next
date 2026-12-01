@@ -1,8 +1,6 @@
-import getQueryClient from "@/lib/getQueryClient";
-import { QUESTIONS_PER_PAGE } from "@/lib/constants";
-import { serverReq } from "@/lib/api/with-session";
-import { fetchQuestionPage } from "@/features/question/api/fetchQuestionPage";
-import { queryKeys } from "@/lib/queries/keys";
+import getQueryClient from "@/shared/lib/getQueryClient";
+import { serverReq } from "@/shared/api/with-session";
+import { questionListOptions } from "@/features/question/api/questionQueries";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import InfiniteQuestionList from "./infiniteQuestionList";
 
@@ -13,15 +11,9 @@ interface QuestionListProps {
 const QuestionList: React.FC<QuestionListProps> = async ({ userId }) => {
   const queryClient = getQueryClient();
 
-  await queryClient.prefetchInfiniteQuery({
-    queryKey: queryKeys.questions.list("", userId),
-    queryFn: () =>
-      fetchQuestionPage(serverReq, {
-        keyword: "",
-        limit: QUESTIONS_PER_PAGE,
-      }),
-    initialPageParam: null as string | null,
-  });
+  await queryClient.prefetchInfiniteQuery(
+    questionListOptions("", userId, serverReq)
+  );
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

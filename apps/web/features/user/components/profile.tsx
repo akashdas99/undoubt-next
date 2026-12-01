@@ -1,9 +1,7 @@
+import { getMe } from "@/features/user/api/userApi";
 import type { ReactNode } from "react";
-import { httpMethod } from "@/lib/api/request";
-import { serverReq } from "@/lib/api/with-session";
-import { userEndpoints } from "@/features/user/api/endpoints";
-import type { ProfileUser } from "@/features/user/types";
-import UserImage from "@/components/ui/userImage";
+import { serverReq } from "@/shared/api/with-session";
+import UserImage from "@/shared/components/userImage";
 import ImageUpload from "./imageUpload";
 
 function ProfileRow({
@@ -22,9 +20,7 @@ function ProfileRow({
 }
 
 export default async function Profile() {
-  const { response: data } = await serverReq<ProfileUser>(userEndpoints.me, {
-    method: httpMethod.get,
-  });
+  const { response: data } = await getMe(serverReq);
   if (!data) {
     throw new Error("Session not found");
   }

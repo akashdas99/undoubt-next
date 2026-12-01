@@ -1,4 +1,4 @@
-import Header from "@/components/layout/header";
+import Header from "@/widgets/header/header";
 
 export default function MainLayout({
   children,

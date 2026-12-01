@@ -1,4 +1,4 @@
-import UserImage from "@/components/ui/userImage";
+import UserImage from "@/shared/components/userImage";
 
 interface ContributorCardProps {
   user: {

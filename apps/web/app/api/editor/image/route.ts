@@ -2,7 +2,7 @@ import {
   EDITOR_IMAGE_MAX_BYTES,
   EDITOR_IMAGE_TYPES,
   EDITOR_IMAGE_UPLOAD_WINDOW_MS,
-} from "@/lib/constants";
+} from "@/shared/config/constants";
 import { getSession } from "@/features/auth/api/session";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { NextResponse } from "next/server";

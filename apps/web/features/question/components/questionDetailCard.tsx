@@ -1,11 +1,9 @@
-import { apiRequest, httpMethod } from "@/lib/api/request";
-import { cacheTags } from "@/lib/cache/tags";
-import { questionEndpoints } from "@/features/question/api/endpoints";
-import type { QuestionContent } from "@/features/question/types";
+import { getQuestionContent } from "@/features/question/api/questionApi";
+import { cacheTags } from "@/shared/api/cacheTags";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
-import TextEditorContent from "@/components/ui/textEditorContent";
+import TextEditorContent from "@workspace/ui/components/textEditorContent";
 import { QuestionCardHeader } from "./questionCardHeader";
 
 export default async function QuestionDetailCard({
@@ -19,10 +17,7 @@ export default async function QuestionDetailCard({
   cacheTag(cacheTags.questions.content(slug));
   cacheLife("days");
 
-  const { response: question, status } = await apiRequest<QuestionContent>(
-    questionEndpoints.content(slug),
-    { method: httpMethod.get }
-  );
+  const { response: question, status } = await getQuestionContent(slug);
   if (!question) {
     if (status === 404) notFound();
     throw new Error("Could not load question");

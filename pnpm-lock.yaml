@@ -545,9 +545,6 @@ importers:
       dotenv:
         specifier: 'catalog:'
         version: 17.4.2
-      html-react-parser:
-        specifier: 'catalog:'
-        version: 5.2.17(@types/react@19.2.2)(react@19.2.4)
       lucide-react:
         specifier: 'catalog:'
         version: 1.21.0(react@19.2.4)
@@ -735,6 +732,9 @@ importers:
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
+      html-react-parser:
+        specifier: 'catalog:'
+        version: 5.2.17(@types/react@19.2.2)(react@19.2.4)
       lucide-react:
         specifier: 'catalog:'
         version: 1.21.0(react@19.2.4)
@@ -747,6 +747,9 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.2.4(react@19.2.4)
+      react-hook-form:
+        specifier: 'catalog:'
+        version: 7.82.0(react@19.2.4)
       shadcn:
         specifier: 'catalog:'
         version: 4.12.0(typescript@5.9.2)

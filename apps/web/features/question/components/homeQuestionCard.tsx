@@ -6,7 +6,7 @@ import { Card, CardContent } from "@workspace/ui/components/card";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";
-import TextEditorContent from "@/components/ui/textEditorContent";
+import TextEditorContent from "@workspace/ui/components/textEditorContent";
 import { QuestionCardFooter } from "./questionCardFooter";
 import { QuestionCardHeader } from "./questionCardHeader";
 import QuestionVoteButton from "./questionVoteButton";

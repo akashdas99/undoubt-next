@@ -1,4 +1,4 @@
-import { SessionWrapper } from "@/components/layout/sessionWrapper";
+import { SessionWrapper } from "@/features/auth/components/sessionWrapper";
 import TopContributorsList from "@/features/user/components/topContributorsList";
 import { QuestionCardSkeleton } from "@/features/question/components/questionCardSkeleton";
 import QuestionList from "@/features/question/components/questionList";

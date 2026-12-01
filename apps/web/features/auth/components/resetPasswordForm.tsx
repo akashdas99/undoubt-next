@@ -1,12 +1,12 @@
 "use client";
+import { submitForm } from "@/shared/api/form";
+import * as authApi from "@/features/auth/api/authApi";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { authEndpoints } from "@/features/auth/api/endpoints";
-import { postForm } from "@/lib/api/form";
 import { AuthHeading } from "@/features/auth/components/authHeading";
 import { AuthSwitchLink } from "@/features/auth/components/authSwitchLink";
-import { FormPassword } from "@/components/ui/form";
+import { FormPassword } from "@workspace/ui/components/formFields";
 import { ResetPasswordType } from "@/features/auth/types";
 import { Button } from "@workspace/ui/components/button";
 import { FieldError, FieldGroup } from "@workspace/ui/components/field";
@@ -37,9 +37,13 @@ export default function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   });
 
   const onSubmit = (values: ResetPasswordType) =>
-    postForm(authEndpoints.resetPassword, values, setError, () => {
-      setShowSuccess(true);
-    });
+    submitForm(
+      () => authApi.resetPassword(values),
+      setError,
+      () => {
+        setShowSuccess(true);
+      }
+    );
 
   if (showSuccess) {
     return (

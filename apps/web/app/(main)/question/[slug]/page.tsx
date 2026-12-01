@@ -1,21 +1,19 @@
+import {
+  getQuestion,
+  getQuestionSlugs,
+} from "@/features/question/api/questionApi";
 import AddAnswer from "@/features/answer/components/addAnswer";
 import AnswerList from "@/features/answer/components/answerList";
 import { AnswerListSkeleton } from "@/features/answer/components/answerListSkeleton";
 import { QuestionCardSkeleton } from "@/features/question/components/questionCardSkeleton";
 import QuestionDeleteModal from "@/features/question/components/questionDeleteModal";
 import QuestionSection from "@/features/question/components/questionSection";
-import { apiRequest, httpMethod } from "@/lib/api/request";
-import { serverReq } from "@/lib/api/with-session";
-import { questionEndpoints } from "@/features/question/api/endpoints";
-import type { Question } from "@/features/question/types";
+import { serverReq } from "@/shared/api/with-session";
 import { Metadata } from "next";
 import { Suspense } from "react";
 
 export async function generateStaticParams() {
-  const { response } = await apiRequest<{ slug: string }[]>(
-    questionEndpoints.slugs,
-    { method: httpMethod.get }
-  );
+  const { response } = await getQuestionSlugs();
   return (response ?? []).map((question) => ({ slug: question.slug }));
 }
 export async function generateMetadata({
@@ -24,10 +22,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { response: question } = await serverReq<Question>(
-    questionEndpoints.bySlug(slug),
-    { method: httpMethod.get }
-  );
+  const { response: question } = await getQuestion(slug, serverReq);
 
   if (!question) {
     return {

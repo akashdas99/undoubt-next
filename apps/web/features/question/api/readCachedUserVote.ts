@@ -1,4 +1,4 @@
-import { queryKeys } from "@/lib/queries/keys";
+import { queryKeys } from "@/shared/api/queryKeys";
 import {
   type PaginatedResponse,
   type Question,

@@ -1,22 +1,21 @@
 "use client";
 
-import { deleteRequest } from "@/lib/api/form";
-import { parseFormErrors } from "@/lib/api/formErrors";
-import { answerEndpoints } from "@/features/answer/api/endpoints";
-import { formatShortDate } from "@/lib/date";
+import { deleteAnswer } from "@/features/answer/api/answerApi";
+import { parseFormErrors } from "@/shared/api/formErrors";
+import { formatShortDate } from "@/shared/lib/date";
 import { useProfile } from "@/features/user/hooks/useProfile";
 
 import {
   useAdjustAnswersCount,
   useRemoveCachedAnswer,
-} from "@/features/answer/hooks/useAnswers";
+} from "@/features/answer/hooks/useAnswerCache";
 import { type Answer } from "@/features/answer/types";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { CalendarDays } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import TextEditorContent from "@/components/ui/textEditorContent";
-import UserImage from "@/components/ui/userImage";
+import TextEditorContent from "@workspace/ui/components/textEditorContent";
+import UserImage from "@/shared/components/userImage";
 import DeleteAnswerModal from "./deleteAnswerModal";
 import EditAnswerModal from "./editAnswerModal";
 
@@ -41,7 +40,7 @@ export default function AnswerCard({
   const onDelete = async () => {
     setIsDeleting(true);
     setDeleteError("");
-    const { error } = await deleteRequest(answerEndpoints.delete(answer.id));
+    const { error } = await deleteAnswer(answer.id);
     setIsDeleting(false);
     if (error) {
       const errors = parseFormErrors(error);

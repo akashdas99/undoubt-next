@@ -1,7 +1,5 @@
-import { httpMethod } from "@/lib/api/request";
-import { serverReq } from "@/lib/api/with-session";
-import { questionEndpoints } from "@/features/question/api/endpoints";
-import type { QuestionStats } from "@/features/question/types";
+import { getQuestionStats } from "@/features/question/api/questionApi";
+import { serverReq } from "@/shared/api/with-session";
 import { CardFooter } from "@workspace/ui/components/card";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { notFound } from "next/navigation";
@@ -19,10 +17,7 @@ export function QuestionDetailFooterSkeleton() {
 }
 
 export default async function QuestionDetailFooter({ slug }: { slug: string }) {
-  const { response: stats, status } = await serverReq<QuestionStats>(
-    questionEndpoints.stats(slug),
-    { method: httpMethod.get }
-  );
+  const { response: stats, status } = await getQuestionStats(slug, serverReq);
   if (!stats) {
     if (status === 404) notFound();
     throw new Error("Could not load question stats");

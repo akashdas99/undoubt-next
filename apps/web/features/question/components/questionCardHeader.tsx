@@ -2,10 +2,10 @@ import {
   formatCreatedAt,
   formatExactDateTime,
   toDateTimeAttribute,
-} from "@/lib/date";
+} from "@/shared/lib/date";
 import { Question } from "@/features/question/types";
 import { CardHeader, CardTitle } from "@workspace/ui/components/card";
-import UserImage from "@/components/ui/userImage";
+import UserImage from "@/shared/components/userImage";
 import QuestionCardActions from "./questionCardActions";
 
 type QuestionCardHeaderQuestion = Pick<

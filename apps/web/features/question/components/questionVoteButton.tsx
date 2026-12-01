@@ -1,10 +1,9 @@
 "use client";
 
-import { apiRequest, httpMethod } from "@/lib/api/request";
-import { questionEndpoints } from "@/features/question/api/endpoints";
-import { isEmpty } from "@/lib/functions";
+import { voteQuestion } from "@/features/question/api/questionApi";
+import { isEmpty } from "@/shared/lib/utils";
 import { enqueueQuestionVote } from "@/features/question/api/voteQueue";
-import { queryKeys } from "@/lib/queries/keys";
+import { queryKeys } from "@/shared/api/queryKeys";
 import { readCachedUserVote } from "@/features/question/api/readCachedUserVote";
 import { useQuestion } from "@/features/question/hooks/useQuestions";
 import { useUpdateQuestionCache } from "@/features/question/hooks/useUpdateQuestionCache";
@@ -94,17 +93,14 @@ export default function QuestionVoteButton({
         userVote: changes.userVote,
       }));
 
-      const { error } = await apiRequest(questionEndpoints.vote(questionId), {
-        method: httpMethod.post,
-        body: {
-          voteType:
-            changes.userVote === null
-              ? "remove"
-              : newVote === 1
-                ? "like"
-                : "dislike",
-        },
-      });
+      const { error } = await voteQuestion(
+        questionId,
+        changes.userVote === null
+          ? "remove"
+          : newVote === 1
+            ? "like"
+            : "dislike"
+      );
 
       if (!error) return;
 

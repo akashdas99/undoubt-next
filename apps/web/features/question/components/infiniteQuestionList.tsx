@@ -1,6 +1,6 @@
 "use client";
 
-import { INTERSECTION_THRESHOLD } from "@/lib/constants";
+import { INTERSECTION_THRESHOLD } from "@/shared/config/constants";
 import { useQuestionsInfinite } from "@/features/question/hooks/useQuestions";
 import { Button } from "@workspace/ui/components/button";
 import { useEffect, useRef } from "react";

@@ -1,5 +1,5 @@
 import { AuthConstellation } from "@/features/auth/components/authConstellation";
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib/utils";
 
 type PillPlace =
   | "topLeft"

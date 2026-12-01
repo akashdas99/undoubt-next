@@ -1,20 +1,9 @@
-import { apiRequest, httpMethod } from "@/lib/api/request";
-import { userEndpoints } from "@/features/user/api/endpoints";
+import { getTopContributors } from "@/features/user/api/userApi";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import ContributorCard from "./contributorCard";
 
 const TopContributorsList: React.FC = async () => {
-  const { response } = await apiRequest<
-    Array<{
-      id: string;
-      name: string;
-      userName: string;
-      profilePicture: string | null;
-      createdAt: string | Date;
-      questionCount: number;
-      answerCount: number;
-    }>
-  >(userEndpoints.top, { method: httpMethod.get, searchParams: { limit: 10 } });
+  const { response } = await getTopContributors(10);
   const contributors = response ?? [];
 
   const activeContributors = contributors.filter(

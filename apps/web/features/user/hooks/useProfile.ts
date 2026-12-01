@@ -1,28 +1,11 @@
 "use client";
 
-import { apiRequest, httpMethod } from "@/lib/api/request";
-import { userEndpoints } from "@/features/user/api/endpoints";
-import { type ProfileUser } from "@/features/user/types";
-import { queryKeys } from "@/lib/queries/keys";
+import { profileOptions } from "@/features/user/api/userQueries";
+import { queryKeys } from "@/shared/api/queryKeys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useProfile(enabled = false) {
-  return useQuery({
-    queryKey: queryKeys.users.profile(),
-    queryFn: async () => {
-      const { response, error } = await apiRequest<ProfileUser>(
-        userEndpoints.me,
-        { method: httpMethod.get }
-      );
-      if (error) {
-        return null;
-      }
-      return response;
-    },
-    staleTime: 5 * 60 * 1000,
-    retry: false,
-    enabled,
-  });
+  return useQuery({ ...profileOptions(), enabled });
 }
 
 export function useInvalidateProfile() {

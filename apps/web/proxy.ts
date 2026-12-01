@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { apiOrigin } from "./lib/api/request";
+import { apiOrigin } from "./shared/api/request";
 import {
   ACCESS_COOKIE,
   CLIENT_IP_HEADER,

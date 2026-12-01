@@ -1,18 +1,11 @@
-import { httpMethod } from "@/lib/api/request";
-import { serverReq } from "@/lib/api/with-session";
-import { authEndpoints } from "@/features/auth/api/endpoints";
+import { serverReq } from "@/shared/api/with-session";
+import { fetchSession } from "@/features/auth/api/authApi";
+import type { Viewer } from "@/features/auth/types";
 import { cache } from "react";
 
-export type Viewer = {
-  id: string;
-  userName: string;
-};
-
-type SessionResponse = { data: Viewer | null };
+export type { Viewer };
 
 export const getSession = cache(async (): Promise<Viewer | null> => {
-  const { response } = await serverReq<SessionResponse>(authEndpoints.session, {
-    method: httpMethod.get,
-  });
+  const { response } = await fetchSession(serverReq);
   return response?.data ?? null;
 });

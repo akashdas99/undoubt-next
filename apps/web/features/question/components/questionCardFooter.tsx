@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/shared/lib/utils";
 import { Question } from "@/features/question/types";
 import { CardFooter } from "@workspace/ui/components/card";
 import { MessageSquare } from "lucide-react";

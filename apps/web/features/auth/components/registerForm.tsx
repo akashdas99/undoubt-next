@@ -1,12 +1,12 @@
 "use client";
+import { submitForm } from "@/shared/api/form";
+import * as authApi from "@/features/auth/api/authApi";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
-import { authEndpoints } from "@/features/auth/api/endpoints";
-import { postForm } from "@/lib/api/form";
 import { AuthHeading } from "@/features/auth/components/authHeading";
 import { AuthSwitchLink } from "@/features/auth/components/authSwitchLink";
-import { FormInput, FormPassword } from "@/components/ui/form";
+import { FormInput, FormPassword } from "@workspace/ui/components/formFields";
 import { useInvalidateProfile } from "@/features/user/hooks/useProfile";
 import { RegisterType } from "@/features/auth/types";
 import { Button } from "@workspace/ui/components/button";
@@ -34,11 +34,15 @@ const RegisterForm: React.FC = () => {
   });
 
   const onSubmit = (values: RegisterType) =>
-    postForm(authEndpoints.register, values, setError, () => {
-      router.replace("/");
-      router.refresh();
-      invalidateProfile();
-    });
+    submitForm(
+      () => authApi.register(values),
+      setError,
+      () => {
+        router.replace("/");
+        router.refresh();
+        invalidateProfile();
+      }
+    );
 
   return (
     <>

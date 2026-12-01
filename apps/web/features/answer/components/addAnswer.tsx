@@ -1,5 +1,5 @@
 "use client";
-import { isEmpty } from "@/lib/functions";
+import { isEmpty } from "@/shared/lib/utils";
 import { useProfile } from "@/features/user/hooks/useProfile";
 import { Button } from "@workspace/ui/components/button";
 import {

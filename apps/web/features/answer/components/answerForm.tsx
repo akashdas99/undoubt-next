@@ -1,12 +1,12 @@
 "use client";
+import { submitForm } from "@/shared/api/form";
+import { createAnswer, updateAnswer } from "@/features/answer/api/answerApi";
 import { FieldError, FieldGroup } from "@workspace/ui/components/field";
-import { patchForm, postForm } from "@/lib/api/form";
-import { answerEndpoints } from "@/features/answer/api/endpoints";
 
 import {
   useAdjustAnswersCount,
   useUpsertCachedAnswer,
-} from "@/features/answer/hooks/useAnswers";
+} from "@/features/answer/hooks/useAnswerCache";
 import { type Answer, type AnswerListItem } from "@/features/answer/types";
 import { useProfile } from "@/features/user/hooks/useProfile";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,7 +15,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@workspace/ui/components/button";
-import { FormEditor } from "@/components/ui/form";
+import { FormEditor } from "@/shared/components/formEditor";
 
 export default function AnswerForm({
   closeAnswerForm,
@@ -59,16 +59,14 @@ export default function AnswerForm({
       };
 
       if (answer) {
-        await patchForm(
-          answerEndpoints.update(answer.id),
-          userData,
+        await submitForm(
+          () => updateAnswer(answer.id, userData),
           form.setError,
           onSuccess
         );
       } else {
-        await postForm(
-          answerEndpoints.create(slug),
-          userData,
+        await submitForm(
+          () => createAnswer(slug, userData),
           form.setError,
           onSuccess
         );

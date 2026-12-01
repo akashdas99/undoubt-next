@@ -1,4 +1,4 @@
-import { cacheTags } from "@/lib/cache/tags";
+import { cacheTags } from "@/shared/api/cacheTags";
 import { REVALIDATE_SECRET_HEADER } from "@workspace/constants";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";

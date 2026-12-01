@@ -4,3 +4,8 @@ export type {
   ForgotPasswordType,
   ResetPasswordType,
 } from "@workspace/validations/auth";
+
+export type Viewer = {
+  id: string;
+  userName: string;
+};

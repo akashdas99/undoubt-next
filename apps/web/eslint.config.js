@@ -26,13 +26,13 @@ export default [
   ...features.map((feature) =>
     restrictImports(
       [`features/${feature}/**`],
-      `^@/features/(?!(${feature}|user)/)`,
-      "A feature can import only itself and features/user. Compose them in app/ or components/layout."
+      `^@/(widgets/|features/(?!(${feature}|user)/))`,
+      "A feature can import only itself and features/user. Compose them in app/ or widgets/."
     )
   ),
   restrictImports(
-    ["components/ui/**", "hooks/**", "lib/**", "store/**", "types/**"],
-    "^@/(features|app|components/layout)/",
-    "Shared code cannot import features, app, or layout."
+    ["shared/**"],
+    "^@/(features|widgets|app)/",
+    "Shared code cannot import features, widgets, or app."
   ),
 ];

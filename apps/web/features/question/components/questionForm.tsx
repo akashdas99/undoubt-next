@@ -1,8 +1,12 @@
 "use client";
 
-import { FormEditor, FormInput } from "@/components/ui/form";
-import { patchForm, postForm } from "@/lib/api/form";
-import { questionEndpoints } from "@/features/question/api/endpoints";
+import { submitForm } from "@/shared/api/form";
+import {
+  createQuestion,
+  updateQuestionById,
+} from "@/features/question/api/questionApi";
+import { FormInput } from "@workspace/ui/components/formFields";
+import { FormEditor } from "@/shared/components/formEditor";
 import { useUpdateQuestionCache } from "@/features/question/hooks/useUpdateQuestionCache";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@workspace/ui/components/button";
@@ -73,17 +77,20 @@ export default function QuestionForm({
     setIsSubmitting(true);
     try {
       if (!question) {
-        await postForm(questionEndpoints.create, data, form.setError, () => {
-          form.reset({ title: "", description: "" });
-          router.replace("/");
-          router.refresh();
-        });
+        await submitForm(
+          () => createQuestion(data),
+          form.setError,
+          () => {
+            form.reset({ title: "", description: "" });
+            router.replace("/");
+            router.refresh();
+          }
+        );
         return;
       }
 
-      await patchForm(
-        questionEndpoints.update(question.id),
-        data,
+      await submitForm(
+        () => updateQuestionById(question.id, data),
         form.setError,
         () => {
           updateQuestion(question.id, {
