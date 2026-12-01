@@ -96,7 +96,7 @@ export default function EditorToolBar({ editor }: EditorToolBarProps) {
               {option.icon}
             </Toggle>
           ))}
-          <EditorImageButton editor={editor} onError={setUploadError} />
+          <EditorImageButton editor={editor} onErrorAction={setUploadError} />
         </div>
       </div>
       {uploadError ? (

@@ -8,11 +8,11 @@ import { Trash } from "lucide-react";
 export default function DeleteAnswerModal({
   error,
   isDeleting,
-  onDelete,
+  onDeleteAction,
 }: {
   error: string;
   isDeleting: boolean;
-  onDelete: () => void;
+  onDeleteAction: () => void;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -31,7 +31,7 @@ export default function DeleteAnswerModal({
       <ConfirmationModal
         open={open}
         onOpenChange={setOpen}
-        onConfirm={onDelete}
+        onConfirm={onDeleteAction}
         title="Delete Answer?"
         description="This action cannot be undone. This will permanently delete your answer."
         confirmText="Delete"

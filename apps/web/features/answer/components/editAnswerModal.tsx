@@ -42,7 +42,7 @@ export default function EditAnswerModal({
         </DialogHeader>
         <AnswerForm
           answer={answer}
-          closeAnswerForm={() => actionsRef.current?.close()}
+          closeAnswerFormAction={() => actionsRef.current?.close()}
         />
       </DialogContent>
     </Dialog>

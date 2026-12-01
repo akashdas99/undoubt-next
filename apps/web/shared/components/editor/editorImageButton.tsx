@@ -33,10 +33,10 @@ async function imageSize(file: File) {
 
 export default function EditorImageButton({
   editor,
-  onError,
+  onErrorAction,
 }: {
   editor: Editor;
-  onError: (message: string | null) => void;
+  onErrorAction: (message: string | null) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -47,11 +47,11 @@ export default function EditorImageButton({
     if (!file) return;
 
     if (!(EDITOR_IMAGE_TYPES as readonly string[]).includes(file.type)) {
-      onError("Use a JPEG, PNG, WebP, or GIF.");
+      onErrorAction("Use a JPEG, PNG, WebP, or GIF.");
       return;
     }
     if (file.size > EDITOR_IMAGE_MAX_BYTES) {
-      onError(
+      onErrorAction(
         `Image must be ${EDITOR_IMAGE_MAX_BYTES / BYTES_PER_MB} MB or smaller.`
       );
       return;
@@ -61,7 +61,7 @@ export default function EditorImageButton({
       ? file.name.slice(file.name.lastIndexOf("."))
       : "";
 
-    onError(null);
+    onErrorAction(null);
     setUploading(true);
     try {
       const blob = await upload(
@@ -82,7 +82,7 @@ export default function EditorImageButton({
         })
         .run();
     } catch {
-      onError("Could not upload image.");
+      onErrorAction("Could not upload image.");
     } finally {
       setUploading(false);
     }

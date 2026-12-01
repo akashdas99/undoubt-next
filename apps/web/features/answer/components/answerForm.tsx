@@ -18,10 +18,10 @@ import { Button } from "@workspace/ui/components/button";
 import { FormEditor } from "@/shared/components/formEditor";
 
 export default function AnswerForm({
-  closeAnswerForm,
+  closeAnswerFormAction,
   answer,
 }: {
-  closeAnswerForm: () => void;
+  closeAnswerFormAction: () => void;
   answer?: AnswerListItem;
 }) {
   const params = useParams<{ slug: string }>();
@@ -52,7 +52,7 @@ export default function AnswerForm({
         });
       }
       if (!answer) adjustAnswersCount(1);
-      closeAnswerForm();
+      closeAnswerFormAction();
     },
     onError: (error) => setFormErrors(error, form.setError),
   });
@@ -63,7 +63,7 @@ export default function AnswerForm({
   };
 
   const onClose = () => {
-    closeAnswerForm();
+    closeAnswerFormAction();
     form.reset();
   };
 

@@ -8,30 +8,30 @@ import EditorToolBar from "./editorToolbar";
 
 type EditorProps = {
   content: string;
-  onChange: (e: string) => void;
+  onChangeAction: (e: string) => void;
   className?: string;
   id?: string;
   labelledBy?: string;
-  onBlur?: () => void;
-  inputRef?: (element: { focus: () => void }) => void;
+  onBlurAction?: () => void;
+  inputRefAction?: (element: { focus: () => void }) => void;
 };
 
 const Editor = ({
   className,
   content,
-  onChange,
+  onChangeAction,
   id,
   labelledBy,
-  onBlur,
-  inputRef,
+  onBlurAction,
+  inputRefAction,
 }: EditorProps) => {
   const editor = useTiptapEditor({
     content,
     className,
-    onChange,
+    onChange: onChangeAction,
     id,
     labelledBy,
-    onBlur,
+    onBlur: onBlurAction,
   });
   const seenContentRef = useRef(content);
 
@@ -51,8 +51,8 @@ const Editor = ({
 
   useEffect(() => {
     if (!editor) return;
-    inputRef?.({ focus: () => editor.commands.focus() });
-  }, [editor, inputRef]);
+    inputRefAction?.({ focus: () => editor.commands.focus() });
+  }, [editor, inputRefAction]);
 
   return (
     <>

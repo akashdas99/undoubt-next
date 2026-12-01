@@ -71,7 +71,7 @@ export default function AddAnswer() {
           </DialogHeader>
           <AnswerForm
             key={formKey}
-            closeAnswerForm={() => actionsRef.current?.close()}
+            closeAnswerFormAction={() => actionsRef.current?.close()}
           />
         </DialogContent>
       </Dialog>

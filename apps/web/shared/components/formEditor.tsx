@@ -39,9 +39,9 @@ export function FormEditor<T extends FieldValues>({
             id={id}
             labelledBy={label ? labelId : undefined}
             content={field.value || ""}
-            onChange={field.onChange}
-            onBlur={field.onBlur}
-            inputRef={field.ref}
+            onChangeAction={field.onChange}
+            onBlurAction={field.onBlur}
+            inputRefAction={field.ref}
           />
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
         </Field>
