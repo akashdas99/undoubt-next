@@ -1,4 +1,4 @@
-import { QuestionFormSkeleton } from "@/components/question/questionForm";
+import { QuestionFormSkeleton } from "@/features/question/components/questionForm";
 
 export default function Loading() {
   return <QuestionFormSkeleton />;

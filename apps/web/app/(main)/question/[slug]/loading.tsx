@@ -1,6 +1,6 @@
-import AddAnswer from "@/components/answer/addAnswer";
-import { AnswerListSkeleton } from "@/components/answer/answerListSkeleton";
-import { QuestionCardSkeleton } from "@/components/question/questionCardSkeleton";
+import AddAnswer from "@/features/answer/components/addAnswer";
+import { AnswerListSkeleton } from "@/features/answer/components/answerListSkeleton";
+import { QuestionCardSkeleton } from "@/features/question/components/questionCardSkeleton";
 
 export default function Loading() {
   return (

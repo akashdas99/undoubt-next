@@ -1,21 +1,20 @@
-import AddAnswer from "@/components/answer/addAnswer";
-import AnswerList from "@/components/answer/answerList";
-import { AnswerListSkeleton } from "@/components/answer/answerListSkeleton";
-import { QuestionCardSkeleton } from "@/components/question/questionCardSkeleton";
-import QuestionDeleteModal from "@/components/question/questionDeleteModal";
-import QuestionSection from "@/components/question/questionSection";
-import { apiRequest, httpMethod } from "@/lib/api/request";
-import { serverReq } from "@/lib/api/with-session";
-import { questionEndpoints } from "@/lib/domain/endpoints";
-import type { Question } from "@/lib/queries/questions";
+import { META_DESCRIPTION_MAX_LENGTH } from "@/shared/config/constants";
+import {
+  getQuestion,
+  getQuestionSlugs,
+} from "@/features/question/api/questionApi";
+import AddAnswer from "@/features/answer/components/addAnswer";
+import AnswerList from "@/features/answer/components/answerList";
+import { AnswerListSkeleton } from "@/features/answer/components/answerListSkeleton";
+import { QuestionCardSkeleton } from "@/features/question/components/questionCardSkeleton";
+import QuestionDeleteModal from "@/features/question/components/questionDeleteModal";
+import QuestionSection from "@/features/question/components/questionSection";
+import { nullOn, orNull, httpStatus } from "@/shared/api/request";
 import { Metadata } from "next";
 import { Suspense } from "react";
 
 export async function generateStaticParams() {
-  const { response } = await apiRequest<{ slug: string }[]>(
-    questionEndpoints.slugs,
-    { method: httpMethod.get }
-  );
+  const response = await getQuestionSlugs().catch(orNull);
   return (response ?? []).map((question) => ({ slug: question.slug }));
 }
 export async function generateMetadata({
@@ -24,10 +23,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { response: question } = await serverReq<Question>(
-    questionEndpoints.bySlug(slug),
-    { method: httpMethod.get }
-  );
+  const question = await getQuestion(slug).catch(nullOn(httpStatus.notFound));
 
   if (!question) {
     return {
@@ -39,7 +35,7 @@ export async function generateMetadata({
   // Strip HTML tags from description for meta description
   const plainDescription = question.description
     .replace(/<[^>]*>/g, "")
-    .substring(0, 160);
+    .substring(0, META_DESCRIPTION_MAX_LENGTH);
 
   return {
     title: `${question.title} | Undoubt`,

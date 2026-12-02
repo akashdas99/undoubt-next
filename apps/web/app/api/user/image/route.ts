@@ -1,6 +1,10 @@
-import { apiRequest, httpMethod } from "@/lib/api/request";
-import { getSession } from "@/lib/auth/session";
-import { userEndpoints } from "@/lib/domain/endpoints";
+import {
+  AVATAR_MAX_BYTES,
+  AVATAR_UPLOAD_WINDOW_MS,
+} from "@/shared/config/constants";
+import { httpStatus } from "@/shared/api/request";
+import { getUser, updateProfilePicture } from "@/features/user/api/userApi";
+import { getSession } from "@/features/auth/api/session";
 import { copy } from "@vercel/blob";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { INTERNAL_SECRET_HEADER } from "@workspace/constants";
@@ -27,8 +31,8 @@ export async function POST(request: Request): Promise<NextResponse> {
           tokenPayload: JSON.stringify({
             userId: session.id,
           }),
-          maximumSizeInBytes: 1024 * 1024,
-          validUntil: Date.now() + 60 * 1000,
+          maximumSizeInBytes: AVATAR_MAX_BYTES,
+          validUntil: Date.now() + AVATAR_UPLOAD_WINDOW_MS,
           allowOverwrite: true,
         };
       },
@@ -42,11 +46,10 @@ export async function POST(request: Request): Promise<NextResponse> {
         const secret = process.env.INTERNAL_API_SECRET;
         if (!secret) throw new Error("Could not upload file");
 
-        const { error: userError } = await apiRequest(
-          userEndpoints.byId(userId),
-          { method: httpMethod.get }
-        );
-        if (userError) throw new Error("Could not save profile picture");
+        const fail = () => {
+          throw new Error("Could not save profile picture");
+        };
+        await getUser(userId).catch(fail);
 
         const userPathName =
           "user/" + userId + "/" + uuidv4() + path.extname(blob?.pathname);
@@ -54,15 +57,9 @@ export async function POST(request: Request): Promise<NextResponse> {
         const copiedBlog = await copy(blob?.url, userPathName, {
           access: "public",
         });
-        const { error } = await apiRequest(
-          userEndpoints.profilePicture(userId),
-          {
-            method: httpMethod.patch,
-            headers: { [INTERNAL_SECRET_HEADER]: secret },
-            body: { pathname: copiedBlog.pathname },
-          }
-        );
-        if (error) throw new Error("Could not save profile picture");
+        await updateProfilePicture(userId, copiedBlog.pathname, {
+          [INTERNAL_SECRET_HEADER]: secret,
+        }).catch(fail);
       },
     });
 
@@ -70,7 +67,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   } catch (error) {
     return NextResponse.json(
       { error: (error as Error).message },
-      { status: 400 } // The webhook will retry 5 times waiting for a 200
+      { status: httpStatus.badRequest } // The webhook will retry 5 times waiting for a 200
     );
   }
 }

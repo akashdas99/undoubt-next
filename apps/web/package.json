@@ -3,13 +3,20 @@
   "version": "0.1.0",
   "type": "module",
   "private": true,
+  "imports": {
+    "#transport": {
+      "react-server": "./shared/api/serverRequest.ts",
+      "default": "./shared/api/browser.ts"
+    }
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"**/*.spec.ts\""
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
@@ -34,7 +41,6 @@
     "clsx": "catalog:",
     "dayjs": "catalog:",
     "dotenv": "catalog:",
-    "html-react-parser": "catalog:",
     "lucide-react": "catalog:",
     "nanoid": "catalog:",
     "next": "catalog:",

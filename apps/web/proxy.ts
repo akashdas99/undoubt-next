@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { apiOrigin } from "./lib/api/request";
+import { apiOrigin } from "./shared/api/request";
 import {
   ACCESS_COOKIE,
   CLIENT_IP_HEADER,
   PROXY_SECRET_HEADER,
 } from "@workspace/constants";
 
-const PROTECTED_ROUTES = ["/question", "/profile"];
+const PROTECTED_ROUTES = [
+  /^\/question$/,
+  /^\/profile$/,
+  /^\/question\/[^/]+\/edit$/,
+];
 
 export async function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
@@ -62,7 +66,7 @@ export const config = {
 const createResponse = (request: NextRequest, nonce: string) => {
   const { pathname } = request.nextUrl;
 
-  if (PROTECTED_ROUTES.includes(pathname)) {
+  if (PROTECTED_ROUTES.some((route) => route.test(pathname))) {
     const token = request.cookies.get(ACCESS_COOKIE)?.value;
     if (!token) {
       return NextResponse.redirect(new URL("/login", request.url));

@@ -1,9 +1,10 @@
+import { httpStatus } from "@/shared/api/request";
 import {
   EDITOR_IMAGE_MAX_BYTES,
   EDITOR_IMAGE_TYPES,
   EDITOR_IMAGE_UPLOAD_WINDOW_MS,
-} from "@/lib/constants";
-import { getSession } from "@/lib/auth/session";
+} from "@/shared/config/constants";
+import { getSession } from "@/features/auth/api/session";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { NextResponse } from "next/server";
 
@@ -44,7 +45,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   } catch (error) {
     return NextResponse.json(
       { error: (error as Error).message },
-      { status: 400 }
+      { status: httpStatus.badRequest }
     );
   }
 }

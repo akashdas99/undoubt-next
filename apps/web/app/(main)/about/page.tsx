@@ -1,4 +1,4 @@
-import ContributorCard from "@/components/contributors/contributorCard";
+import ContributorCard from "@/features/user/components/contributorCard";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import type { Metadata } from "next";
 import Link from "next/link";

@@ -1,14 +1,17 @@
-import { SessionWrapper } from "@/components/common/sessionWrapper";
-import TopContributorsList from "@/components/contributors/topContributorsList";
-import { QuestionCardSkeleton } from "@/components/question/questionCardSkeleton";
-import QuestionList from "@/components/question/questionList";
+import {
+  QUESTION_SKELETON_COUNT,
+  CONTRIBUTOR_SKELETON_COUNT,
+} from "@/shared/config/constants";
+import TopContributorsList from "@/features/user/components/topContributorsList";
+import { QuestionCardSkeleton } from "@/features/question/components/questionCardSkeleton";
+import QuestionList from "@/features/question/components/questionList";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { Suspense } from "react";
 
 function QuestionListFallback() {
   return (
     <div className="flex flex-col gap-lg">
-      {Array.from({ length: 3 }).map((_, i) => (
+      {Array.from({ length: QUESTION_SKELETON_COUNT }).map((_, i) => (
         <QuestionCardSkeleton key={i} />
       ))}
     </div>
@@ -20,7 +23,7 @@ function ContributorsFallback() {
     <aside className="sticky top-[calc(var(--spacing-sm)+var(--spacing-2xl)+var(--spacing-xs)*3+var(--spacing-md))] z-10 hidden self-start p-md lg:block">
       <div className="mb-md font-display text-display">Top Contributors</div>
       <div className="bordered-card flex w-dialog flex-col gap-sm p-md">
-        {Array.from({ length: 5 }).map((_, i) => (
+        {Array.from({ length: CONTRIBUTOR_SKELETON_COUNT }).map((_, i) => (
           <div key={i} className="flex items-center gap-sm">
             <Skeleton className="size-2xl rounded-full" />
             <div className="flex-1 space-y-xs">
@@ -40,9 +43,7 @@ export default function Home() {
       <div className="w-full max-w-content px-md">
         <div className="mb-md font-display text-display">Recent Questions</div>
         <Suspense fallback={<QuestionListFallback />}>
-          <SessionWrapper
-            render={(session) => <QuestionList userId={session?.id ?? null} />}
-          />
+          <QuestionList />
         </Suspense>
       </div>
       <Suspense fallback={<ContributorsFallback />}>
