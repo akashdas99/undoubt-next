@@ -9,7 +9,7 @@ export async function ProfileWrapper({
   render: (user: ProfileUser | null) => React.ReactNode;
 }) {
   const queryClient = getQueryClient();
-  const user = await queryClient.fetchQuery(profileOptions());
+  const user = await queryClient.query(profileOptions());
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

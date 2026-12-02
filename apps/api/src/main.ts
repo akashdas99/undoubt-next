@@ -30,6 +30,7 @@ async function bootstrap() {
   app.enableCors({
     origin: webOrigin,
     credentials: true,
+    methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   });
 
   const swaggerConfig = new DocumentBuilder()
