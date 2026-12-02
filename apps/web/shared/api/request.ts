@@ -110,6 +110,10 @@ async function readJson(response: Response): Promise<unknown> {
   try {
     return await response.json();
   } catch {
-    return null;
+    if (!response.ok) return null;
+    throw new ApiError(
+      { message: "Invalid response from server" },
+      response.status
+    );
   }
 }

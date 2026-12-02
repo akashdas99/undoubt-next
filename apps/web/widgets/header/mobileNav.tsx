@@ -65,7 +65,11 @@ export function MobileNav({ account }: { account: React.ReactNode }) {
               <X />
             </DialogClose>
           </div>
-          <HeaderNavLinks variant="menu" pathname={pathname} />
+          <HeaderNavLinks
+            variant="menu"
+            pathname={pathname}
+            onNavigate={() => setOpen(false)}
+          />
           <div className="mt-auto flex flex-col gap-sm">
             <div className="flex items-center justify-between gap-sm px-md">
               <span className="text-sm text-muted-foreground">Theme</span>

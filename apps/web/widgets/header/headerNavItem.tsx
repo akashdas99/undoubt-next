@@ -13,6 +13,7 @@ export function HeaderNavItem({
   size = "default",
   active = false,
   "aria-label": ariaLabel,
+  onClick,
 }: {
   href: string;
   className?: string;
@@ -21,10 +22,12 @@ export function HeaderNavItem({
   size?: "default" | "icon";
   active?: boolean;
   "aria-label"?: string;
+  onClick?: () => void;
 }) {
   return (
     <Link
       href={href}
+      onClick={onClick}
       prefetch={prefetch}
       aria-label={ariaLabel}
       aria-current={active ? "page" : undefined}

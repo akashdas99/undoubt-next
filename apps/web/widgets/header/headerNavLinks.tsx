@@ -11,9 +11,11 @@ const links = [
 export function HeaderNavLinks({
   pathname,
   variant,
+  onNavigate,
 }: {
   pathname?: string;
   variant: "bar" | "menu";
+  onNavigate?: () => void;
 }) {
   if (variant === "menu") {
     return (
@@ -24,6 +26,7 @@ export function HeaderNavLinks({
             href={href}
             prefetch={prefetch}
             active={pathname === href}
+            onClick={onNavigate}
             className="w-full justify-start rounded-2xl px-md"
           >
             <Icon />

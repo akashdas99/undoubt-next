@@ -2,6 +2,7 @@
 import { Button } from "@workspace/ui/components/button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogTitle,
   DialogTrigger,
@@ -61,12 +62,10 @@ export default function SearchModal() {
           Ctrl K
         </kbd>
       </DialogTrigger>
-      <DialogContent
-        className="w-10/12 sm:max-w-dialog"
-        showCloseButton={false}
-      >
+      <DialogContent className="w-10/12 sm:max-w-dialog">
         <DialogTitle>Search</DialogTitle>
         <QuestionSearch onClick={() => handleOpenChange(false)} />
+        <DialogClose render={<Button variant="outline">Cancel</Button>} />
       </DialogContent>
     </Dialog>
   );

@@ -33,6 +33,7 @@ export async function ProfileDropdown({ user }: { user?: ProfileUser | null }) {
           <Button
             variant="ghost"
             size={"icon"}
+            aria-label="Open account menu"
             data-slot="dropdown-menu-trigger"
             className="rounded-full p-0 text-foreground transition-shadow hover:bg-white hover:text-foreground hover:ring-2 hover:ring-foreground/25 aria-expanded:bg-white data-popup-open:ring-2 data-popup-open:ring-foreground/40 dark:hover:bg-muted dark:aria-expanded:bg-muted"
           >

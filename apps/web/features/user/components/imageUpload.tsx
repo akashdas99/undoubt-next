@@ -5,8 +5,10 @@ import { useMutation } from "@tanstack/react-query";
 import { upload } from "@vercel/blob/client";
 import { Loader2, Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useRef } from "react";
 
 export default function AvatarUploadPage() {
+  const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const invalidateProfile = useInvalidateProfile();
 
@@ -29,9 +31,11 @@ export default function AvatarUploadPage() {
   };
   return (
     <>
-      <label
-        role="button"
-        htmlFor="uploadfile"
+      <button
+        type="button"
+        aria-label="Change profile picture"
+        disabled={isPending}
+        onClick={() => inputRef.current?.click()}
         className="absolute right-0 bottom-0 rounded-full bg-primary p-xxs"
       >
         {isPending ? (
@@ -39,9 +43,9 @@ export default function AvatarUploadPage() {
         ) : (
           <Pencil className="size-xs" color="#ffffff" />
         )}
-      </label>
+      </button>
       <input
-        id="uploadfile"
+        ref={inputRef}
         type="file"
         hidden
         disabled={isPending}

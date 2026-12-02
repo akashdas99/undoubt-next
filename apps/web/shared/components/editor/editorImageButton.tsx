@@ -13,6 +13,13 @@ import { ImageIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { Toggle } from "@workspace/ui/components/toggle";
 
+const IMAGE_EXTENSIONS: Record<string, string> = {
+  "image/jpeg": ".jpg",
+  "image/png": ".png",
+  "image/webp": ".webp",
+  "image/gif": ".gif",
+};
+
 async function imageSize(file: File) {
   try {
     const bitmap = await createImageBitmap(file);
@@ -57,9 +64,7 @@ export default function EditorImageButton({
       return;
     }
 
-    const extension = file.name.includes(".")
-      ? file.name.slice(file.name.lastIndexOf("."))
-      : "";
+    const extension = IMAGE_EXTENSIONS[file.type] ?? "";
 
     onErrorAction(null);
     setUploading(true);

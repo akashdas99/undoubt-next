@@ -67,23 +67,6 @@ export default async function Header() {
         </nav>
         <Logo className="justify-self-center" />
         <div className="flex items-center justify-end gap-xs">
-          <Suspense fallback={null}>
-            <ProfileWrapper
-              render={(user) => (
-                <nav
-                  aria-label="Account"
-                  className="hidden items-center gap-xs md:flex"
-                >
-                  <ThemeToggle />
-                  {isEmpty(user) ? (
-                    <GuestAccountLinks />
-                  ) : (
-                    <ProfileDropdown user={user} />
-                  )}
-                </nav>
-              )}
-            />
-          </Suspense>
           <Suspense
             fallback={
               <Button
@@ -97,11 +80,22 @@ export default async function Header() {
               </Button>
             }
           >
-            <MobileNav
-              account={
-                <Suspense fallback={null}>
-                  <ProfileWrapper
-                    render={(user) =>
+            <ProfileWrapper
+              render={(user) => (
+                <>
+                  <nav
+                    aria-label="Account"
+                    className="hidden items-center gap-xs md:flex"
+                  >
+                    <ThemeToggle />
+                    {isEmpty(user) ? (
+                      <GuestAccountLinks />
+                    ) : (
+                      <ProfileDropdown user={user} />
+                    )}
+                  </nav>
+                  <MobileNav
+                    account={
                       isEmpty(user) || user == null ? (
                         <GuestMenuLinks />
                       ) : (
@@ -109,8 +103,8 @@ export default async function Header() {
                       )
                     }
                   />
-                </Suspense>
-              }
+                </>
+              )}
             />
           </Suspense>
         </div>

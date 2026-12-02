@@ -9,7 +9,7 @@ import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
 type FormInputProps<T extends FieldValues> = {
   control: Control<T>;
   name: FieldPath<T>;
-  label?: string;
+  label: string;
   placeholder?: string;
   autoComplete?: string;
   className?: string;
@@ -47,7 +47,7 @@ export function FormInput<T extends FieldValues>({
 type FormPasswordProps<T extends FieldValues> = {
   control: Control<T>;
   name: FieldPath<T>;
-  label?: string;
+  label: string;
   placeholder?: string;
   autoComplete?: string;
   className?: string;
@@ -84,7 +84,7 @@ export function FormPassword<T extends FieldValues>({
               type="button"
               className="absolute top-1/2 right-sm -translate-y-1/2 text-muted-foreground hover:text-foreground"
               onClick={() => setShowPassword(!showPassword)}
-              tabIndex={-1}
+              aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? (
                 <EyeOff className="size-md" />
