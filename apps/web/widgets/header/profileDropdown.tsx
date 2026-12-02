@@ -1,4 +1,3 @@
-import { userTags } from "@/features/user/api/userTags";
 import { isEmpty } from "@/shared/lib/utils";
 import { Button } from "@workspace/ui/components/button";
 import {
@@ -12,16 +11,11 @@ import {
 } from "@workspace/ui/components/dropdown-menu";
 import { UserRoundCog } from "lucide-react";
 import LogoutMenuItem from "@/features/auth/components/logoutMenuItem";
-import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import UserImage from "@/shared/components/userImage";
 import type { ProfileUser } from "@/features/user/types";
 
-export async function ProfileDropdown({ user }: { user?: ProfileUser | null }) {
-  "use cache";
-  cacheTag(userTags.profile());
-  cacheLife("hours");
-
+export function ProfileDropdown({ user }: { user?: ProfileUser | null }) {
   if (isEmpty(user)) {
     return null;
   }
