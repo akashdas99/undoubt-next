@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@workspace/ui/components/button";
+import { DialogClose } from "@workspace/ui/components/dialog";
 import { LogOut, UserRoundCog } from "lucide-react";
 import Link from "next/link";
 import UserImage from "@/shared/components/userImage";
@@ -29,14 +30,18 @@ export function ProfileMenu({ user }: { user: ProfileUser }) {
         <UserRoundCog className="text-primary" />
         Profile Settings
       </Button>
-      <Button
-        variant="ghost"
-        className="w-full justify-start rounded-2xl px-md text-destructive hover:text-destructive"
+      <DialogClose
+        render={
+          <Button
+            variant="ghost"
+            className="w-full justify-start rounded-2xl px-md text-destructive hover:text-destructive"
+          />
+        }
         onClick={logout}
       >
         <LogOut />
         Log out
-      </Button>
+      </DialogClose>
     </div>
   );
 }

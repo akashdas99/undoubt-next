@@ -3,7 +3,6 @@ import {
   httpMethod,
   type ApiRequestInit,
 } from "@/shared/api/request";
-import { privateReq } from "#transport";
 import { questionEndpoints } from "@/features/question/api/endpoints";
 import type {
   PaginatedResponse,
@@ -13,11 +12,13 @@ import type {
 } from "@/features/question/types";
 
 export const fetchQuestionPage = (
-  searchParams: ApiRequestInit["searchParams"]
+  searchParams: ApiRequestInit["searchParams"],
+  cookie?: string
 ) =>
-  privateReq<PaginatedResponse>(questionEndpoints.list, {
+  apiRequest<PaginatedResponse>(questionEndpoints.list, {
     method: httpMethod.get,
     searchParams,
+    cookie,
   });
 
 export const getQuestionSlugs = () =>
@@ -25,9 +26,10 @@ export const getQuestionSlugs = () =>
     method: httpMethod.get,
   });
 
-export const getQuestion = (slug: string) =>
-  privateReq<Question>(questionEndpoints.bySlug(slug), {
+export const getQuestion = (slug: string, cookie?: string) =>
+  apiRequest<Question>(questionEndpoints.bySlug(slug), {
     method: httpMethod.get,
+    cookie,
   });
 
 export const getQuestionContent = (slug: string) =>
@@ -35,9 +37,10 @@ export const getQuestionContent = (slug: string) =>
     method: httpMethod.get,
   });
 
-export const getQuestionStats = (slug: string) =>
-  privateReq<QuestionStats>(questionEndpoints.stats(slug), {
+export const getQuestionStats = (slug: string, cookie?: string) =>
+  apiRequest<QuestionStats>(questionEndpoints.stats(slug), {
     method: httpMethod.get,
+    cookie,
   });
 
 export const createQuestion = (body: unknown) =>

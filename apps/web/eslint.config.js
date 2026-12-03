@@ -23,6 +23,14 @@ const restrictImports = (files, regex, message) => ({
 export default [
   ...nextJsConfig,
   ...pluginQuery.configs["flat/recommended"],
+  {
+    rules: {
+      "@tanstack/query/exhaustive-deps": [
+        "error",
+        { allowlist: { variables: ["cookie"] } },
+      ],
+    },
+  },
   ...features.map((feature) =>
     restrictImports(
       [`features/${feature}/**`],

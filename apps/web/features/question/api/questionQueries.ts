@@ -8,11 +8,11 @@ import {
 import type { AnswersCountData } from "@/shared/types/answersCount";
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 
-export const questionListOptions = () =>
+export const questionListOptions = (cookie?: string) =>
   infiniteQueryOptions({
     queryKey: questionKeys.lists(),
     queryFn: ({ pageParam }) =>
-      fetchQuestionPage({ cursor: pageParam ?? undefined }),
+      fetchQuestionPage({ cursor: pageParam ?? undefined }, cookie),
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
   });
@@ -22,6 +22,13 @@ export const questionDetailOptions = (slug: string) =>
     queryKey: questionKeys.detail(slug),
     queryFn: () => getQuestion(slug).catch(nullOn(httpStatus.notFound)),
     enabled: !!slug,
+  });
+
+export const questionEditOptions = (slug: string) =>
+  queryOptions({
+    queryKey: questionKeys.edit(slug),
+    queryFn: () => getQuestion(slug).catch(nullOn(httpStatus.notFound)),
+    staleTime: 0,
   });
 
 export const questionSearchOptions = (keyword: string) =>
