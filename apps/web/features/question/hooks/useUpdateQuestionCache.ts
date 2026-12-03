@@ -40,9 +40,11 @@ export function useUpdateQuestionCache() {
       }
     );
 
-    queryClient.setQueriesData<Question>({ queryKey: detailsKey }, (old) =>
-      old?.id === questionId ? applyQuestionPatch(old, patch) : old
-    );
+    for (const queryKey of [detailsKey, questionKeys.edits()]) {
+      queryClient.setQueriesData<Question>({ queryKey }, (old) =>
+        old?.id === questionId ? applyQuestionPatch(old, patch) : old
+      );
+    }
   };
 
   const removeQuestion = (questionId: string) => {

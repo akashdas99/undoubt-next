@@ -42,15 +42,17 @@ export default function QuestionForm({
   const shouldResetRef = useRef(false);
   const questionHref = question ? `/question/${question.slug}` : "/";
 
+  const questionValues = question && {
+    id: question.id,
+    title: question.title,
+    description: question.description || "",
+  };
+
   const form = useForm<QuestionType | EditQuestionType>({
     resolver: zodResolver(question ? EditQuestionSchema : QuestionSchema),
-    defaultValues: question
-      ? {
-          id: question.id,
-          title: question.title,
-          description: question.description || "",
-        }
-      : { title: "", description: "" },
+    defaultValues: questionValues ?? { title: "", description: "" },
+    values: questionValues,
+    resetOptions: { keepDirtyValues: true },
   });
   const { isDirty } = form.formState;
 

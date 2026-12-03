@@ -3,12 +3,6 @@
   "version": "0.1.0",
   "type": "module",
   "private": true,
-  "imports": {
-    "#transport": {
-      "react-server": "./shared/api/serverRequest.ts",
-      "default": "./shared/api/browser.ts"
-    }
-  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -50,6 +44,7 @@
     "react-dom": "catalog:",
     "react-hook-form": "catalog:",
     "sanitize-html": "catalog:",
+    "server-only": "catalog:",
     "slugify": "catalog:",
     "tailwind-merge": "catalog:",
     "tailwindcss": "catalog:",

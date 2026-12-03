@@ -1,4 +1,5 @@
 import { getMe } from "@/features/user/api/userApi";
+import { sessionCookie } from "@/shared/api/sessionCookie";
 import type { ReactNode } from "react";
 import UserImage from "@/shared/components/userImage";
 import ImageUpload from "./imageUpload";
@@ -19,7 +20,7 @@ function ProfileRow({
 }
 
 export default async function Profile() {
-  const data = await getMe();
+  const data = await getMe(await sessionCookie());
 
   return (
     <div className="mx-auto my-xl w-full max-w-content px-xl">

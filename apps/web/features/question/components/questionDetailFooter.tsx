@@ -1,4 +1,5 @@
 import { getQuestionStats } from "@/features/question/api/questionApi";
+import { sessionCookie } from "@/shared/api/sessionCookie";
 import { ApiError, httpStatus } from "@/shared/api/request";
 import { CardFooter } from "@workspace/ui/components/card";
 import { Skeleton } from "@workspace/ui/components/skeleton";
@@ -17,7 +18,7 @@ export function QuestionDetailFooterSkeleton() {
 }
 
 export default async function QuestionDetailFooter({ slug }: { slug: string }) {
-  const stats = await getQuestionStats(slug).catch((error: unknown) => {
+  const stats = await getQuestionStats(slug, await sessionCookie()).catch((error: unknown) => {
     if (error instanceof ApiError && error.status === httpStatus.notFound)
       notFound();
     throw error;
