@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   transpilePackages: ["@workspace/ui", "@workspace/validations"],
   cacheComponents: true,
+  partialPrefetching: true,
   images: {
     remotePatterns: [
       {
