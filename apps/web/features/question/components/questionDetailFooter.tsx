@@ -4,7 +4,7 @@ import { ApiError, httpStatus } from "@/shared/api/request";
 import { notFound } from "next/navigation";
 import AnswersCount from "./answersCount";
 import { QuestionCardFooter } from "./questionCardFooter";
-import { QuestionCardFooterSkeleton } from "./questionCardSkeleton";
+import { QuestionCardFooterSkeleton } from "./questionCardFooterSkeleton";
 import HydratedQuestionVote from "./hydratedQuestionVote";
 
 export function QuestionDetailFooterSkeleton() {

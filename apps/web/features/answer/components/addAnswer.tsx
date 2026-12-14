@@ -80,5 +80,5 @@ export default function AddAnswer() {
 }
 
 export const AddAnswerSkeleton = () => {
-  return <Skeleton className="h-3xl w-28 rounded-md" />;
+  return <Skeleton className="h-3xl w-6xl rounded-md" />;
 };

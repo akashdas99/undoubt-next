@@ -10,6 +10,7 @@ import {
   SearchX,
   X,
 } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
@@ -112,11 +113,15 @@ export default function QuestionSearch({ onClick }: { onClick?: () => void }) {
                 key={question.value}
                 value={question.value}
                 onSelect={selectQuestion}
+                disabled={pending}
+                asChild
                 className="group gap-sm rounded-xl px-sm py-sm"
               >
-                <MessageCircleQuestionMark />
-                <span className="truncate">{question.label}</span>
-                <CornerDownLeft className="ml-auto opacity-0 group-data-[selected=true]:opacity-100" />
+                <Link href={`/question/${question.value}`}>
+                  <MessageCircleQuestionMark />
+                  <span className="truncate">{question.label}</span>
+                  <CornerDownLeft className="ml-auto opacity-0 group-data-[selected=true]:opacity-100" />
+                </Link>
               </CommandItem>
             ))}
           </CommandGroup>
@@ -139,6 +144,9 @@ export default function QuestionSearch({ onClick }: { onClick?: () => void }) {
       <button
         type="button"
         onClick={onClick}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.stopPropagation();
+        }}
         aria-label="Close search"
         className="absolute top-0 right-md flex h-14 items-center text-muted-foreground hover:text-foreground"
       >

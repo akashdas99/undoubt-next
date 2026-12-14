@@ -16,6 +16,7 @@ function getFirstImage(html?: string) {
 function HomeQuestionCard({ question }: { question: Question }) {
   const href = `/question/${question.slug}`;
   const thumbnail = getFirstImage(question.description);
+  const excerpt = question.description?.replace(/<[^>]*>/g, "").trim();
 
   return (
     <Card size="sm">
@@ -29,7 +30,7 @@ function HomeQuestionCard({ question }: { question: Question }) {
             >
               {question.title}
             </Link>
-            {question.description && (
+            {excerpt && (
               <Link
                 href={href}
                 className="line-clamp-2 rounded-sm text-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -47,7 +48,7 @@ function HomeQuestionCard({ question }: { question: Question }) {
               src={thumbnail}
               alt=""
               loading="lazy"
-              className="size-18 shrink-0 rounded-xl object-cover"
+              className="size-4xl shrink-0 rounded-xl object-cover"
             />
           )}
         </div>

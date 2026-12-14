@@ -87,10 +87,10 @@ export const AnswerCardSkeleton = () => {
           <Skeleton className="h-sm w-2xl" />
         </div>
       </div>
-      <div className="flex flex-col gap-2">
-        <Skeleton className="h-5 w-full" />
-        <Skeleton className="h-5 w-11/12" />
-        <Skeleton className="h-5 w-3/5" />
+      <div className="flex flex-col gap-xs">
+        <Skeleton className="h-line-body w-full" />
+        <Skeleton className="h-line-body w-11/12" />
+        <Skeleton className="h-line-body w-3/5" />
       </div>
     </div>
   );
