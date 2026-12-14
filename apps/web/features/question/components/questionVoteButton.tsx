@@ -109,8 +109,9 @@ export default function QuestionVoteButton({
   };
 
   return (
-    <div className="flex items-center gap-sm rounded-full border border-border/60 px-sm py-xxs">
+    <div className="flex items-center gap-xxs rounded-full border border-border/60 p-xxs">
       <VoteButton
+        pressed={currentVote === 1}
         icon={
           <ArrowBigUp
             size={18}
@@ -123,6 +124,7 @@ export default function QuestionVoteButton({
         label="Like question"
       />
       <VoteButton
+        pressed={currentVote === -1}
         icon={
           <ArrowBigDown
             size={18}
@@ -143,17 +145,21 @@ function VoteButton({
   count,
   onClick,
   label,
+  pressed,
 }: {
   icon: React.ReactNode;
   count: number;
   onClick: () => void;
   label: string;
+  pressed: boolean;
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className="flex items-center gap-xxs rounded-full text-muted-foreground transition-colors hover:text-foreground"
+      className="flex h-xl min-w-xl cursor-pointer items-center gap-xxs rounded-full px-xs leading-none text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
       aria-label={label}
+      aria-pressed={pressed}
     >
       {icon}
       <span className="font-semibold">{count}</span>

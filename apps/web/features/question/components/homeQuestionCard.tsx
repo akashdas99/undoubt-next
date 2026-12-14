@@ -1,9 +1,7 @@
 "use client";
 
-import { useIsClamped } from "@/features/question/hooks/useIsClamped";
 import { Question } from "@/features/question/types";
 import { Card, CardContent } from "@workspace/ui/components/card";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import TextEditorContent from "@workspace/ui/components/textEditorContent";
@@ -17,47 +15,31 @@ function getFirstImage(html?: string) {
 
 function HomeQuestionCard({ question }: { question: Question }) {
   const href = `/question/${question.slug}`;
-  const { ref: descRef, isClamped } = useIsClamped<HTMLAnchorElement>(true);
   const thumbnail = getFirstImage(question.description);
+  const excerpt = question.description?.replace(/<[^>]*>/g, "").trim();
 
   return (
-    <Card size="sm" className="relative">
+    <Card size="sm">
       <QuestionCardHeader question={question} />
       <CardContent>
         <div className="flex items-start gap-md">
           <div className="min-w-0 flex-1 space-y-xs">
             <Link
               href={href}
-              className="line-clamp-2 text-lg leading-tight font-semibold outline-none"
+              className="line-clamp-2 rounded-sm text-lg leading-tight font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {question.title}
             </Link>
-            {question.description && (
-              <div>
-                <Link
-                  ref={descRef}
-                  href={href}
-                  className="line-clamp-2 block text-sm text-muted-foreground outline-none"
-                >
-                  <TextEditorContent
-                    content={question.description}
-                    className="text-sm leading-5 [&_*]:mt-0 [&_*]:leading-5 [&_a]:pointer-events-none [&_a]:text-inherit [&_a]:no-underline"
-                  />
-                </Link>
-                {isClamped && (
-                  <Link
-                    href={href}
-                    aria-label={`Read full question: ${question.title}`}
-                    className="group/more relative z-10 mt-xxs inline-flex items-center gap-xxs rounded-sm text-xs font-medium text-primary outline-none hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    Read full question
-                    <ArrowRight
-                      size={14}
-                      className="transition-transform group-hover/more:translate-x-xxs"
-                    />
-                  </Link>
-                )}
-              </div>
+            {excerpt && (
+              <Link
+                href={href}
+                className="line-clamp-2 rounded-sm text-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <TextEditorContent
+                  content={question.description}
+                  className="text-sm leading-5 [&_*]:mt-0 [&_*]:leading-5 [&_a]:pointer-events-none [&_a]:text-inherit [&_a]:no-underline [&_img]:hidden"
+                />
+              </Link>
             )}
           </div>
           {thumbnail && (
@@ -66,7 +48,7 @@ function HomeQuestionCard({ question }: { question: Question }) {
               src={thumbnail}
               alt=""
               loading="lazy"
-              className="size-3xl shrink-0 rounded-sm object-cover"
+              className="size-4xl shrink-0 rounded-xl object-cover"
             />
           )}
         </div>

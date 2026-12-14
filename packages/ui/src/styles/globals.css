@@ -25,6 +25,10 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -68,6 +72,13 @@
   --spacing-xl: 1.5rem;
   --spacing-2xl: 2rem;
   --spacing-3xl: 3rem;
+  --spacing-4xl: 4.5rem;
+  --spacing-5xl: 6rem;
+  --spacing-6xl: 7rem;
+  --spacing-line-body: 1.25rem;
+  --spacing-line-title: 1.40625rem;
+  --spacing-bar-lg: 1.125rem;
+  --spacing-bar-sm: 0.875rem;
 
   --text-display: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem);
   --text-display--line-height: 1.2;
@@ -111,14 +122,18 @@
   --card-specular: oklch(1 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0.012 265);
-  --primary: oklch(0.68 0.155 245);
+  --primary: oklch(0.623 0.202 266.6);
   --primary-foreground: oklch(0.98 0.008 265);
   --secondary: oklch(0.97 0.004 265);
   --secondary-foreground: oklch(0.22 0.008 265);
   --muted: oklch(0.87 0.005 260);
   --muted-foreground: oklch(0.55 0.008 265);
-  --accent: oklch(0.89 0.12 155);
-  --accent-foreground: oklch(0.35 0.005 145);
+  --accent: oklch(0.94 0.035 245);
+  --accent-foreground: oklch(0.3 0.06 245);
+  --success: oklch(0.62 0.14 155);
+  --success-foreground: oklch(0.98 0.01 155);
+  --success-soft: oklch(0.95 0.04 155);
+  --success-text: oklch(0.45 0.11 155);
   --destructive: oklch(0.68 0.22 25);
   --destructive-foreground: oklch(0.98 0.008 265);
   --border: oklch(0.92 0.005 265);
@@ -155,14 +170,18 @@
     0 2px 2px oklch(0 0 0 / 0.5), inset 0 4px 2px -3px var(--card-specular);
   --popover: oklch(0.145 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.68 0.155 245);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.623 0.202 266.6);
+  --primary-foreground: oklch(0.98 0.008 265);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
+  --success: oklch(0.68 0.14 155);
+  --success-foreground: oklch(0.18 0.02 155);
+  --success-soft: oklch(0.32 0.05 155);
+  --success-text: oklch(0.85 0.1 155);
   /* Solid destructive surface with light text (was dark bg + bright fg) */
   --destructive: oklch(0.6 0.21 25);
   --destructive-foreground: oklch(0.985 0 0);
@@ -186,6 +205,11 @@
 }
 
 @layer base {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted-foreground) transparent;
+  }
+
   body {
     @apply bg-background font-sans text-base text-foreground antialiased;
   }

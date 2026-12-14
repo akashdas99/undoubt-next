@@ -11,8 +11,8 @@ export function AnswersLabel({ count }: { count: number }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-xs font-semibold",
-        count > 0 ? "text-primary" : "text-muted-foreground"
+        "flex items-center gap-xs font-medium",
+        count > 0 ? "text-foreground" : "text-muted-foreground"
       )}
     >
       <MessageSquare size={16} />

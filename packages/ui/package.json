@@ -12,6 +12,7 @@
     "@base-ui/react": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
+    "cmdk": "catalog:",
     "html-react-parser": "catalog:",
     "lucide-react": "catalog:",
     "next-themes": "catalog:",

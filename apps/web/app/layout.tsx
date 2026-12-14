@@ -1,6 +1,7 @@
 import "@workspace/ui/globals.css";
 import type { Metadata } from "next";
 import { JetBrains_Mono, Montserrat, Righteous } from "next/font/google";
+import { cn } from "@workspace/ui/lib/utils";
 import Providers from "./providers";
 
 export const metadata: Metadata = {
@@ -33,7 +34,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${righteous.variable} ${jetbrainsMono.variable}`}
+      className={cn(
+        montserrat.variable,
+        righteous.variable,
+        jetbrainsMono.variable,
+        "[scrollbar-gutter:stable]"
+      )}
       suppressHydrationWarning
     >
       <body>
