@@ -19,7 +19,7 @@ export function QuestionCardHeader({
   question: QuestionCardHeaderQuestion;
 }) {
   return (
-    <CardHeader>
+    <CardHeader className="justify-between">
       <div className="flex items-center gap-xs">
         <UserImage user={question.author} className="border border-border" />
         <span className="font-sans text-xs font-medium">

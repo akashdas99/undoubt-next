@@ -27,7 +27,7 @@ export default function QuestionCardActions({
   if (!isAuthor) return null;
 
   return (
-    <CardAction className="relative z-10 ml-auto flex self-center">
+    <CardAction className="relative z-10">
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
