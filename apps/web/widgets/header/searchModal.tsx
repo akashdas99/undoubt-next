@@ -2,7 +2,6 @@
 import { Button } from "@workspace/ui/components/button";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogTitle,
   DialogTrigger,
@@ -13,6 +12,11 @@ import QuestionSearch from "@/features/question/components/questionSearch";
 
 export default function SearchModal() {
   const [open, setOpen] = useState(false);
+  const [modKey, setModKey] = useState("Ctrl");
+
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.userAgent)) setModKey("⌘");
+  }, []);
 
   const handleOpenChange = (isOpen: boolean) => {
     setOpen(isOpen);
@@ -59,13 +63,15 @@ export default function SearchModal() {
         <Search />
         Search
         <kbd className="pointer-events-none hidden rounded-sm border border-border bg-background px-xs py-xxs font-sans text-xs text-muted-foreground lg:inline">
-          Ctrl K
+          {modKey} K
         </kbd>
       </DialogTrigger>
-      <DialogContent className="w-10/12 sm:max-w-dialog">
-        <DialogTitle>Search</DialogTitle>
+      <DialogContent
+        showCloseButton={false}
+        className="top-[12vh] w-11/12 translate-y-0 gap-0 overflow-hidden p-0 sm:max-w-xl"
+      >
+        <DialogTitle className="sr-only">Search questions</DialogTitle>
         <QuestionSearch onClick={() => handleOpenChange(false)} />
-        <DialogClose render={<Button variant="outline">Cancel</Button>} />
       </DialogContent>
     </Dialog>
   );

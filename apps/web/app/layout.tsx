@@ -33,7 +33,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${righteous.variable} ${jetbrainsMono.variable}`}
+      className={`${montserrat.variable} ${righteous.variable} ${jetbrainsMono.variable} [scrollbar-gutter:stable]`}
       suppressHydrationWarning
     >
       <body>

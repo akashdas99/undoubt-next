@@ -6,7 +6,7 @@ export default function Loading() {
   return (
     <div className="mx-auto my-xl w-full max-w-content px-xl">
       <div className="flex flex-col gap-md">
-        <QuestionCardSkeleton />
+        <QuestionCardSkeleton detail />
         <AddAnswer />
         <div className="bordered-card p-md">
           <div className="active-neo section-heading mb-xs font-display text-title">

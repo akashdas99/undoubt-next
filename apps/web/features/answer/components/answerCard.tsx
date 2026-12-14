@@ -83,16 +83,15 @@ export const AnswerCardSkeleton = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-xs">
           <Skeleton className="size-2xl rounded-full" />
-          <Skeleton className="h-xl w-3xl" />
-          <div className="flex items-center gap-xxs text-xs opacity-50">
-            <CalendarDays className="w-sm" />
-            <Skeleton className="h-md w-3xl" />
-          </div>
+          <Skeleton className="h-md w-3xl" />
+          <Skeleton className="h-sm w-2xl" />
         </div>
       </div>
-      <Skeleton className="h-xl w-full" />
-      <Skeleton className="h-xl w-full" />
-      <Skeleton className="h-xl w-full" />
+      <div className="flex flex-col gap-2">
+        <Skeleton className="h-5 w-full" />
+        <Skeleton className="h-5 w-11/12" />
+        <Skeleton className="h-5 w-3/5" />
+      </div>
     </div>
   );
 };

@@ -56,7 +56,7 @@ export default function Page({
   return (
     <div className="mx-auto my-xl w-full max-w-content px-xl">
       <div className="flex flex-col gap-md">
-        <Suspense fallback={<QuestionCardSkeleton />}>
+        <Suspense fallback={<QuestionCardSkeleton detail />}>
           <QuestionSection params={params} />
         </Suspense>
         <QuestionDeleteModal redirectOnDelete />

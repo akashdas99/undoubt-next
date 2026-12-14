@@ -53,6 +53,7 @@ catalog:
   bcryptjs: ^3.0.3
   class-variance-authority: ^0.7.1
   clsx: ^2.1.1
+  cmdk: ^1.1.1
   dayjs: ^1.11.19
   dotenv: ^17.2.3
   drizzle-kit: 1.0.0-rc.5

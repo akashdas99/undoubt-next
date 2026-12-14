@@ -4,7 +4,7 @@ import {
   toDateTimeAttribute,
 } from "@/shared/lib/date";
 import { Question } from "@/features/question/types";
-import { CardHeader, CardTitle } from "@workspace/ui/components/card";
+import { CardHeader } from "@workspace/ui/components/card";
 import UserImage from "@/shared/components/userImage";
 import QuestionCardActions from "./questionCardActions";
 
@@ -20,8 +20,8 @@ export function QuestionCardHeader({
 }) {
   return (
     <CardHeader>
-      <CardTitle className="flex items-center gap-xs">
-        <UserImage user={question.author} className="w-2xl" />
+      <div className="flex items-center gap-xs">
+        <UserImage user={question.author} className="border border-border" />
         <span className="font-sans text-xs font-medium">
           {question.author?.name}
         </span>
@@ -34,7 +34,7 @@ export function QuestionCardHeader({
         >
           {formatCreatedAt(question.createdAt)}
         </time>
-      </CardTitle>
+      </div>
       <QuestionCardActions question={question} />
     </CardHeader>
   );

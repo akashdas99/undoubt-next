@@ -34,7 +34,7 @@ export default function QuestionShareButton({
       type="button"
       onClick={onShare}
       aria-label={copied ? "Link copied" : `Share question: ${title}`}
-      className="relative z-10 flex items-center gap-xxs font-semibold text-muted-foreground transition-colors hover:text-foreground"
+      className="relative z-10 flex cursor-pointer items-center gap-xxs font-medium text-muted-foreground transition-colors hover:text-foreground"
     >
       {copied ? <Check size={16} /> : <Share2 size={16} />}
       <span>{copied ? "Copied" : "Share"}</span>
