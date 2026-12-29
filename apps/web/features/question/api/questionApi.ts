@@ -1,3 +1,4 @@
+import { type VoteType } from "@/features/question/types";
 import {
   apiRequest,
   httpMethod,
@@ -55,11 +56,10 @@ export const updateQuestionById = (id: string, body: unknown) =>
 export const deleteQuestion = (id: string) =>
   apiRequest(questionEndpoints.delete(id), { method: httpMethod.delete });
 
-export const voteQuestion = (
-  id: string,
-  voteType: "like" | "dislike" | "remove"
-) =>
-  apiRequest(questionEndpoints.vote(id), {
-    method: httpMethod.post,
-    body: { voteType },
-  });
+export const voteQuestion = (id: string, vote: VoteType | null) =>
+  vote === null
+    ? apiRequest(questionEndpoints.vote(id), { method: httpMethod.delete })
+    : apiRequest(questionEndpoints.vote(id), {
+        method: httpMethod.put,
+        body: { vote },
+      });

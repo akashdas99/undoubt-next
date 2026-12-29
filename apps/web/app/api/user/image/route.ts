@@ -3,7 +3,7 @@ import {
   AVATAR_UPLOAD_WINDOW_MS,
 } from "@/shared/config/constants";
 import { httpStatus } from "@/shared/api/request";
-import { getUser, updateProfilePicture } from "@/features/user/api/userApi";
+import { updateProfilePicture } from "@/features/user/api/userApi";
 import { getSession } from "@/features/auth/api/session";
 import { copy } from "@vercel/blob";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
@@ -49,7 +49,6 @@ export async function POST(request: Request): Promise<NextResponse> {
         const fail = () => {
           throw new Error("Could not save profile picture");
         };
-        await getUser(userId).catch(fail);
 
         const userPathName =
           "user/" + userId + "/" + uuidv4() + path.extname(blob?.pathname);

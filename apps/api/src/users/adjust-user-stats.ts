@@ -1,7 +1,5 @@
-import { userStats, type Database } from '@workspace/db';
+import { userStats, type Tx } from '@workspace/db';
 import { eq, sql } from 'drizzle-orm';
-
-type UserStatsTx = Parameters<Parameters<Database['transaction']>[0]>[0];
 
 type UserStatsDelta = {
   userId: string;
@@ -10,7 +8,7 @@ type UserStatsDelta = {
 };
 
 export async function adjustUserStats(
-  tx: UserStatsTx,
+  tx: Tx,
   deltas: UserStatsDelta[],
 ): Promise<void> {
   const merged = new Map<

@@ -32,12 +32,16 @@ export class UsersService {
     return me;
   }
 
-  // Public: safe to expose on /users/:id
-  async byId(userId: string) {
+  async byUserName(userName: string) {
     const [user] = await this.db
-      .select(publicUser)
+      .select({
+        ...publicUser,
+        questionCount: sql<number>`coalesce(${userStats.questionCount}, 0)`,
+        answerCount: sql<number>`coalesce(${userStats.answerCount}, 0)`,
+      })
       .from(users)
-      .where(eq(users.id, userId))
+      .leftJoin(userStats, eq(userStats.userId, users.id))
+      .where(eq(users.userName, userName))
       .limit(1);
 
     if (!user) throw new NotFoundException('User not found');

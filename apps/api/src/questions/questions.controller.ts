@@ -8,6 +8,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  Put,
   Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
@@ -37,12 +38,7 @@ export class QuestionsController {
     @OptionalUser() user: RequestUser | undefined,
     @Query() query: ListQuestionsQueryDto,
   ) {
-    return this.questions.list(
-      query.keyword,
-      query.limit,
-      query.cursor,
-      user?.id ?? null,
-    );
+    return this.questions.list(query, user?.id ?? null);
   }
 
   @Get('slugs')
@@ -79,15 +75,23 @@ export class QuestionsController {
     return this.questions.remove(user, { id });
   }
 
-  @Post(':id/vote')
-  @HttpCode(204)
-  @ApiOperation({ summary: 'Vote on a question' })
+  @Put(':id/vote')
+  @ApiOperation({ summary: 'Set or switch the caller vote on a question' })
   vote(
     @CurrentUser() user: RequestUser,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() body: VoteBodyDto,
   ) {
-    return this.questions.vote(user, id, body.voteType);
+    return this.questions.vote(user, id, body.vote);
+  }
+
+  @Delete(':id/vote')
+  @ApiOperation({ summary: 'Remove the caller vote on a question' })
+  removeVote(
+    @CurrentUser() user: RequestUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.questions.removeVote(user, id);
   }
 
   @Get(':slug/content')

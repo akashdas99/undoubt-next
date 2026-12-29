@@ -5,9 +5,6 @@ import type { Contributor, ProfileUser } from "@/features/user/types";
 export const getMe = (cookie?: string) =>
   apiRequest<ProfileUser>(userEndpoints.me, { method: httpMethod.get, cookie });
 
-export const getUser = (id: string) =>
-  apiRequest(userEndpoints.byId(id), { method: httpMethod.get });
-
 export const getTopContributors = () =>
   apiRequest<Contributor[]>(userEndpoints.top, { method: httpMethod.get });
 

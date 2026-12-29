@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import sanitizeHtml from 'sanitize-html';
 
 const EDITOR_IMAGE_MIN_PX = 48;
@@ -64,4 +65,10 @@ export function sanitizeRichText(html: string) {
     exclusiveFilter: (frame) =>
       frame.tag === 'img' && !isAllowedImageSrc(frame.attribs.src),
   });
+}
+
+export function sanitizeNonEmpty(html: string, label: string) {
+  const clean = sanitizeRichText(html);
+  if (!clean.trim()) throw new BadRequestException(`${label} cannot be empty`);
+  return clean;
 }

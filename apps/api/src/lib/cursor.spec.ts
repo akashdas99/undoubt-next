@@ -2,80 +2,134 @@ import { BadRequestException } from '@nestjs/common';
 import { questions } from '@workspace/db';
 import { PgDialect } from 'drizzle-orm/pg-core';
 import {
-  beforeCursor,
+  afterCursor,
   decodeCursor,
   encodeCursor,
-  selectCursorTimestamp,
+  paginate,
+  selectSortValues,
+  type SortKey,
 } from './cursor.js';
 
-const updatedAt = '2024-01-15 12:34:56.123456';
+const timestamp = '2024-01-15 12:34:56.123456';
 const id = '11111111-1111-4111-8111-111111111111';
+const newest: SortKey = {
+  column: questions.createdAt,
+  type: 'timestamp',
+  direction: 'desc',
+};
 
-function cursorFor(value: { updatedAt: string; id: string }) {
+function cursorFor(value: unknown) {
   return Buffer.from(JSON.stringify(value)).toString('base64url');
 }
 
 describe('decodeCursor', () => {
-  it('keeps the exact timestamp string', () => {
-    expect(decodeCursor(encodeCursor({ updatedAt, id }))).toEqual({
-      updatedAt,
-      id,
-    });
+  it('round-trips the sort name and exact values', () => {
+    const cursor = { sort: 'newest', value: timestamp, id };
+    expect(decodeCursor(encodeCursor(cursor), 'newest', 'timestamp')).toEqual(
+      cursor,
+    );
+  });
+
+  it('rejects a cursor issued for a different sort', () => {
+    const raw = encodeCursor({ sort: 'oldest', value: timestamp, id });
+    expect(() => decodeCursor(raw, 'newest', 'timestamp')).toThrow(
+      BadRequestException,
+    );
   });
 
   it('rejects an id that is not a uuid', () => {
     expect(() =>
-      decodeCursor(cursorFor({ updatedAt, id: 'not-a-uuid' })),
+      decodeCursor(
+        cursorFor({ sort: 'newest', value: timestamp, id: 'not-a-uuid' }),
+        'newest',
+        'timestamp',
+      ),
     ).toThrow(BadRequestException);
   });
 
   it('rejects a timestamp that passed through toISOString', () => {
     expect(() =>
-      decodeCursor(cursorFor({ updatedAt: '2024-01-15T12:34:56.123Z', id })),
+      decodeCursor(
+        cursorFor({ sort: 'newest', value: '2024-01-15T12:34:56.123Z', id }),
+        'newest',
+        'timestamp',
+      ),
     ).toThrow(BadRequestException);
   });
 
   it('rejects an impossible calendar day', () => {
     expect(() =>
-      decodeCursor(cursorFor({ updatedAt: '2024-02-31 00:00:00.000000', id })),
+      decodeCursor(
+        cursorFor({ sort: 'newest', value: '2024-02-31 00:00:00.000000', id }),
+        'newest',
+        'timestamp',
+      ),
     ).toThrow(BadRequestException);
   });
 
-  it('rejects year 0000', () => {
+  it('rejects an integer value outside the int4 range', () => {
     expect(() =>
-      decodeCursor(cursorFor({ updatedAt: '0000-01-01 00:00:00.000000', id })),
+      decodeCursor(
+        cursorFor({ sort: 'mostLiked', value: '99999999999', id }),
+        'mostLiked',
+        'integer',
+      ),
     ).toThrow(BadRequestException);
   });
 
-  it('accepts year 0001', () => {
-    const yearOne = '0001-01-01 00:00:00.000000';
-    expect(decodeCursor(cursorFor({ updatedAt: yearOne, id }))).toEqual({
-      updatedAt: yearOne,
-      id,
-    });
+  it('rejects a cursor missing its id', () => {
+    expect(() =>
+      decodeCursor(
+        cursorFor({ sort: 'newest', value: timestamp }),
+        'newest',
+        'timestamp',
+      ),
+    ).toThrow(BadRequestException);
   });
 });
 
-describe('selectCursorTimestamp', () => {
-  it('reads the timestamp as microsecond text', () => {
+describe('selectSortValues', () => {
+  it('reads timestamps as microsecond text', () => {
     const query = new PgDialect().sqlToQuery(
-      selectCursorTimestamp(questions.updatedAt),
+      selectSortValues(newest, questions.id),
     );
 
     expect(query.sql).toContain(
-      'to_char("questions"."updated_at", \'YYYY-MM-DD HH24:MI:SS.US\')',
+      'to_char("questions"."created_at", \'YYYY-MM-DD HH24:MI:SS.US\')',
     );
   });
 });
 
-describe('beforeCursor', () => {
-  it('compares the exact timestamp text and keeps the id tie-breaker', () => {
+describe('afterCursor', () => {
+  it('compares (key, id) as a row against the cursor', () => {
     const query = new PgDialect().sqlToQuery(
-      beforeCursor(questions.updatedAt, questions.id, { updatedAt, id }),
+      afterCursor(newest, questions.id, { sort: 'newest', value: timestamp, id }),
     );
 
-    expect(query.sql).toContain('::timestamp');
-    expect(query.sql).toContain('<');
-    expect(query.params).toEqual([updatedAt, updatedAt, id]);
+    expect(query.sql).toBe(
+      '("questions"."created_at", "questions"."id") < ($1::timestamp, $2::uuid)',
+    );
+    expect(query.params).toEqual([timestamp, id]);
+  });
+});
+
+describe('paginate', () => {
+  const row = (n: number) => ({
+    n,
+    cursorValues: JSON.stringify([`${n}`, id]),
+  });
+
+  it('returns no cursor when rows fit in the page', () => {
+    const result = paginate([row(1), row(2)], 2, 'newest');
+    expect(result.data).toEqual([{ n: 1 }, { n: 2 }]);
+    expect(result.pagination.nextCursor).toBeNull();
+  });
+
+  it('trims the extra row and encodes a cursor from the last kept row', () => {
+    const result = paginate([row(1), row(2), row(3)], 2, 'newest');
+    expect(result.data).toEqual([{ n: 1 }, { n: 2 }]);
+    expect(result.pagination.nextCursor).toBe(
+      encodeCursor({ sort: 'newest', value: '2', id }),
+    );
   });
 });

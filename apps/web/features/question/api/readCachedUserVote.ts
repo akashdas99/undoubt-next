@@ -2,6 +2,7 @@ import { questionKeys } from "@/shared/cache/questionKeys";
 import {
   type PaginatedResponse,
   type Question,
+  type VoteType,
 } from "@/features/question/types";
 import { type InfiniteData, type QueryClient } from "@tanstack/react-query";
 
@@ -11,7 +12,7 @@ export function readCachedUserVote(
   queryClient: QueryClient,
   questionId: string,
   slug?: string
-): number | null | undefined {
+): VoteType | null | undefined {
   if (slug) {
     const detail = queryClient.getQueryData<Question>(
       questionKeys.detail(slug)
