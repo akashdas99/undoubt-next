@@ -1,21 +1,13 @@
 import { z } from "zod";
 
-// Collide with static routes under /users/
-const RESERVED_USERNAMES = ["me", "top"];
-
 //Register Schema
 export const RegisterSchema = z.object({
   name: z.string().min(2, {
     message: "Name must be at least 2 characters.",
   }),
-  userName: z
-    .string()
-    .min(2, {
-      message: "Username must be at least 2 characters.",
-    })
-    .refine((value) => !RESERVED_USERNAMES.includes(value.toLowerCase()), {
-      message: "This username is not available.",
-    }),
+  userName: z.string().min(2, {
+    message: "Username must be at least 2 characters.",
+  }),
   email: z.string().email({
     message: "Invalid email address.",
   }),

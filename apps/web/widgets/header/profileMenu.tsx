@@ -5,6 +5,7 @@ import { DialogClose } from "@workspace/ui/components/dialog";
 import { LogOut, UserRoundCog } from "lucide-react";
 import Link from "next/link";
 import UserImage from "@/shared/components/userImage";
+import { profilePath } from "@/features/user/lib/profilePath";
 import type { ProfileUser } from "@/features/user/types";
 import { useLogout } from "@/features/auth/hooks/useLogout";
 
@@ -24,7 +25,7 @@ export function ProfileMenu({ user }: { user: ProfileUser }) {
       <Button
         variant="ghost"
         nativeButton={false}
-        render={<Link href="/profile" />}
+        render={<Link href={profilePath(user.userName)} />}
         className="w-full justify-start rounded-2xl px-md"
       >
         <UserRoundCog className="text-primary" />

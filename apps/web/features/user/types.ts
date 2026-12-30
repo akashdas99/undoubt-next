@@ -1,14 +1,4 @@
-export type ProfileUser = {
-  id: string;
-  name: string;
-  userName: string;
-  email: string;
-  createdAt: string | Date;
-  updatedAt: string | Date;
-  profilePicture: string | null;
-};
-
-export type Contributor = {
+export type PublicUser = {
   id: string;
   name: string;
   userName: string;
@@ -16,4 +6,10 @@ export type Contributor = {
   createdAt: string | Date;
   questionCount: number;
   answerCount: number;
+  // Only sent to the profile owner
+  email?: string;
 };
+
+export type ProfileUser = PublicUser & { email: string };
+
+export type Contributor = PublicUser;

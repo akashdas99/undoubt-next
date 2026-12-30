@@ -6,7 +6,6 @@ import {
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { userStats, users, type Database } from '@workspace/db';
 import { desc, eq, sql } from 'drizzle-orm';
-import type { RequestUser } from '../common/session/user.js';
 
 const publicUser = {
   id: users.id,
@@ -20,22 +19,11 @@ const publicUser = {
 export class UsersService {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
-  // Private: only for the logged-in user's own account
-  async profile(user: RequestUser) {
-    const [me] = await this.db
-      .select({ ...publicUser, email: users.email, updatedAt: users.updatedAt })
-      .from(users)
-      .where(eq(users.id, user.id))
-      .limit(1);
-
-    if (!me) throw new NotFoundException('User not found');
-    return me;
-  }
-
-  async byUserName(userName: string) {
-    const [user] = await this.db
+  async byUserName(userName: string, viewerId: string | null) {
+    const [row] = await this.db
       .select({
         ...publicUser,
+        email: users.email,
         questionCount: sql<number>`coalesce(${userStats.questionCount}, 0)`,
         answerCount: sql<number>`coalesce(${userStats.answerCount}, 0)`,
       })
@@ -44,8 +32,9 @@ export class UsersService {
       .where(eq(users.userName, userName))
       .limit(1);
 
-    if (!user) throw new NotFoundException('User not found');
-    return user;
+    if (!row) throw new NotFoundException('User not found');
+    const { email, ...user } = row;
+    return user.id === viewerId ? { ...user, email } : user;
   }
 
   async setProfilePicture(userId: string, pathname: string) {

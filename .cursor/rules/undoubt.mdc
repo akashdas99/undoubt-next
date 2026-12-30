@@ -54,4 +54,4 @@ Next docs: `apps/web/node_modules/next/dist/docs/`. Read and Glob cannot open `n
 - Shared UI: `@workspace/ui/components/*` (button, card, combobox, confirmationModal, dialog, dropdown-menu, field, input, input-group, label, pageLoader, separator, skeleton, textarea, toggle).
 - Dates: `lib/date.ts`.
 
-Routes: `(main)` `/`, `/about`, `/profile`, `/question`, `/question/[slug]`, `/question/[slug]/edit` (author check). Add and edit share `questionForm.tsx`. `(auth)` `/login`, `/register`, `/forgot-password`, `/reset-password`.
+Routes: `(main)` `/`, `/about`, `/@userName` (public profile, rewritten to `/user/[userName]`), `/question`, `/question/[slug]`, `/question/[slug]/edit` (author check). Add and edit share `questionForm.tsx`. `(auth)` `/login`, `/register`, `/forgot-password`, `/reset-password`.

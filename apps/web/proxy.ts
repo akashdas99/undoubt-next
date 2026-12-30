@@ -6,11 +6,7 @@ import {
   PROXY_SECRET_HEADER,
 } from "@workspace/constants";
 
-const PROTECTED_ROUTES = [
-  /^\/question$/,
-  /^\/profile$/,
-  /^\/question\/[^/]+\/edit$/,
-];
+const PROTECTED_ROUTES = [/^\/question$/, /^\/question\/[^/]+\/edit$/];
 
 export async function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
