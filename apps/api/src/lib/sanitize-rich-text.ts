@@ -67,8 +67,16 @@ export function sanitizeRichText(html: string) {
   });
 }
 
+function hasContent(clean: string) {
+  // Decodes entities and drops every tag except images
+  const content = sanitizeHtml(clean, { allowedTags: ['img'] });
+  // trim() keeps zero-width characters such as &#8203;
+  return /[^\s\p{Default_Ignorable_Code_Point}]/u.test(content);
+}
+
 export function sanitizeNonEmpty(html: string, label: string) {
   const clean = sanitizeRichText(html);
-  if (!clean.trim()) throw new BadRequestException(`${label} cannot be empty`);
+  if (!hasContent(clean))
+    throw new BadRequestException(`${label} cannot be empty`);
   return clean;
 }

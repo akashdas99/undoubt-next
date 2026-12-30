@@ -405,7 +405,7 @@ export class QuestionsService {
     questionId: string,
     categoryIds: string[],
   ) {
-    const ids = [...new Set(categoryIds)];
+    const ids = [...new Set(categoryIds.map((id) => id.toLowerCase()))];
 
     await tx
       .delete(questionCategories)
