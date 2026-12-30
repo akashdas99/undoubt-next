@@ -61,7 +61,7 @@
 - **Next.js API Routes** — for server-side logic
 - **Next.js Middleware** — for route protection
 - **Drizzle ORM** — Type-safe PostgreSQL ORM
-- **PostgreSQL** (Neon) — Relational database
+- **PostgreSQL 18** — Relational database (UUIDv7 primary keys via built-in `uuidv7()`)
 - **jose** — JWT-based authentication
 - **bcryptjs** — password hashing
 - **Zod** — Schema validation
@@ -158,7 +158,7 @@ undoubt-next/
 ### Prerequisites
 
 - Node.js 18+ and npm/yarn/pnpm
-- PostgreSQL database (or Neon account)
+- PostgreSQL 18+ (required for `uuidv7()`)
 - Vercel Blob Storage account (for image uploads)
 
 ### Installation

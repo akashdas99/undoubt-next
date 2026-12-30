@@ -1,8 +1,14 @@
-export type { Database } from "./database.js";
+export type { Database, Tx } from "./database.js";
 export { schema } from "./database.js";
 export * from "./schema/answers.js";
+export * from "./schema/answerComments.js";
+export * from "./schema/answerStats.js";
+export * from "./schema/answerVotes.js";
+export * from "./schema/categories.js";
+export * from "./schema/questionCategories.js";
 export * from "./schema/questionStats.js";
 export * from "./schema/questionVotes.js";
 export * from "./schema/userStats.js";
 export * from "./schema/questions.js";
 export * from "./schema/users.js";
+export * from "./schema/voteType.js";

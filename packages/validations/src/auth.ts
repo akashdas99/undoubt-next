@@ -5,9 +5,15 @@ export const RegisterSchema = z.object({
   name: z.string().min(2, {
     message: "Name must be at least 2 characters.",
   }),
-  userName: z.string().min(2, {
-    message: "Username must be at least 2 characters.",
-  }),
+  userName: z
+    .string()
+    .min(2, {
+      message: "Username must be at least 2 characters.",
+    })
+    .regex(/^[a-z0-9_-]+$/, {
+      message:
+        "Username can only contain lowercase letters, numbers, underscores and dashes.",
+    }),
   email: z.string().email({
     message: "Invalid email address.",
   }),

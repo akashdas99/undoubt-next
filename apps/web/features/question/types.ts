@@ -1,3 +1,5 @@
+export type VoteType = "like" | "dislike";
+
 export type Question = {
   id: string;
   title: string;
@@ -12,7 +14,7 @@ export type Question = {
   slug: string;
   likes: number;
   dislikes: number;
-  userVote: number | null;
+  userVote: VoteType | null;
 };
 
 export type QuestionContent = Pick<

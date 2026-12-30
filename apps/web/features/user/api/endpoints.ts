@@ -1,6 +1,6 @@
 export const userEndpoints = {
-  me: "/users/me",
-  byId: (id: string) => `/users/${id}`,
-  top: "/users/top",
+  session: "/auth/session",
+  top: "/contributors",
+  byUserName: (userName: string) => `/users/${encodeURIComponent(userName)}`,
   profilePicture: (id: string) => `/users/${id}/profile-picture`,
 } as const;

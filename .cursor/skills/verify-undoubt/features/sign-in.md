@@ -12,7 +12,7 @@ Sign in lets a visitor enter an email and password, or continue as the guest acc
 
 - Choose `Login` in the header when signed out.
 - Open `http://127.0.0.1:3000/login`.
-- Choose `Ask` or open `/profile` while signed out. Both send the visitor to `/login`.
+- Choose `Ask` while signed out. It sends the visitor to `/login`.
 
 ## Driving it with the Cursor browser
 
@@ -30,5 +30,5 @@ Preconditions:
 ## Gotchas
 
 - Guest sign-in writes a session cookie in this browser and uses the shared user row. Do not register a new account.
-- `/question` and `/profile` are the only routes the proxy sends to login. A question page is public.
+- `/question` and `/question/[slug]/edit` are the only routes the proxy sends to login. Question and profile pages are public.
 - Wrong-password proof is the error on the login page, not a home feed.

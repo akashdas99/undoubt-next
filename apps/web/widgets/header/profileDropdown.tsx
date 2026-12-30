@@ -1,4 +1,3 @@
-import { isEmpty } from "@/shared/lib/utils";
 import { Button } from "@workspace/ui/components/button";
 import {
   DropdownMenu,
@@ -13,10 +12,11 @@ import { UserRoundCog } from "lucide-react";
 import LogoutMenuItem from "@/features/auth/components/logoutMenuItem";
 import Link from "next/link";
 import UserImage from "@/shared/components/userImage";
+import { profilePath } from "@/features/user/lib/profilePath";
 import type { ProfileUser } from "@/features/user/types";
 
 export function ProfileDropdown({ user }: { user?: ProfileUser | null }) {
-  if (isEmpty(user)) {
+  if (!user) {
     return null;
   }
 
@@ -57,7 +57,7 @@ export function ProfileDropdown({ user }: { user?: ProfileUser | null }) {
           </DropdownMenuLabel>
           <DropdownMenuItem
             nativeButton={false}
-            render={<Link href={"/profile"} />}
+            render={<Link href={profilePath(user.userName)} />}
             className="mx-xxs my-xxs rounded-2xl"
           >
             <UserRoundCog className="text-primary" />
