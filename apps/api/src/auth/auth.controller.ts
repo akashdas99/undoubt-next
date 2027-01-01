@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  ForbiddenException,
   Get,
   HttpCode,
   Post,
@@ -84,6 +85,24 @@ export class AuthController {
     @Res({ passthrough: true }) reply: FastifyReply,
   ) {
     const tokens = await this.auth.login(body);
+    setAuthCookies(reply, tokens, this.authCookieOptions());
+  }
+
+  @Post('guest')
+  @HttpCode(204)
+  @Throttle({
+    default: { limit: LOGIN_THROTTLE_LIMIT, ttl: THROTTLE_WINDOW_MS },
+  })
+  @ApiOperation({ summary: 'Log in as the shared guest account' })
+  async guest(
+    @Req() request: FastifyRequest,
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ) {
+    const webOrigin = this.config.getOrThrow<string>('WEB_ORIGIN');
+    if (request.headers.origin !== webOrigin) {
+      throw new ForbiddenException();
+    }
+    const tokens = await this.auth.loginAsGuest();
     setAuthCookies(reply, tokens, this.authCookieOptions());
   }
 

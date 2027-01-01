@@ -47,3 +47,6 @@ next-env.d.ts
 
 # agentic harness artifacts
 .harness/
+
+# agent checkpoints
+.claude/runs/

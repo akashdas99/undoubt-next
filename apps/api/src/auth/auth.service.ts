@@ -19,6 +19,7 @@ import {
 } from '../common/db-error.js';
 import { EmailService } from '../email/email/email.service.js';
 import {
+  GUEST_USER,
   INVALID_CREDENTIALS_MESSAGE,
   REGISTER_DUPLICATE_MESSAGE,
   REGISTER_UNIQUE_COLUMNS,
@@ -52,6 +53,17 @@ export class AuthService {
   ) {}
 
   async register(validatedUser: RegisterDto): Promise<AccessToken> {
+    // Reserved even before the guest row exists, so a first guest login cannot be pre-empted.
+    if (validatedUser.email.toLowerCase() === GUEST_USER.email) {
+      throw duplicateFieldConflict('email', REGISTER_DUPLICATE_MESSAGE.email);
+    }
+    if (validatedUser.userName === GUEST_USER.userName) {
+      throw duplicateFieldConflict(
+        'userName',
+        REGISTER_DUPLICATE_MESSAGE.userName,
+      );
+    }
+
     const [conflict] = await this.db
       .select({ email: users.email, userName: users.userName })
       .from(users)
@@ -149,7 +161,57 @@ export class AuthService {
     });
   }
 
+  async loginAsGuest(): Promise<AccessToken> {
+    const existing = await this.findGuest();
+    if (existing) {
+      return this.tokens.issueAccessToken(existing);
+    }
+
+    const hashedPassword = await bcryptjs.hash(nanoid(32), BCRYPT_COST);
+
+    const created = await this.db.transaction(async (tx) => {
+      const [row] = await tx
+        .insert(users)
+        .values({
+          name: GUEST_USER.name,
+          userName: GUEST_USER.userName,
+          email: GUEST_USER.email,
+          password: hashedPassword,
+        })
+        .onConflictDoNothing({ target: users.email })
+        .returning({ id: users.id, userName: users.userName });
+
+      if (row) {
+        await tx.insert(userStats).values({ userId: row.id });
+      }
+
+      return row;
+    });
+
+    // A concurrent first login created the guest between the SELECT and the INSERT.
+    const guest = created ?? (await this.findGuest());
+    if (!guest) {
+      throw new Error('Guest user missing after insert');
+    }
+
+    return this.tokens.issueAccessToken(guest);
+  }
+
+  private async findGuest() {
+    const [guest] = await this.db
+      .select({ id: users.id, userName: users.userName })
+      .from(users)
+      .where(eq(users.email, GUEST_USER.email))
+      .limit(1);
+
+    return guest;
+  }
+
   async forgotPassword(body: ForgotPasswordDto): Promise<void> {
+    if (body.email.toLowerCase() === GUEST_USER.email) {
+      return;
+    }
+
     const [user] = await this.db
       .select({ id: users.id, email: users.email })
       .from(users)
@@ -184,13 +246,14 @@ export class AuthService {
     const [user] = await this.db
       .select({
         id: users.id,
+        email: users.email,
         resetTokenExpiry: users.resetTokenExpiry,
       })
       .from(users)
       .where(eq(users.resetToken, tokenHash))
       .limit(1);
 
-    if (!user) {
+    if (!user || user.email.toLowerCase() === GUEST_USER.email) {
       throw new BadRequestException({
         errors: { token: { message: 'Invalid or expired reset token' } },
       });

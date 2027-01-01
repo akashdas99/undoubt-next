@@ -26,6 +26,7 @@ export default function LoginForm() {
     control,
     handleSubmit,
     setError,
+    clearErrors,
     formState: { errors },
   } = useForm<LoginType>({
     resolver: zodResolver(LoginSchema),
@@ -35,27 +36,28 @@ export default function LoginForm() {
     },
   });
 
-  const { mutate, isPending, variables } = useMutation({
+  const onSuccess = () => {
+    resetViewerQueries();
+    router.replace("/");
+    router.refresh();
+    invalidateProfile();
+  };
+
+  const onError = (error: unknown) => setFormErrors(error, setError);
+
+  const login = useMutation({
     mutationFn: (values: LoginType) => authApi.login(values),
-    onSuccess: () => {
-      resetViewerQueries();
-      router.replace("/");
-      router.refresh();
-      invalidateProfile();
-    },
-    onError: (error) => setFormErrors(error, setError),
+    onSuccess,
+    onError,
   });
 
-  const isGuest = variables?.email === process.env.NEXT_PUBLIC_GUEST_EMAIL;
+  const guestLogin = useMutation({
+    mutationFn: () => authApi.loginAsGuest(),
+    onSuccess,
+    onError,
+  });
 
-  const onGuestLogin = () => {
-    const email = process.env.NEXT_PUBLIC_GUEST_EMAIL;
-    const password = process.env.NEXT_PUBLIC_GUEST_PASSWORD;
-    if (!email || !password) {
-      return;
-    }
-    mutate({ email, password });
-  };
+  const isPending = login.isPending || guestLogin.isPending;
 
   return (
     <>
@@ -63,7 +65,10 @@ export default function LoginForm() {
         title="Welcome Back"
         description="Continue exploring answers, discussions, and solutions."
       />
-      <form id="login-form" onSubmit={handleSubmit((values) => mutate(values))}>
+      <form
+        id="login-form"
+        onSubmit={handleSubmit((values) => login.mutate(values))}
+      >
         <FieldGroup>
           <FormInput
             control={control}
@@ -94,7 +99,7 @@ export default function LoginForm() {
             type="submit"
             size="lg"
             className="w-full"
-            loading={isPending && !isGuest}
+            loading={login.isPending}
             disabled={isPending}
           >
             Login
@@ -104,8 +109,11 @@ export default function LoginForm() {
             variant="outline"
             size="lg"
             className="w-full"
-            onClick={onGuestLogin}
-            loading={isPending && isGuest}
+            onClick={() => {
+              clearErrors();
+              guestLogin.mutate();
+            }}
+            loading={guestLogin.isPending}
             disabled={isPending}
           >
             Explore as Guest
