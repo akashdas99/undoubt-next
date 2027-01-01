@@ -7,6 +7,12 @@ export const ACCESS_TTL = '15m';
 export const INVALID_CREDENTIALS_MESSAGE = 'Invalid email or password';
 export const LOGIN_REQUIRED_MESSAGE = 'You must be logged in';
 
+export const GUEST_USER = {
+  name: 'Guest',
+  userName: 'undoubt-guest',
+  email: 'guest@undoubt.invalid',
+};
+
 export const REGISTER_UNIQUE_COLUMNS = {
   user_name: 'userName',
   email: 'email',
