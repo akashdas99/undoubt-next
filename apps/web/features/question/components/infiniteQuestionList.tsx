@@ -1,15 +1,12 @@
 "use client";
 
-import { INTERSECTION_THRESHOLD } from "@/shared/config/constants";
+import { useInfiniteScroll } from "@/shared/hooks/useInfiniteScroll";
 import { useQuestionsInfinite } from "@/features/question/hooks/useQuestions";
 import { Button } from "@workspace/ui/components/button";
-import { useEffect, useRef } from "react";
 import HomeQuestionCard from "./homeQuestionCard";
 import QuestionDeleteModal from "./questionDeleteModal";
 
 export default function InfiniteQuestionList() {
-  const observerRef = useRef<HTMLDivElement>(null);
-
   const {
     data,
     isLoading,
@@ -23,27 +20,10 @@ export default function InfiniteQuestionList() {
 
   const questions = data?.pages?.flatMap((page) => page.data) ?? [];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (
-          entries[0]?.isIntersecting &&
-          hasNextPage &&
-          !isFetching &&
-          !isFetchNextPageError
-        ) {
-          fetchNextPage();
-        }
-      },
-      { threshold: INTERSECTION_THRESHOLD }
-    );
-
-    if (observerRef.current) {
-      observer.observe(observerRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [hasNextPage, isFetching, isFetchNextPageError, fetchNextPage]);
+  const observerRef = useInfiniteScroll(
+    hasNextPage && !isFetching && !isFetchNextPageError,
+    fetchNextPage
+  );
 
   if (questions.length === 0 && !isLoading) {
     if (isError) {
@@ -61,11 +41,9 @@ export default function InfiniteQuestionList() {
 
   return (
     <>
-      <div className="flex flex-col gap-lg">
-        {questions.map((question) => (
-          <HomeQuestionCard key={question?.id} question={question} />
-        ))}
-      </div>
+      {questions.map((question) => (
+        <HomeQuestionCard key={question?.id} question={question} />
+      ))}
 
       {hasNextPage && (
         <div ref={observerRef} className="py-2xl text-center">

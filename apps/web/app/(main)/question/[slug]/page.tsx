@@ -1,4 +1,7 @@
-import { META_DESCRIPTION_MAX_LENGTH } from "@/shared/config/constants";
+import {
+  META_DESCRIPTION_MAX_LENGTH,
+  PRERENDERED_QUESTION_COUNT,
+} from "@/shared/config/constants";
 import {
   getQuestion,
   getQuestionSlugs,
@@ -15,7 +18,9 @@ import { Suspense } from "react";
 
 export async function generateStaticParams() {
   const response = await getQuestionSlugs().catch(orNull);
-  return (response ?? []).map((question) => ({ slug: question.slug }));
+  return (response ?? [])
+    .slice(0, PRERENDERED_QUESTION_COUNT)
+    .map((question) => ({ slug: question.slug }));
 }
 export async function generateMetadata({
   params,
