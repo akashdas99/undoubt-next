@@ -37,3 +37,4 @@ export const EDITOR_IMAGE_TYPES = [
   "image/webp",
   "image/gif",
 ] as const;
+export const PRERENDERED_QUESTION_COUNT = 5;

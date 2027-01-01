@@ -1,11 +1,10 @@
 "use client";
 
-import { INTERSECTION_THRESHOLD } from "@/shared/config/constants";
+import { useInfiniteScroll } from "@/shared/hooks/useInfiniteScroll";
 import { useAnswersInfinite } from "@/features/answer/hooks/useAnswersInfinite";
 import { type AnswerListItem } from "@/features/answer/types";
 import { Button } from "@workspace/ui/components/button";
 import { Loader2 } from "lucide-react";
-import { useEffect, useRef } from "react";
 import AnswerCard from "./answerCard";
 
 function toAnswerCard(answer: AnswerListItem) {
@@ -17,7 +16,6 @@ function toAnswerCard(answer: AnswerListItem) {
 }
 
 export default function AnswerListPages({ slug }: { slug: string }) {
-  const observerRef = useRef<HTMLDivElement>(null);
   const {
     data,
     isLoading,
@@ -31,27 +29,10 @@ export default function AnswerListPages({ slug }: { slug: string }) {
 
   const answers = data?.pages.flatMap((page) => page.data) ?? [];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (
-          entries[0]?.isIntersecting &&
-          hasNextPage &&
-          !isFetching &&
-          !isFetchNextPageError
-        ) {
-          fetchNextPage();
-        }
-      },
-      { threshold: INTERSECTION_THRESHOLD }
-    );
-
-    if (observerRef.current) {
-      observer.observe(observerRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [hasNextPage, isFetching, isFetchNextPageError, fetchNextPage]);
+  const observerRef = useInfiniteScroll(
+    hasNextPage && !isFetching && !isFetchNextPageError,
+    fetchNextPage
+  );
 
   if (answers.length === 0 && !isLoading && !hasNextPage) {
     if (isError) {
